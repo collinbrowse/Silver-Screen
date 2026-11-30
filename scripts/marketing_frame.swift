@@ -99,7 +99,7 @@ struct FramedShot: View {
     /// like its portrait twin instead of blowing the caption up.
     private var unit: Double { min(job.width, job.height) / 1320 }
     /// Caption band height; landscape tightens it so the device stays large.
-    private var captionHeight: Double { (isLandscape ? 400 : isSquat ? 540 : 600) * unit }
+    private var captionHeight: Double { (isLandscape ? 440 : isSquat ? 560 : 700) * unit }
 
     var body: some View {
         let look = DeviceLook.of(job.device)
@@ -120,14 +120,17 @@ struct FramedShot: View {
                         .foregroundStyle(isDark ? Color.white : Palette.tealDeep)
                     if let subcaption = job.subcaption, !subcaption.isEmpty {
                         Text(subcaption)
-                            .font(.system(size: (isSquat ? 42 : 50) * unit, weight: .medium))
-                            .foregroundStyle(isDark ? Color.white.opacity(0.72) : Palette.teal)
+                                // About 70% of the caption's size: the product page shows
+                            // each screenshot at roughly a third of its width, so
+                            // anything smaller is unreadable there.
+                            .font(.system(size: (isSquat ? 58 : 72) * unit, weight: .semibold))
+                            .foregroundStyle(isDark ? Color.white.opacity(0.85) : Palette.teal)
                     }
                 }
                 .multilineTextAlignment(.center)
                 .lineSpacing(4 * unit)
                 .frame(width: job.width * 0.86)
-                .padding(.top, (isLandscape ? 110 : isSquat ? 150 : 190) * unit)
+                .padding(.top, (isLandscape ? 100 : isSquat ? 130 : 160) * unit)
                 .frame(height: captionHeight, alignment: .top)
 
                 PhoneFrame(
@@ -325,8 +328,10 @@ struct FilmStrip: View {
 }
 
 /// Product page header (21:9): brand art and a wordmark, no app UI, like Apple's
-/// examples. iPhone shows roughly the middle 60% under the back and share buttons,
-/// so the wordmark is centered and the strip's busy parts stay to the sides.
+/// examples. iPhone crops it to roughly the middle 60% of the width, and the back,
+/// mute, and share buttons cover the top third. So the film strip runs across the
+/// top, where the buttons may sit on it, and the wordmark sits below them, sized to
+/// fit the middle of the width.
 struct HeaderArt: View {
     let job: Job
     /// Film run along the strip and glow strength, for the header video's frames.
@@ -335,6 +340,9 @@ struct HeaderArt: View {
 
     /// Strip thickness as a share of height.
     static let thickness = 0.14
+    /// Widest the wordmark may run, as a share of the canvas width. iPhone shows
+    /// about 0.66 of it; the rest is margin so no letter meets the edge.
+    static let wordmarkWidth = 0.5
 
     /// The distance after which the strip's pattern repeats exactly; see
     /// `FilmStrip.patternShare`.
@@ -349,11 +357,11 @@ struct HeaderArt: View {
         ZStack {
             BrandBackground(isDark: isDark, size: CGSize(width: job.width, height: job.height), warmGlow: false, glowScale: glowScale)
             FilmStrip(
-                base: 0.76,
-                tilt: -0.08,
+                base: 0.27,
+                tilt: 0.08,
                 amplitude: 0.07,
                 cycles: 1.3,
-                phase: 0.05,
+                phase: 0.55,
                 thickness: Self.thickness,
                 isDark: isDark,
                 travel: travel
@@ -361,7 +369,9 @@ struct HeaderArt: View {
             VStack(spacing: 30 * unit) {
                 Text(job.caption.uppercased())
                     .font(.system(size: 230 * unit, weight: .semibold).width(.expanded))
-                    .tracking(18 * unit)
+                    .tracking(14 * unit)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.3)
                     .foregroundStyle(isDark ? Color.white : Palette.tealDeep)
                     .shadow(color: .black.opacity(isDark ? 0.35 : 0.08), radius: 30 * unit)
                 if let subcaption = job.subcaption, !subcaption.isEmpty {
@@ -370,7 +380,8 @@ struct HeaderArt: View {
                         .foregroundStyle(isDark ? Color.white.opacity(0.75) : Palette.teal)
                 }
             }
-            .offset(y: -200 * unit)
+            .frame(width: job.width * Self.wordmarkWidth)
+            .offset(y: 300 * unit)
         }
         .frame(width: job.width, height: job.height)
         .clipped()
