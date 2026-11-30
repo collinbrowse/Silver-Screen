@@ -120,7 +120,7 @@ struct FramedShot: View {
                         .foregroundStyle(isDark ? Color.white : Palette.tealDeep)
                     if let subcaption = job.subcaption, !subcaption.isEmpty {
                         Text(subcaption)
-                                // About 70% of the caption's size: the product page shows
+                            // About 70% of the caption's size: the product page shows
                             // each screenshot at roughly a third of its width, so
                             // anything smaller is unreadable there.
                             .font(.system(size: (isSquat ? 58 : 72) * unit, weight: .semibold))
