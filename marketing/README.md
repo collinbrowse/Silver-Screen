@@ -112,8 +112,9 @@ by default.
   - `fresh: true` marks a shot that features current titles.
 - `header`: the product page header. Following Apple's examples it has no app UI,
   only brand art (a film strip like the app icon's) and `wordmark`; `tagline` adds
-  an optional short line. iPhone shows about the middle 60% under the back and share
-  buttons, so the wordmark stays centered. `header --motion` also renders it as a
+  an optional short line. iPhone shows about the middle 60% of the width, and the
+  back, mute, and share buttons cover the top third, so the strip runs across the top
+  and the wordmark sits below the buttons, shrunk to fit the middle half. `header --motion` also renders it as a
   12-second video in which film runs along the strip and the glow pulses gently; it
   loops seamlessly, and App Store Connect takes it in place of the still (21:9,
   30 or 60 fps, 5 to 30 seconds, muted, looping).
