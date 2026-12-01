@@ -1,0 +1,60 @@
+name: PR body
+
+# A description edit doesn't trigger CI, and CI's required "Validate rules" job keeps
+# its failure from the old body. When the body changes, check the new one here, then
+# re-run only that job (Linux, cheap) so the required check can go green without a
+# push or a macOS "Unit tests" run.
+#
+# This lives apart from ci.yml on purpose: adding `edited` there would create a
+# skipped "Unit tests" check on the same commit, and GitHub counts a skipped job as
+# passing a required check, so auto-merge could land a PR whose tests failed or were
+# still running.
+on:
+  pull_request:
+    types: [edited]
+
+concurrency:
+  group: pr-body-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: read
+  actions: write
+
+jobs:
+  pr-body:
+    name: Validate PR body
+    if: github.event.changes.body != null
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Validate PR body template
+        run: python3 scripts/validate-pr-body.py --pr "$PR_NUMBER"
+      - name: Re-run CI's Validate rules job
+        run: |
+          RUN=$(gh run list --workflow ci.yml --commit "$HEAD_SHA" --event pull_request \
+            --limit 1 --json databaseId,status --jq '.[0] | "\(.databaseId) \(.status)"')
+          if [ -z "$RUN" ]; then
+            echo "No CI run for $HEAD_SHA yet; it will read the new body when it runs."
+            exit 0
+          fi
+          read -r RUN_ID STATUS <<< "$RUN"
+          JOB_ID=$(gh run view "$RUN_ID" --json jobs \
+            --jq '.jobs[] | select(.name == "Validate rules" and .conclusion == "failure") | .databaseId')
+          if [ -z "$JOB_ID" ]; then
+            echo "Validate rules hasn't failed in CI run $RUN_ID; nothing to re-run."
+            exit 0
+          fi
+          if [ "$STATUS" != "completed" ]; then
+            echo "::notice::CI run $RUN_ID is still running. Re-run its failed jobs when it finishes; Validate rules reads the live body."
+            exit 0
+          fi
+          gh run rerun "$RUN_ID" --job "$JOB_ID"
+          echo "Re-running Validate rules (job $JOB_ID) in CI run $RUN_ID."
