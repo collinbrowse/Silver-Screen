@@ -25,9 +25,13 @@ permissions:
 jobs:
   pr-body:
     name: Validate PR body
-    if: github.event.changes.body != null
+    # Fork PRs get a read-only token, so they couldn't re-run CI anyway.
+    if: >-
+      github.event.changes.body != null &&
+      github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    # Long enough to wait out an in-progress CI run (Unit tests time out at 30).
+    timeout-minutes: 40
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
@@ -53,8 +57,9 @@ jobs:
             exit 0
           fi
           if [ "$STATUS" != "completed" ]; then
-            echo "::notice::CI run $RUN_ID is still running. Re-run its failed jobs when it finishes; Validate rules reads the live body."
-            exit 0
+            # A job can't be re-run while its run is still going, so wait it out.
+            echo "CI run $RUN_ID is still running; waiting for it to finish."
+            gh run watch "$RUN_ID" --interval 30 > /dev/null || true
           fi
           gh run rerun "$RUN_ID" --job "$JOB_ID"
           echo "Re-running Validate rules (job $JOB_ID) in CI run $RUN_ID."
