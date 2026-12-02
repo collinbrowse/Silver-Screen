@@ -13,6 +13,8 @@ concurrency:
 
 permissions:
   contents: read
+  # Validate PR body template reads the PR's live description through the API.
+  pull-requests: read
 
 jobs:
   # Cheap and fast, on Linux: catches a malformed rule or a dead cross-reference
@@ -35,11 +37,15 @@ jobs:
         run: python3 scripts/reindent_switch_cases.py --check
       - name: Validate test suite gates
         run: python3 scripts/validate-tests.py
+      # Reads the live description, not github.event.pull_request.body: a re-run reuses
+      # the original event payload, so a fixed description would still fail. Editing
+      # the description re-runs this job through pr-body.yml.
       - name: Validate PR body template
         if: github.event_name == 'pull_request'
         env:
-          PR_BODY: ${{ github.event.pull_request.body }}
-        run: python3 scripts/validate-pr-body.py
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: python3 scripts/validate-pr-body.py --pr ${{ github.event.pull_request.number }}
       - name: Validate release versions
         run: python3 scripts/release.py check
       - name: Release script tests
