@@ -124,16 +124,53 @@
       },
       "actions": [
         {
-          "waitFor": "Project Hail Mary"
+          "waitFor": "Iron Man"
+        },
+        {
+          "wait": 2.5
+        },
+        {
+          "tapContaining": "Iron Man"
+        },
+        {
+          "wait": 3
+        },
+        {
+          "swipeUp": 1,
+          "slow": true
+        },
+        {
+          "wait": 2
+        },
+        {
+          "tap": "Browse"
+        },
+        {
+          "wait": 1.5
+        },
+        {
+          "tap": "Filters"
         },
         {
           "wait": 1
         },
         {
-          "swipeUp": 3
+          "tap": "Now Playing"
         },
         {
-          "swipeDown": 1
+          "wait": 2
+        },
+        {
+          "waitFor": "Sunrise on the Reaping"
+        },
+        {
+          "wait": 1.5
+        },
+        {
+          "tapContaining": "Sunrise on the Reaping"
+        },
+        {
+          "wait": 3.5
         }
       ]
     },
