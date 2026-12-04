@@ -19,6 +19,7 @@ struct MovieDetailRouteView: View {
         listsIndex: ListsIndex,
         annotations: AnnotationsRepository,
         awards: AwardsRepository,
+        watchGuides: WatchGuidesRepository,
         imageLoader: ImageLoader,
         router: NavigationRouter
     ) {
@@ -28,7 +29,8 @@ struct MovieDetailRouteView: View {
                 movies: movies,
                 annotations: annotations,
                 lists: lists,
-                awards: awards
+                awards: awards,
+                watchGuides: watchGuides
             )
         )
         self.lists = lists

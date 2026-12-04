@@ -9,18 +9,11 @@
 import SwiftUI
 
 struct WatchGuideLinkCard: View {
-    let subject: WatchGuideSubject
+    /// The screen's view model builds these; empty draws nothing.
+    let links: [WatchGuideLink]
     let router: NavigationRouter?
 
-    @Environment(\.watchGuides) private var guides
-
-    private var links: [WatchGuideLink] {
-        guard let guides else { return [] }
-        return WatchGuideLink.links(for: subject, in: guides)
-    }
-
     var body: some View {
-        let links = links
         if !links.isEmpty {
             VStack(spacing: DesignSpacing.sm) {
                 ForEach(links) { link in

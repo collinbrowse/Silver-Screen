@@ -26,6 +26,7 @@ final class BrowseListViewModel {
     private let shows: TVRepository
     private let annotations: AnnotationsRepository
     private let tvWatch: TVWatchRepository?
+    private let watchGuides: WatchGuidesRepository
     private let locale: Locale
     private let timeZone: TimeZone
     private let today: @Sendable () -> Date
@@ -46,6 +47,7 @@ final class BrowseListViewModel {
         shows: TVRepository,
         annotations: AnnotationsRepository,
         tvWatch: TVWatchRepository? = nil,
+        watchGuides: WatchGuidesRepository = WatchGuidesRepository(guides: []),
         locale: Locale = .current,
         timeZone: TimeZone = .current,
         today: @escaping @Sendable () -> Date = { Date() }
@@ -54,9 +56,17 @@ final class BrowseListViewModel {
         self.shows = shows
         self.annotations = annotations
         self.tvWatch = tvWatch
+        self.watchGuides = watchGuides
         self.locale = locale
         self.timeZone = timeZone
         self.today = today
+    }
+
+    /// Guides whose release is close enough to promote above the list. Read on each
+    /// render so a guide drops off on its own once its window closes.
+    var featuredGuides: [WatchGuideFeature] {
+        let now = today()
+        return watchGuides.featured(now: now).map { WatchGuideFeature(guide: $0, now: now) }
     }
 
     func load() async {

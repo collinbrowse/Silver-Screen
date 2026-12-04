@@ -18,13 +18,6 @@ struct BrowseListView: View {
     var router: NavigationRouter?
 
     @State private var scrolledID: String?
-    @Environment(\.watchGuides) private var watchGuides
-
-    /// Guides whose release is close enough to promote above the list.
-    private var featuredGuides: [WatchGuideFeature] {
-        let now = Date()
-        return (watchGuides?.featured(now: now) ?? []).map { WatchGuideFeature(guide: $0, now: now) }
-    }
 
     var body: some View {
         content
@@ -139,6 +132,7 @@ struct BrowseListView: View {
     private func list(_ rows: [BrowseRow], activity: LoadActivity) -> some View {
         CatalogColumnsReader { columns in
             List {
+                let featuredGuides = viewModel.featuredGuides
                 if !featuredGuides.isEmpty {
                     Section {
                         ForEach(featuredGuides) { feature in

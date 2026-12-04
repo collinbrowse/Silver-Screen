@@ -22,6 +22,7 @@ struct TVSeriesRouteView: View {
         annotations: AnnotationsRepository,
         tvWatch: TVWatchRepository,
         awards: AwardsRepository,
+        watchGuides: WatchGuidesRepository,
         imageLoader: ImageLoader,
         router: NavigationRouter
     ) {
@@ -32,7 +33,8 @@ struct TVSeriesRouteView: View {
                 annotations: annotations,
                 lists: lists,
                 tvWatch: tvWatch,
-                awards: awards
+                awards: awards,
+                watchGuides: watchGuides
             )
         )
         self.imageLoader = imageLoader

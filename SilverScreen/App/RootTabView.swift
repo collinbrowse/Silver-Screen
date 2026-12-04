@@ -17,6 +17,7 @@ struct RootTabView: View {
     let tvWatch: TVWatchRepository
     let watches: WatchRepository
     let awards: AwardsRepository
+    let watchGuides: WatchGuidesRepository
     let imageLoader: ImageLoader
     let libraryHomeViewModel: LibraryHomeViewModel
     let settings: SettingsContext
@@ -39,6 +40,7 @@ struct RootTabView: View {
         tvWatch: TVWatchRepository,
         watches: WatchRepository,
         awards: AwardsRepository,
+        watchGuides: WatchGuidesRepository,
         imageLoader: ImageLoader,
         libraryHomeViewModel: LibraryHomeViewModel,
         settings: SettingsContext,
@@ -57,6 +59,7 @@ struct RootTabView: View {
         self.tvWatch = tvWatch
         self.watches = watches
         self.awards = awards
+        self.watchGuides = watchGuides
         self.imageLoader = imageLoader
         self.libraryHomeViewModel = libraryHomeViewModel
         self.settings = settings
@@ -68,7 +71,8 @@ struct RootTabView: View {
                 movies: movies,
                 shows: shows,
                 annotations: annotations,
-                tvWatch: tvWatch
+                tvWatch: tvWatch,
+                watchGuides: watchGuides
             )
         )
         _searchViewModel = State(
@@ -78,7 +82,8 @@ struct RootTabView: View {
                 people: people,
                 annotations: annotations,
                 tvWatch: tvWatch,
-                awards: awards
+                awards: awards,
+                watchGuides: watchGuides
             )
         )
     }
@@ -209,7 +214,8 @@ struct RootTabView: View {
                     listsIndex: listsIndex,
                     annotations: annotations,
                     tvWatch: tvWatch,
-                    awards: awards
+                    awards: awards,
+                    watchGuides: watchGuides
                 )
                 .modifier(banner)
             }
@@ -226,7 +232,8 @@ struct RootTabView: View {
                     listsIndex: listsIndex,
                     annotations: annotations,
                     tvWatch: tvWatch,
-                    awards: awards
+                    awards: awards,
+                    watchGuides: watchGuides
                 )
                 .modifier(banner)
             }
@@ -241,6 +248,7 @@ struct RootTabView: View {
                     annotations: annotations,
                     tvWatch: tvWatch,
                     awards: awards,
+                    watchGuides: watchGuides,
                     movies: movies,
                     shows: shows,
                     people: people,

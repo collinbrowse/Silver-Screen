@@ -237,6 +237,7 @@
 		E2A0002F2788B823003D8011 /* CollectionViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2A000302788B823003D8011 /* CollectionViewModelTests.swift */; };
 		B45F75D6A93B48A8A40B9586 /* WatchGuideViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA7CBF8710584B3CA0D9AFEB /* WatchGuideViewModelTests.swift */; };
 		C26ED8381FBF4FE6BF5C7520 /* WatchGuideLinkTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0125078EF4484B59B7582642 /* WatchGuideLinkTests.swift */; };
+		E74995505CA14942A47BD3D3 /* WatchGuidePlacementTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD47DDC26BB94D1F8DF9B757 /* WatchGuidePlacementTests.swift */; };
 		E2A000312788B823003D8011 /* TVRepositoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2A000322788B823003D8011 /* TVRepositoryTests.swift */; };
 		E2A000332788B823003D8011 /* TVSeriesViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2A000342788B823003D8011 /* TVSeriesViewModelTests.swift */; };
 		E2A000352788B823003D8011 /* TVSeasonViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2A000362788B823003D8011 /* TVSeasonViewModelTests.swift */; };
@@ -626,6 +627,7 @@
 		E2A000302788B823003D8011 /* CollectionViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollectionViewModelTests.swift; sourceTree = "<group>"; };
 		FA7CBF8710584B3CA0D9AFEB /* WatchGuideViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchGuideViewModelTests.swift; sourceTree = "<group>"; };
 		0125078EF4484B59B7582642 /* WatchGuideLinkTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchGuideLinkTests.swift; sourceTree = "<group>"; };
+		CD47DDC26BB94D1F8DF9B757 /* WatchGuidePlacementTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchGuidePlacementTests.swift; sourceTree = "<group>"; };
 		E2A000322788B823003D8011 /* TVRepositoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVRepositoryTests.swift; sourceTree = "<group>"; };
 		E2A000342788B823003D8011 /* TVSeriesViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVSeriesViewModelTests.swift; sourceTree = "<group>"; };
 		E2A000362788B823003D8011 /* TVSeasonViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVSeasonViewModelTests.swift; sourceTree = "<group>"; };
@@ -1308,6 +1310,7 @@
 				E2A000302788B823003D8011 /* CollectionViewModelTests.swift */,
 				FA7CBF8710584B3CA0D9AFEB /* WatchGuideViewModelTests.swift */,
 				0125078EF4484B59B7582642 /* WatchGuideLinkTests.swift */,
+				CD47DDC26BB94D1F8DF9B757 /* WatchGuidePlacementTests.swift */,
 				E2A000342788B823003D8011 /* TVSeriesViewModelTests.swift */,
 				E2A000362788B823003D8011 /* TVSeasonViewModelTests.swift */,
 				E2A000382788B823003D8011 /* TVEpisodeViewModelTests.swift */,
@@ -1877,6 +1880,7 @@
 				E2A0002F2788B823003D8011 /* CollectionViewModelTests.swift in Sources */,
 				B45F75D6A93B48A8A40B9586 /* WatchGuideViewModelTests.swift in Sources */,
 				C26ED8381FBF4FE6BF5C7520 /* WatchGuideLinkTests.swift in Sources */,
+				E74995505CA14942A47BD3D3 /* WatchGuidePlacementTests.swift in Sources */,
 				E2A000312788B823003D8011 /* TVRepositoryTests.swift in Sources */,
 				E2A000332788B823003D8011 /* TVSeriesViewModelTests.swift in Sources */,
 				E2A000352788B823003D8011 /* TVSeasonViewModelTests.swift in Sources */,

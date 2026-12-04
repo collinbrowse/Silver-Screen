@@ -25,21 +25,6 @@ struct SearchView: View {
     /// Mirrors the system search field's focus. Not passed into `.searchable`,
     /// because binding `isPresented` clears the visible query after a pop.
     @State private var fieldPresented = false
-    @Environment(\.watchGuides) private var watchGuides
-
-    /// Every guide, for the shelf page.
-    private var allGuideFeatures: [WatchGuideFeature] {
-        let now = Date()
-        return (watchGuides?.guides ?? []).map { WatchGuideFeature(guide: $0, now: now) }
-    }
-
-    /// Guides that match the committed query, shown above the title results.
-    private var matchingGuideFeatures: [WatchGuideFeature] {
-        guard let watchGuides else { return [] }
-        let now = Date()
-        return WatchGuideFeature.guides(matching: viewModel.committedQuery, in: watchGuides)
-            .map { WatchGuideFeature(guide: $0, now: now) }
-    }
 
     var body: some View {
         Group {
@@ -134,6 +119,7 @@ struct SearchView: View {
             let columns = ShelfGridMetrics.columnCount(forWidth: width)
             ScrollView {
                 VStack(alignment: .leading, spacing: DesignSpacing.lg) {
+                    let allGuideFeatures = viewModel.allGuideFeatures
                     if !allGuideFeatures.isEmpty {
                         VStack(alignment: .leading, spacing: DesignSpacing.sm) {
                             ForEach(allGuideFeatures) { feature in
@@ -264,7 +250,7 @@ struct SearchView: View {
     private func previewList(_ sections: SearchPreviewSections, activity: LoadActivity) -> some View {
         CatalogColumnsReader { columns in
             List {
-                let guides = matchingGuideFeatures
+                let guides = viewModel.matchingGuideFeatures
                 if !guides.isEmpty {
                     Section {
                         ForEach(guides) { feature in

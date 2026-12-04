@@ -14,6 +14,7 @@ struct LibraryTabRoot: View {
     let annotations: AnnotationsRepository
     let tvWatch: TVWatchRepository
     let awards: AwardsRepository
+    let watchGuides: WatchGuidesRepository
     let movies: MovieRepository
     let shows: TVRepository
     let people: PersonRepository
@@ -41,6 +42,7 @@ struct LibraryTabRoot: View {
                         annotations: annotations,
                         tvWatch: tvWatch,
                         awards: awards,
+                        watchGuides: watchGuides,
                         imageLoader: imageLoader,
                         router: router
                     )

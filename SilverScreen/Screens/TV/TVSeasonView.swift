@@ -281,10 +281,7 @@ struct TVSeasonView: View {
             case .ratingAndOverview:
                 VStack(alignment: .leading, spacing: DesignSpacing.md) {
                     ratingAndOverview(content, scrollTo: scrollTo)
-                    WatchGuideLinkCard(
-                        subject: .season(seriesID: seriesID, seasonNumber: seasonNumber),
-                        router: router
-                    )
+                    WatchGuideLinkCard(links: viewModel.watchGuideLinks, router: router)
                 }
             case .awards:
                 AwardRowsSection(rows: viewModel.awardRows)

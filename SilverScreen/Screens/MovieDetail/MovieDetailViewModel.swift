@@ -20,19 +20,24 @@ final class MovieDetailViewModel {
     private let annotations: AnnotationsRepository
     private let lists: ListsRepository
     private let awards: AwardsRepository
+    /// Watch guides that list this title, for the link under its rating. The
+    /// catalog is bundled, so this is fixed for the screen's lifetime.
+    let watchGuideLinks: [WatchGuideLink]
 
     init(
         movieID: Int,
         movies: MovieRepository,
         annotations: AnnotationsRepository,
         lists: ListsRepository,
-        awards: AwardsRepository = AwardsRepository(catalog: .empty)
+        awards: AwardsRepository = AwardsRepository(catalog: .empty),
+        watchGuides: WatchGuidesRepository = WatchGuidesRepository(guides: [])
     ) {
         self.movieID = movieID
         self.movies = movies
         self.annotations = annotations
         self.lists = lists
         self.awards = awards
+        self.watchGuideLinks = WatchGuideLink.links(for: .movie(id: movieID), in: watchGuides)
     }
 
     func load() async {
