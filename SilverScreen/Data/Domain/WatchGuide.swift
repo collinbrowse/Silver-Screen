@@ -32,6 +32,9 @@ struct WatchGuide: Sendable, Identifiable, Hashable {
     /// Entries in story order. Use `entries(in:)` for display.
     let entries: [WatchGuideEntry]
 
+    /// Whether the guide has a short list of essentials to offer.
+    var hasEssentials: Bool { entries.contains(where: \.isEssential) }
+
     /// Entries in `order`. Release order puts undated entries last and breaks ties by
     /// story position, so the list never reshuffles between launches.
     func entries(in order: WatchGuideOrder) -> [WatchGuideEntry] {
@@ -117,6 +120,10 @@ struct WatchGuideEntry: Sendable, Identifiable, Hashable {
     /// The series' own poster and premiere, for a season's list snapshot.
     let seriesPosterPath: String?
     let seriesFirstAirDate: Date?
+    /// On the guide's short list: it introduces a character or storyline the target uses.
+    let isEssential: Bool
+    /// Why it made the short list ("Introduces Yelena Belova and Red Guardian").
+    let essentialNote: String?
 
     var route: Route {
         switch work {

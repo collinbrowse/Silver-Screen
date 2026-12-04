@@ -222,6 +222,8 @@ private struct WatchGuideEntryDTO: Decodable {
     let storyPosition: Int
     let seriesPosterPath: String?
     let seriesFirstAirDate: String?
+    let essential: Bool?
+    let essentialNote: String?
 
     func domain() -> WatchGuideEntry? {
         let work: WatchGuideWork
@@ -247,7 +249,9 @@ private struct WatchGuideEntryDTO: Decodable {
             popularity: popularity ?? 0,
             storyPosition: storyPosition,
             seriesPosterPath: seriesPosterPath,
-            seriesFirstAirDate: seriesFirstAirDate.flatMap(MovieRepository.parseReleaseDate)
+            seriesFirstAirDate: seriesFirstAirDate.flatMap(MovieRepository.parseReleaseDate),
+            isEssential: essential ?? false,
+            essentialNote: essentialNote
         )
     }
 }

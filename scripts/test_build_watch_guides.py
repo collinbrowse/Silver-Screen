@@ -62,6 +62,19 @@ class WatchGuideBuilderTests(unittest.TestCase):
         self.assertEqual(guide["target"]["releaseDate"], "2026-12-16")
         self.assertEqual(guide["target"]["backdropPath"], "/fb.jpg")
 
+    def test_essential_entry_keeps_its_note(self):
+        guide = builder.assemble_guide(source([
+            {"kind": "movie", "movieID": 1, "title": "x", "essential": True, "essentialNote": "Introduces the hero."},
+            {"kind": "season", "seriesID": 9, "seasonNumber": 2, "title": "Show"},
+        ]), PAYLOADS.__getitem__)
+        self.assertTrue(guide["entries"][0]["essential"])
+        self.assertEqual(guide["entries"][0]["essentialNote"], "Introduces the hero.")
+        self.assertNotIn("essential", guide["entries"][1])
+
+    def test_essential_without_note_is_rejected(self):
+        with self.assertRaises(builder.SourceError):
+            builder.validate_source(source([{"kind": "movie", "movieID": 1, "essential": True}]))
+
     def test_duplicate_entry_is_rejected(self):
         with self.assertRaises(builder.SourceError):
             builder.validate_source(source([

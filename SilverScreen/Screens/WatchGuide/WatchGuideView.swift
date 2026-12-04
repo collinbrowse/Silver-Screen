@@ -116,6 +116,18 @@ struct WatchGuideView: View {
 
     private func controls(_ content: WatchGuideContent) -> some View {
         VStack(alignment: .leading, spacing: DesignSpacing.sm) {
+            if let essentialsLabel = content.essentialsLabel {
+                Picker("Titles", selection: Binding(
+                    get: { content.scope },
+                    set: { viewModel.setScope($0) }
+                )) {
+                    Text(content.allLabel).tag(WatchGuideScope.all)
+                    Text(essentialsLabel).tag(WatchGuideScope.essentials)
+                }
+                .pickerStyle(.segmented)
+                .accessibilityLabel("Which titles to show")
+                .accessibilityHint("Essentials lists only the titles that introduce characters or storylines in this release.")
+            }
             Picker("Order", selection: Binding(
                 get: { content.order },
                 set: { viewModel.setOrder($0) }
@@ -149,7 +161,7 @@ struct WatchGuideView: View {
                     title: "\(row.number). \(row.title)",
                     nextUp: row.statusLine,
                     genre: row.detailLine,
-                    metadata: "",
+                    metadata: row.essentialNote ?? "",
                     kindLabel: row.kindLabel,
                     imagePath: row.imagePath,
                     imageKind: .poster,

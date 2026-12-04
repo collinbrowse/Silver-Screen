@@ -30,6 +30,61 @@ final class WatchGuideViewModelTests: XCTestCase {
         )
     }
 
+    func test_content_essentials_listsOnlyEssentialsNumberedFromOne() throws {
+        let content = try WatchGuideViewModel.content(
+            guide: guide(),
+            order: .story,
+            scope: .essentials,
+            hidesWatched: false,
+            isMovieWatched: { _ in false },
+            completedEpisodes: [:],
+            now: now
+        )
+
+        XCTAssertEqual(content.rows.map(\.id), ["movie-1", "season-9-2"])
+        XCTAssertEqual(content.rows.map(\.number), [1, 2])
+        XCTAssertEqual(content.rows.map(\.essentialNote), ["Introduces the hero.", "Sets up the finale."])
+        XCTAssertEqual(content.progress.total, 2)
+        XCTAssertEqual(content.essentialsLabel, "Essentials 2")
+    }
+
+    func test_content_allScope_hidesEssentialNotes() throws {
+        let content = try content(order: .story)
+
+        XCTAssertEqual(content.rows.count, 4)
+        XCTAssertTrue(content.rows.allSatisfy { $0.essentialNote == nil })
+        XCTAssertEqual(content.allLabel, "All 4")
+    }
+
+    func test_content_essentials_countsOnlyEssentialsAsWatched() throws {
+        let content = try WatchGuideViewModel.content(
+            guide: guide(),
+            order: .story,
+            scope: .essentials,
+            hidesWatched: false,
+            isMovieWatched: { $0 == 1 || $0 == 2 },
+            completedEpisodes: [:],
+            now: now
+        )
+
+        XCTAssertEqual(content.progress.watched, 1)
+        // The only essential left, Show S2, has no release date yet.
+        XCTAssertNil(content.upNext)
+    }
+
+    func test_setScope_essentials_thenAll_restoresEveryRow() async {
+        let viewModel = viewModel()
+        await viewModel.load()
+
+        viewModel.setScope(.essentials)
+        guard case .loaded(let essentials, _) = viewModel.state else { return XCTFail("expected loaded") }
+        viewModel.setScope(.all)
+        guard case .loaded(let all, _) = viewModel.state else { return XCTFail("expected loaded") }
+
+        XCTAssertEqual(essentials.rows.count, 2)
+        XCTAssertEqual(all.rows.count, 4)
+    }
+
     func test_toggleLibrary_addsTheGuideThenRemovesIt() {
         let guides = WatchGuideFixtures.repository()
         let viewModel = viewModel(guides: guides)

@@ -27,6 +27,8 @@ final class WatchGuideViewModel {
     /// Story order on open. Release order lasts only while this screen is up.
     private var order: WatchGuideOrder
     private var hidesWatched: Bool
+    /// The full guide on open. Essentials lasts only while this screen is up.
+    private var scope: WatchGuideScope = .all
 
     init(
         guideID: String,
@@ -93,6 +95,12 @@ final class WatchGuideViewModel {
         publish(activity: .none)
     }
 
+    func setScope(_ newScope: WatchGuideScope) {
+        guard newScope != scope else { return }
+        scope = newScope
+        publish(activity: .none)
+    }
+
     func setHidesWatched(_ hides: Bool) {
         guard hides != hidesWatched else { return }
         hidesWatched = hides
@@ -115,6 +123,7 @@ final class WatchGuideViewModel {
             Self.content(
                 guide: guide,
                 order: order,
+                scope: scope,
                 hidesWatched: hidesWatched,
                 isMovieWatched: { [listsIndex] id in
                     listsIndex.isOnWatched(ListEntry.itemKey(id: id, kind: .movie))
@@ -131,12 +140,14 @@ final class WatchGuideViewModel {
     static func content(
         guide: WatchGuide,
         order: WatchGuideOrder,
+        scope: WatchGuideScope = .all,
         hidesWatched: Bool,
         isMovieWatched: (Int) -> Bool,
         completedEpisodes: [Int: [TVEpisodeRef]],
         now: Date
     ) -> WatchGuideContent {
-        let ordered = guide.entries(in: order)
+        let scope: WatchGuideScope = guide.hasEssentials ? scope : .all
+        let ordered = guide.entries(in: order).filter { scope == .all || $0.isEssential }
         var rows: [WatchGuideRow] = []
         var watchedCount = 0
         var minutesLeft = 0
@@ -148,7 +159,7 @@ final class WatchGuideViewModel {
             )
             if status == .watched { watchedCount += 1 }
             minutesLeft += status.minutesLeft(of: entry)
-            rows.append(row(for: entry, number: index + 1, status: status, now: now))
+            rows.append(row(for: entry, number: index + 1, status: status, scope: scope, now: now))
         }
         let upNext = rows.first { !$0.isWatched && $0.isReleased }
         return WatchGuideContent(
@@ -158,11 +169,20 @@ final class WatchGuideViewModel {
             posterPath: guide.target.posterPath,
             targetRoute: .movieDetail(id: guide.target.movieID),
             order: order,
+            scope: scope,
+            allLabel: String(localized: "All \(guide.entries.count)"),
+            essentialsLabel: guide.hasEssentials
+                ? String(localized: "Essentials \(guide.entries.filter(\.isEssential).count)")
+                : nil,
             hidesWatched: hidesWatched,
             progress: WatchGuideProgress(watched: watchedCount, total: ordered.count, minutesLeft: minutesLeft),
             upNext: upNext,
             rows: hidesWatched ? rows.filter { !$0.isWatched } : rows,
-            orderFootnote: footnote(for: order)
+            orderFootnote: scope == .essentials
+                ? footnote(for: order) + " " + String(
+                    localized: "Essentials are Silver Screen's pick of the titles that introduce characters or storylines in \(guide.target.title)."
+                )
+                : footnote(for: order)
         )
     }
 
@@ -170,6 +190,7 @@ final class WatchGuideViewModel {
         for entry: WatchGuideEntry,
         number: Int,
         status: WatchGuideEntryStatus,
+        scope: WatchGuideScope,
         now: Date
     ) -> WatchGuideRow {
         let isReleased = entry.releaseDate.map { WatchGuide.hasArrived($0, now: now) } ?? false
@@ -200,6 +221,7 @@ final class WatchGuideViewModel {
             title: entry.title,
             detailLine: detail.joined(separator: " · "),
             statusLine: statusLine,
+            essentialNote: scope == .essentials ? entry.essentialNote : nil,
             isWatched: status == .watched,
             isReleased: isReleased,
             imagePath: entry.posterPath,
