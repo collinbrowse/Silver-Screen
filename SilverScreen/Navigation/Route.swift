@@ -68,6 +68,8 @@ enum Route: Hashable, Sendable, Codable {
     case awardFamily(AwardFamily)
     case awardTitles(AwardTitleRequest)
     case genreBrowse(MergedGenre)
+    /// A bundled watch guide, by its slug (`avengers-doomsday`).
+    case watchGuide(id: String)
     /// Every logged watch, by month. Diary dependencies come from the environment.
     case diary
     /// One title's watches (and, for a show, its episode check-offs), from its detail page.

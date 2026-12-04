@@ -211,7 +211,10 @@ struct MovieDetailView: View {
             case .hero(let part):
                 hero(content, layout: layout, part: part)
             case .rating:
-                ratingCard(content)
+                VStack(alignment: .leading, spacing: DesignSpacing.md) {
+                    ratingCard(content)
+                    WatchGuideLinkCard(subject: .movie(id: content.detail.id), router: router)
+                }
             case .watchHistory:
                 if let watchHistory {
                     WatchHistoryCard(

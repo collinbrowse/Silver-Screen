@@ -1,0 +1,59 @@
+# Watch guides
+
+A watch guide lists every film and season that leads into one release, such as
+*Avengers: Doomsday*, in **release order** or **story order**, with progress taken from
+the library the person already keeps.
+
+## Where the data comes from
+
+| Fact | Source |
+| --- | --- |
+| Which titles are in a guide | Hand-written source in `scripts/watch_guides/<guide-id>.json` |
+| Story order | The order of `entries` in that source file |
+| Release order | TMDB release and season premiere dates, sorted in the app |
+| Posters, runtimes, genres | TMDB, copied into the bundled catalog |
+
+Story order follows the studio's own published timeline (for Marvel, the Disney+
+timeline order). Where the studio has not placed a title, the source entry carries a
+`review` note explaining Silver Screen's own placement. Do **not** copy another site's
+curated order, grades, or notes: fan guides such as marvelwatchlist.com claim those as
+their own editorial content.
+
+## Rebuilding the catalog
+
+```bash
+python3 scripts/build_watch_guides.py
+```
+
+The script reads every source file, asks TMDB (through the Silver Screen proxy by
+default) for each entry's facts, and writes
+`SilverScreen/Data/Resources/WatchGuides.json`. A failed TMDB call exits before the file
+is written. Rebuild after adding a guide or entry, and once a new title has a firm
+release date or runtime. Tests: `python3 scripts/test_build_watch_guides.py`.
+
+## Adding a guide
+
+1. Copy `scripts/watch_guides/avengers-doomsday.json` and change `id`, `title`,
+   `tagline`, `franchise`, `keywords`, and `target.movieID`.
+2. List entries in story order. A movie is `{"kind": "movie", "movieID": …}`. TV is one
+   entry per season: `{"kind": "season", "seriesID": …, "seasonNumber": …}`.
+3. Rebuild the catalog and commit both files.
+
+## How the app uses it
+
+- `WatchGuidesRepository` decodes the bundled file once. Malformed entries are skipped.
+- A movie counts as watched when it is on the Watched list. A season counts as watched
+  when every episode is checked off in the episode ledger. Seasons have no row eye:
+  marking a row would mark the whole series, so seasons are checked off on their own screen.
+- A guide is featured on Browse from 120 days before its target's release until 45 days
+  after (`WatchGuidesRepository.featureLeadDays` and `featureTrailDays`).
+
+## Where people find a guide
+
+- **Browse:** a Watch Guide card above the list while the guide is featured.
+- **Search:** every guide sits above the award shelves on the empty Search page, and a
+  query that matches a guide's title, franchise, or keywords (`marvel`, `mcu`,
+  `doomsday`) shows it above the title results.
+- **Detail screens:** a movie, series, or season in a guide shows a card under its rating
+  ("No. 3 of 63 in story order") that opens the guide. The target film's card says how
+  many titles lead into it.

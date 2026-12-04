@@ -18,6 +18,13 @@ struct BrowseListView: View {
     var router: NavigationRouter?
 
     @State private var scrolledID: String?
+    @Environment(\.watchGuides) private var watchGuides
+
+    /// Guides whose release is close enough to promote above the list.
+    private var featuredGuides: [WatchGuideFeature] {
+        let now = Date()
+        return (watchGuides?.featured(now: now) ?? []).map { WatchGuideFeature(guide: $0, now: now) }
+    }
 
     var body: some View {
         content
@@ -132,6 +139,18 @@ struct BrowseListView: View {
     private func list(_ rows: [BrowseRow], activity: LoadActivity) -> some View {
         CatalogColumnsReader { columns in
             List {
+                if !featuredGuides.isEmpty {
+                    Section {
+                        ForEach(featuredGuides) { feature in
+                            WatchGuideFeatureCard(feature: feature, imageLoader: imageLoader) { route in
+                                router?.push(route)
+                            }
+                            .listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 8, trailing: 16))
+                            .listRowSeparator(.hidden)
+                        }
+                    }
+                    .listSectionSeparator(.hidden)
+                }
                 Section {
                     ForEach(CatalogGrid.rows(rows, columns: columns, id: \.id)) { gridRow in
                         CatalogColumnsRow(row: gridRow, columns: columns, id: \.id) { row in

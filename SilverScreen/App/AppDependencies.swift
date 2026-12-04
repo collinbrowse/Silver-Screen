@@ -18,6 +18,8 @@ struct AppDependencies {
     let watches: WatchRepository
     let diary: DiaryContext
     let awards: AwardsRepository
+    /// Bundled watch guides, installed in the environment by `SceneDelegate`.
+    let watchGuides: WatchGuidesRepository
     let imageLoader: ImageLoader
     let libraryStore: SQLiteLibraryStore
     let router: AppRouter
@@ -126,6 +128,10 @@ struct AppDependencies {
             cacheURL: awardsCacheURL(logger: logger),
             logger: logger
         )
+        let watchGuides = WatchGuidesRepository(
+            bundleURL: Bundle.main.url(forResource: "WatchGuides", withExtension: "json"),
+            logger: logger
+        )
         let router = AppRouter()
         let reviewPrompter = ReviewPrompter(
             appVersion: appInfo.marketingVersion,
@@ -182,6 +188,7 @@ struct AppDependencies {
             watches: watches,
             diary: diary,
             awards: awards,
+            watchGuides: watchGuides,
             imageLoader: imageLoader,
             libraryStore: libraryStore,
             router: router,

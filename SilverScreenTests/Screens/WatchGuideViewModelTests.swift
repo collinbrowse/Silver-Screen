@@ -1,0 +1,160 @@
+//
+//  WatchGuideViewModelTests.swift
+//  SilverScreenTests
+//
+
+import XCTest
+@testable import SilverScreen
+
+@MainActor
+final class WatchGuideViewModelTests: XCTestCase {
+    private let now = WatchGuideFixtures.date("2026-12-03")
+
+    private func guide() throws -> WatchGuide {
+        try XCTUnwrap(WatchGuideFixtures.repository().guide(id: "finale"))
+    }
+
+    private func content(
+        order: WatchGuideOrder = .release,
+        hidesWatched: Bool = false,
+        watchedMovies: Set<Int> = [],
+        completed: [Int: [TVEpisodeRef]] = [:]
+    ) throws -> WatchGuideContent {
+        WatchGuideViewModel.content(
+            guide: try guide(),
+            order: order,
+            hidesWatched: hidesWatched,
+            isMovieWatched: { watchedMovies.contains($0) },
+            completedEpisodes: completed,
+            now: now
+        )
+    }
+
+    private func viewModel(defaults: UserDefaults) -> WatchGuideViewModel {
+        let tvWatch = TVWatchRepository(store: InMemoryTVWatchStore(), lists: .empty(), logger: SilentLogger())
+        return WatchGuideViewModel(
+            guideID: "finale",
+            guides: WatchGuideFixtures.repository(),
+            tvWatch: tvWatch,
+            listsIndex: ListsIndex(),
+            defaults: defaults,
+            now: { [now] in now }
+        )
+    }
+
+    private func scratchDefaults() -> UserDefaults {
+        let name = "WatchGuideViewModelTests.\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: name)!
+        addTeardownBlock { defaults.removePersistentDomain(forName: name) }
+        return defaults
+    }
+
+    func test_content_releaseOrder_numbersRowsByPremiere() throws {
+        let rows = try content(order: .release).rows
+
+        XCTAssertEqual(rows.map(\.id), ["movie-2", "movie-1", "season-9-1", "season-9-2"])
+        XCTAssertEqual(rows.map(\.number), [1, 2, 3, 4])
+    }
+
+    func test_content_storyOrder_followsGuideSource() throws {
+        XCTAssertEqual(try content(order: .story).rows.map(\.id), ["movie-1", "season-9-1", "movie-2", "season-9-2"])
+    }
+
+    func test_content_progressCountsWatchedEntriesAndMinutesLeft() throws {
+        let completed = [9: (1...4).map { TVEpisodeRef(seasonNumber: 1, episodeNumber: $0) }]
+
+        let progress = try content(watchedMovies: [2], completed: completed).progress
+
+        XCTAssertEqual(progress, WatchGuideProgress(watched: 2, total: 4, minutesLeft: 120 + 300))
+    }
+
+    func test_content_upNextSkipsWatchedAndUnreleasedEntries() throws {
+        let completed = [9: (1...4).map { TVEpisodeRef(seasonNumber: 1, episodeNumber: $0) }]
+
+        let upNext = try content(order: .release, watchedMovies: [1, 2], completed: completed).upNext
+
+        XCTAssertNil(upNext, "season 2 has no release date, so nothing released is left")
+    }
+
+    func test_content_upNextIsFirstUnwatchedInChosenOrder() throws {
+        XCTAssertEqual(try content(order: .story, watchedMovies: [1]).upNext?.id, "season-9-1")
+    }
+
+    func test_content_hideWatchedKeepsNumbersFromTheFullList() throws {
+        let rows = try content(order: .release, hidesWatched: true, watchedMovies: [2]).rows
+
+        XCTAssertEqual(rows.map(\.id), ["movie-1", "season-9-1", "season-9-2"])
+        XCTAssertEqual(rows.map(\.number), [2, 3, 4])
+    }
+
+    func test_content_partialSeasonShowsEpisodeCount() throws {
+        let completed = [9: [TVEpisodeRef(seasonNumber: 1, episodeNumber: 2)]]
+
+        let row = try XCTUnwrap(try content(completed: completed).rows.first { $0.id == "season-9-1" })
+
+        XCTAssertEqual(row.statusLine, "1 of 4 episodes watched")
+        XCTAssertEqual(row.detailLine, "Season 1 · 4 episodes")
+        XCTAssertFalse(row.isWatched)
+    }
+
+    func test_content_undatedEntryIsUnreleasedWithoutAnEye() throws {
+        let row = try XCTUnwrap(try content().rows.first { $0.id == "season-9-2" })
+
+        XCTAssertFalse(row.isReleased)
+        XCTAssertEqual(row.statusLine, "Release date to be announced")
+    }
+
+    func test_content_movieRowShowsYearAndRuntime() throws {
+        let row = try XCTUnwrap(try content().rows.first { $0.id == "movie-1" })
+
+        XCTAssertEqual(row.detailLine, "2011 · 2h")
+        XCTAssertNotNil(row.movieDraft)
+    }
+
+    func test_runtime_formatsHoursAndMinutes() {
+        XCTAssertEqual(WatchGuideViewModel.runtime(126), "2h 6m")
+        XCTAssertEqual(WatchGuideViewModel.runtime(45), "45m")
+    }
+
+    func test_progress_timeLeftRoundsUpToWholeHours() {
+        XCTAssertEqual(WatchGuideProgress(watched: 0, total: 1, minutesLeft: 61).timeLeftLine, "About 2 hours left")
+        XCTAssertEqual(WatchGuideProgress(watched: 1, total: 1, minutesLeft: 0).timeLeftLine, "All caught up")
+    }
+
+    func test_load_whenGuideIsUnknown_isEmpty() async {
+        let viewModel = WatchGuideViewModel(
+            guideID: "missing",
+            guides: WatchGuideFixtures.repository(),
+            tvWatch: TVWatchRepository(store: InMemoryTVWatchStore(), lists: .empty(), logger: SilentLogger()),
+            listsIndex: ListsIndex(),
+            defaults: scratchDefaults()
+        )
+
+        await viewModel.load()
+
+        XCTAssertEqual(viewModel.state, .empty)
+    }
+
+    func test_load_withEmptyLibrary_loadsEveryRowUnwatched() async throws {
+        let viewModel = viewModel(defaults: scratchDefaults())
+
+        await viewModel.load()
+
+        guard case .loaded(let content, .none) = viewModel.state else { return XCTFail("expected loaded") }
+        XCTAssertEqual(content.progress.watched, 0)
+        XCTAssertEqual(content.rows.count, 4)
+    }
+
+    func test_setOrder_isRememberedForTheNextGuide() async {
+        let defaults = scratchDefaults()
+        let first = viewModel(defaults: defaults)
+        await first.load()
+
+        first.setOrder(.story)
+        let second = viewModel(defaults: defaults)
+        await second.load()
+
+        guard case .loaded(let content, _) = second.state else { return XCTFail("expected loaded") }
+        XCTAssertEqual(content.order, .story)
+    }
+}

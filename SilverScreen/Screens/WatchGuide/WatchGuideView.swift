@@ -1,0 +1,165 @@
+//
+//  WatchGuideView.swift
+//  SilverScreen
+//
+//  A watch guide: header with progress, a Release / Story order switch, and one
+//  numbered row per film or season. Movie rows carry the watched eye; seasons are
+//  checked off on their own screen and show a read-only status mark here.
+//
+
+import SwiftUI
+
+struct WatchGuideView: View {
+    @State private var viewModel: WatchGuideViewModel
+    let imageLoader: ImageLoader
+    let lists: ListsRepository
+    @Bindable var listsIndex: ListsIndex
+    let router: NavigationRouter?
+
+    init(
+        viewModel: WatchGuideViewModel,
+        imageLoader: ImageLoader,
+        lists: ListsRepository,
+        listsIndex: ListsIndex,
+        router: NavigationRouter?
+    ) {
+        _viewModel = State(initialValue: viewModel)
+        self.imageLoader = imageLoader
+        self.lists = lists
+        self.listsIndex = listsIndex
+        self.router = router
+    }
+
+    var body: some View {
+        Group {
+            switch viewModel.state {
+                case .idle, .loading:
+                    LoadingStateView()
+                case .empty:
+                    EmptyStateView(
+                        title: String(localized: "Guide Unavailable"),
+                        message: String(localized: "This watch guide is no longer in the app."),
+                        systemImage: "list.number"
+                    )
+                case .loaded(let content, let activity):
+                    list(content, activity: activity)
+                case .failed(let error):
+                    ErrorStateView(error: error) {
+                        await viewModel.refresh()
+                    }
+            }
+        }
+        .background(DesignTheme.canvas)
+        .navigationTitle(viewModel.navigationTitle)
+        .navigationBarTitleDisplayMode(.inline)
+        .task {
+            await viewModel.load()
+        }
+        .onChange(of: listsIndex.listedItemKeys) { _, _ in
+            viewModel.watchedListChanged()
+        }
+        .onChange(of: router?.path.count ?? 0) { _, _ in
+            // Back from a season screen: episodes may have been checked off there.
+            Task { await viewModel.refresh() }
+        }
+    }
+
+    private func list(_ content: WatchGuideContent, activity: LoadActivity) -> some View {
+        List {
+            Section {
+                WatchGuideHeader(content: content, imageLoader: imageLoader) { route in
+                    router?.push(route)
+                }
+                .listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 8, trailing: 16))
+                .listRowSeparator(.hidden)
+            }
+            Section {
+                ForEach(content.rows) { row in
+                    rowCell(row)
+                        .listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 8, trailing: 8))
+                }
+                if content.rows.isEmpty {
+                    Text("Every title in this guide is watched.")
+                        .font(DesignTypography.metadata)
+                        .foregroundStyle(DesignTheme.textSecondary)
+                        .listRowSeparator(.hidden)
+                }
+            } header: {
+                controls(content)
+            } footer: {
+                Text(content.orderFootnote)
+                    .font(.footnote)
+                    .foregroundStyle(DesignTheme.textMuted)
+                    .padding(.vertical, DesignSpacing.sm)
+            }
+        }
+        .listStyle(.plain)
+        .overlay(alignment: .top) {
+            LoadActivityBanner(activity: activity)
+        }
+    }
+
+    private func controls(_ content: WatchGuideContent) -> some View {
+        VStack(alignment: .leading, spacing: DesignSpacing.sm) {
+            Picker("Order", selection: Binding(
+                get: { content.order },
+                set: { viewModel.setOrder($0) }
+            )) {
+                Text("Release Order").tag(WatchGuideOrder.release)
+                Text("Story Order").tag(WatchGuideOrder.story)
+            }
+            .pickerStyle(.segmented)
+            .accessibilityLabel("Watch order")
+            Toggle(
+                "Hide watched",
+                isOn: Binding(
+                    get: { content.hidesWatched },
+                    set: { viewModel.setHidesWatched($0) }
+                )
+            )
+            .font(DesignTypography.metadata)
+            .tint(DesignTheme.accent)
+        }
+        .padding(.vertical, DesignSpacing.sm)
+        .textCase(nil)
+        .background(DesignTheme.canvas)
+    }
+
+    private func rowCell(_ row: WatchGuideRow) -> some View {
+        CatalogRowLayout {
+            Button {
+                router?.push(row.route)
+            } label: {
+                CatalogRowView(
+                    title: "\(row.number). \(row.title)",
+                    nextUp: row.statusLine,
+                    genre: row.detailLine,
+                    metadata: "",
+                    kindLabel: row.kindLabel,
+                    imagePath: row.imagePath,
+                    imageKind: .poster,
+                    placeholderSystemImage: row.movieDraft == nil ? "tv" : "film",
+                    imageLoader: imageLoader
+                )
+                .opacity(row.isReleased ? 1 : 0.6)
+            }
+            .buttonStyle(.plain)
+        } control: {
+            if let draft = row.movieDraft, row.isReleased {
+                WatchedToggleButton(
+                    draft: draft,
+                    lists: lists,
+                    index: listsIndex,
+                    onToggleComplete: { viewModel.watchedListChanged() },
+                    onFailure: { viewModel.noteListSaveFailed() }
+                )
+            } else if row.movieDraft == nil {
+                Image(systemName: row.isWatched ? "checkmark.circle.fill" : "circle")
+                    .font(.title3)
+                    .foregroundStyle(row.isWatched ? DesignTheme.accent : DesignTheme.textMuted)
+                    .frame(width: 44, height: 44)
+                    .accessibilityLabel(row.isWatched ? "Season watched" : "Season not watched")
+            }
+        }
+    }
+}
