@@ -139,7 +139,7 @@ def assemble_guide(source: dict, fetch) -> dict:
 
 
 def make_fetch(base_url: str, access_token: str | None, opener=None):
-    """Returns `fetch(path)` for TMDB. Any HTTP or network error stops the build."""
+    """Returns `fetch(path)` for TMDB. Any HTTP, network, or timeout error stops the build."""
     open_url = opener or urllib.request.urlopen
 
     def fetch(path: str) -> dict:
@@ -177,7 +177,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     try:
         guides = [assemble_guide(source, fetch) for source in load_sources(args.sources)]
-    except (SourceError, urllib.error.URLError, KeyError, ValueError) as error:
+    except (SourceError, OSError, KeyError, ValueError) as error:
         print(f"Watch guides not rebuilt: {error}", file=sys.stderr)
         return 1
     catalog = {
