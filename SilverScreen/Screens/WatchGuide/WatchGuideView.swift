@@ -2,7 +2,7 @@
 //  WatchGuideView.swift
 //  SilverScreen
 //
-//  A watch guide: header with progress, a Release / Story order switch, and one
+//  A watch guide: header with progress, a toolbar menu for order and filters, and one
 //  numbered row per film or season. Movie rows carry the watched eye; seasons are
 //  checked off on their own screen and show a read-only status mark here.
 //
@@ -53,7 +53,10 @@ struct WatchGuideView: View {
         .navigationTitle(viewModel.navigationTitle)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            if case .loaded = viewModel.state {
+            if case .loaded(let content, _) = viewModel.state {
+                ToolbarItem(placement: .topBarTrailing) {
+                    viewMenu(content)
+                }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
                         viewModel.toggleLibrary()
@@ -114,40 +117,60 @@ struct WatchGuideView: View {
         }
     }
 
-    private func controls(_ content: WatchGuideContent) -> some View {
-        VStack(alignment: .leading, spacing: DesignSpacing.sm) {
-            if let essentialsLabel = content.essentialsLabel {
-                Picker("Titles", selection: Binding(
-                    get: { content.scope },
-                    set: { viewModel.setScope($0) }
+    /// Sort and filters in one menu. The icon fills while a filter hides titles.
+    private func viewMenu(_ content: WatchGuideContent) -> some View {
+        Menu {
+            Section("Sort") {
+                Picker("Order", selection: Binding(
+                    get: { content.order },
+                    set: { viewModel.setOrder($0) }
                 )) {
-                    Text(content.allLabel).tag(WatchGuideScope.all)
-                    Text(essentialsLabel).tag(WatchGuideScope.essentials)
+                    ForEach(WatchGuideOrder.allCases, id: \.self) { order in
+                        Text(order.title).tag(order)
+                    }
                 }
-                .pickerStyle(.segmented)
-                .accessibilityLabel("Which titles to show")
-                .accessibilityHint("Essentials lists only the titles that introduce characters or storylines in this release.")
+                .pickerStyle(.inline)
             }
-            Picker("Order", selection: Binding(
-                get: { content.order },
-                set: { viewModel.setOrder($0) }
-            )) {
-                Text("Story Order").tag(WatchGuideOrder.story)
-                Text("Release Order").tag(WatchGuideOrder.release)
-            }
-            .pickerStyle(.segmented)
-            .accessibilityLabel("Watch order")
-            Toggle(
-                "Hide watched",
-                isOn: Binding(
+            Section("Show") {
+                if let essentialsLabel = content.essentialsToggleLabel {
+                    Toggle(essentialsLabel, isOn: Binding(
+                        get: { content.scope == .essentials },
+                        set: { viewModel.setScope($0 ? .essentials : .all) }
+                    ))
+                }
+                Toggle("Hide Watched", isOn: Binding(
                     get: { content.hidesWatched },
                     set: { viewModel.setHidesWatched($0) }
-                )
+                ))
+            }
+        } label: {
+            Label(
+                "Sort and Filter",
+                systemImage: content.isFiltered
+                    ? "line.3.horizontal.decrease.circle.fill"
+                    : "line.3.horizontal.decrease.circle"
             )
-            .font(DesignTypography.metadata)
-            .tint(DesignTheme.accent)
         }
-        .padding(.vertical, DesignSpacing.sm)
+        .accessibilityValue(content.viewLine)
+    }
+
+    /// What the list shows, so a filtered list never looks like the whole guide.
+    private func controls(_ content: WatchGuideContent) -> some View {
+        HStack(spacing: DesignSpacing.sm) {
+            Text(content.viewLine)
+                .font(DesignTypography.metadata)
+                .foregroundStyle(content.isFiltered ? DesignTheme.accent : DesignTheme.textSecondary)
+            Spacer(minLength: 0)
+            if content.isFiltered {
+                Button("Clear") {
+                    viewModel.clearFilters()
+                }
+                .font(DesignTypography.metadata)
+                .frame(minHeight: 44)
+                .accessibilityLabel("Clear filters")
+            }
+        }
+        .frame(minHeight: 44)
         .textCase(nil)
         .background(DesignTheme.canvas)
     }

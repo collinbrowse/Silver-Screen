@@ -27,11 +27,15 @@ struct WatchGuideContent: Sendable, Equatable {
     let targetRoute: Route
     let order: WatchGuideOrder
     let scope: WatchGuideScope
-    /// "All 63", for the scope control.
-    let allLabel: String
-    /// "Essentials 14", or nil when the guide has no short list (the control is hidden).
-    let essentialsLabel: String?
+    /// "Essentials Only (14)", or nil when the guide has no short list (the menu leaves
+    /// the toggle out).
+    let essentialsToggleLabel: String?
     let hidesWatched: Bool
+    /// What the list above shows: "Story Order", then any filters, as in
+    /// "Release Order · Essentials · Hiding watched".
+    let viewLine: String
+    /// Essentials or Hide Watched is on, so the list is not every title.
+    var isFiltered: Bool { scope == .essentials || hidesWatched }
     let progress: WatchGuideProgress
     /// The first released, unwatched entry in the chosen order. Nil when caught up.
     let upNext: WatchGuideRow?
@@ -81,5 +85,15 @@ struct WatchGuideRow: Identifiable, Sendable, Equatable {
 
     var kindLabel: String {
         movieDraft == nil ? String(localized: "TV") : String(localized: "Movie")
+    }
+}
+
+extension WatchGuideOrder {
+    /// "Story Order" or "Release Order", for the sort menu and the line above the list.
+    var title: String {
+        switch self {
+            case .story: String(localized: "Story Order")
+            case .release: String(localized: "Release Order")
+        }
     }
 }

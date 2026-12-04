@@ -52,12 +52,12 @@ release date or runtime. Tests: `python3 scripts/test_build_watch_guides.py`.
   `WatchGuidePreferencesStore`, which only `WatchGuidesRepository` touches.
 
 - A guide screen always opens in story order. Release order is only a view on that
-  screen's segmented control and is not remembered; links on detail screens always
+  screen's Sort and Filter menu and is not remembered; links on detail screens always
   number titles in story order.
 
 - **Essentials:** a source entry can carry `"essential": true` with an `essentialNote`
-  saying why (the builder rejects one without a note). The guide screen's All / Essentials
-  control lists only those, numbered from 1, with progress counted over them and the note
+  saying why (the builder rejects one without a note). The guide screen's Essentials Only
+  toggle lists only those, numbered from 1, with progress counted over them and the note
   under each row. Essentials is Silver Screen's own pick, written down in the source's
   `essentialsSource`; like Release order it is not remembered between visits.
 

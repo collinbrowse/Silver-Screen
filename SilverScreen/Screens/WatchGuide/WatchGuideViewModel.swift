@@ -107,6 +107,14 @@ final class WatchGuideViewModel {
         publish(activity: .none)
     }
 
+    /// Turns Essentials Only and Hide Watched off. Order stays as chosen.
+    func clearFilters() {
+        guard scope != .all || hidesWatched else { return }
+        scope = .all
+        hidesWatched = false
+        publish(activity: .none)
+    }
+
     /// Re-stamps rows after a row eye changes the Watched list.
     func watchedListChanged() {
         publish(activity: .none)
@@ -170,11 +178,11 @@ final class WatchGuideViewModel {
             targetRoute: .movieDetail(id: guide.target.movieID),
             order: order,
             scope: scope,
-            allLabel: String(localized: "All \(guide.entries.count)"),
-            essentialsLabel: guide.hasEssentials
-                ? String(localized: "Essentials \(guide.entries.filter(\.isEssential).count)")
+            essentialsToggleLabel: guide.hasEssentials
+                ? String(localized: "Essentials Only (\(guide.entries.filter(\.isEssential).count))")
                 : nil,
             hidesWatched: hidesWatched,
+            viewLine: viewLine(order: order, scope: scope, hidesWatched: hidesWatched),
             progress: WatchGuideProgress(watched: watchedCount, total: ordered.count, minutesLeft: minutesLeft),
             upNext: upNext,
             rows: hidesWatched ? rows.filter { !$0.isWatched } : rows,
@@ -244,6 +252,13 @@ final class WatchGuideViewModel {
         let rest = minutes % 60
         if hours == 0 { return String(localized: "\(rest)m") }
         return rest == 0 ? String(localized: "\(hours)h") : String(localized: "\(hours)h \(rest)m")
+    }
+
+    private static func viewLine(order: WatchGuideOrder, scope: WatchGuideScope, hidesWatched: Bool) -> String {
+        var parts = [order.title]
+        if scope == .essentials { parts.append(String(localized: "Essentials")) }
+        if hidesWatched { parts.append(String(localized: "Hiding watched")) }
+        return parts.joined(separator: " · ")
     }
 
     private static func footnote(for order: WatchGuideOrder) -> String {
