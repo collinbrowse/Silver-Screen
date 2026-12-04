@@ -3,7 +3,8 @@
 //  SilverScreen
 //
 //  Movies & TV and People are separate libraries. Watched and Watchlist stay
-//  pinned. Custom lists can be reordered, renamed, and deleted.
+//  pinned. Custom lists and watch guides share one section and can be reordered;
+//  lists can be renamed and deleted, guides removed.
 //
 
 import SwiftUI
@@ -150,10 +151,9 @@ struct LibraryHomeView: View {
     private var list: some View {
         let displayed = viewModel.displayedLists
         let system = displayed.filter { $0.isSystem }
-        let custom = displayed.filter { !$0.isSystem }
-        let guides = viewModel.displayedGuides
+        let custom = viewModel.displayedCustomRows
         return Group {
-            if displayed.isEmpty && guides.isEmpty {
+            if system.isEmpty && custom.isEmpty {
                 EmptyStateView(
                     title: noMatchesTitle,
                     message: noMatchesMessage,
@@ -195,31 +195,19 @@ struct LibraryHomeView: View {
                                         listLink(list)
                                             .listRowSeparatorBetweenCells(
                                                 isFirst: index == 0,
-                                                isLast: custom.isEmpty && guides.isEmpty && index == system.count - 1
+                                                isLast: custom.isEmpty && index == system.count - 1
                                             )
                                     }
                                 } else {
                                     columnRows(
-                                        system,
+                                        system.map(LibraryCustomRow.list),
                                         columns: columns,
                                         isFirstSection: true,
-                                        isLastSection: custom.isEmpty && guides.isEmpty
+                                        isLastSection: custom.isEmpty
                                     )
                                 }
                             }
-                            .listSectionSeparatorBetweenCells(isFirstSection: true, isLastSection: custom.isEmpty && guides.isEmpty)
-                        }
-                        if !guides.isEmpty, !editMode.isEditing {
-                            Section {
-                                ForEach(Array(guides.enumerated()), id: \.element.id) { index, guide in
-                                    guideLink(guide)
-                                        .listRowSeparatorBetweenCells(
-                                            isFirst: system.isEmpty && index == 0,
-                                            isLast: custom.isEmpty && index == guides.count - 1
-                                        )
-                                }
-                            }
-                            .listSectionSeparatorBetweenCells(isFirstSection: system.isEmpty, isLastSection: custom.isEmpty)
+                            .listSectionSeparatorBetweenCells(isFirstSection: true, isLastSection: custom.isEmpty)
                         }
                         if !custom.isEmpty {
                             Section {
@@ -239,33 +227,48 @@ struct LibraryHomeView: View {
         }
     }
 
-    /// Custom lists one per row, with swipe to rename or delete and drag to reorder.
-    private func customRows(_ custom: [LibraryList], isFirstSection: Bool) -> some View {
-        ForEach(Array(custom.enumerated()), id: \.element.id) { index, list in
-            listLink(list)
+    /// Custom lists and guides one per row, dragged into one order.
+    private func customRows(_ custom: [LibraryCustomRow], isFirstSection: Bool) -> some View {
+        ForEach(Array(custom.enumerated()), id: \.element.id) { index, row in
+            customRow(row)
                 .listRowSeparatorBetweenCells(
                     isFirst: isFirstSection && index == 0,
                     isLast: index == custom.count - 1
                 )
-                .swipeActions(edge: .leading, allowsFullSwipe: false) {
-                    Button("Rename") {
-                        beginRename(list)
-                    }
-                    .accessibilityLabel("Rename \(list.displayName)")
-                }
-                .swipeActions(edge: .trailing, allowsFullSwipe: true) {
-                    Button("Delete", role: .destructive) {
-                        Task { await viewModel.delete(list) }
-                    }
-                    .accessibilityLabel("Delete \(list.displayName)")
-                }
-                .contextMenu {
-                    customListActions(list)
-                }
         }
         .onMove(perform: viewModel.canReorderLists ? { source, destination in
-            Task { await viewModel.moveLists(from: source, to: destination) }
+            Task { await viewModel.moveCustomRows(from: source, to: destination) }
             } : nil)
+    }
+
+    @ViewBuilder
+    private func customRow(_ row: LibraryCustomRow) -> some View {
+        switch row {
+            case .list(let list):
+                customListRow(list)
+            case .guide(let guide):
+                guideLink(guide)
+        }
+    }
+
+    /// A custom list with swipe to rename or delete.
+    private func customListRow(_ list: LibraryList) -> some View {
+        listLink(list)
+            .swipeActions(edge: .leading, allowsFullSwipe: false) {
+                Button("Rename") {
+                    beginRename(list)
+                }
+                .accessibilityLabel("Rename \(list.displayName)")
+            }
+            .swipeActions(edge: .trailing, allowsFullSwipe: true) {
+                Button("Delete", role: .destructive) {
+                    Task { await viewModel.delete(list) }
+                }
+                .accessibilityLabel("Delete \(list.displayName)")
+            }
+            .contextMenu {
+                customListActions(list)
+            }
     }
 
     /// Two or three lists per row on a wide screen. A swipe would act on the whole
@@ -273,13 +276,27 @@ struct LibraryHomeView: View {
     /// VoiceOver actions. Cells are buttons, not `NavigationLink`s: a `List` row fires
     /// every link inside it, which pushed all of the row's lists at once.
     private func columnRows(
-        _ lists: [LibraryList],
+        _ rows: [LibraryCustomRow],
         columns: Int,
         isFirstSection: Bool,
         isLastSection: Bool
     ) -> some View {
-        ForEach(CatalogGrid.rows(lists, columns: columns, id: \.id)) { row in
-            CatalogColumnsRow(row: row, columns: columns, id: \.id) { list in
+        ForEach(CatalogGrid.rows(rows, columns: columns, id: \.id)) { row in
+            CatalogColumnsRow(row: row, columns: columns, id: \.id) { item in
+                columnCell(item)
+            }
+            .listRowInsets(EdgeInsets(top: 10, leading: 16, bottom: 10, trailing: 16))
+            .listRowSeparatorBetweenCells(
+                isFirst: isFirstSection && row.isFirst,
+                isLast: isLastSection && row.isLast
+            )
+        }
+    }
+
+    @ViewBuilder
+    private func columnCell(_ row: LibraryCustomRow) -> some View {
+        switch row {
+            case .list(let list):
                 columnLink(list)
                     .contextMenu {
                         if !list.isSystem {
@@ -291,12 +308,21 @@ struct LibraryHomeView: View {
                             customListActions(list)
                         }
                     }
-            }
-            .listRowInsets(EdgeInsets(top: 10, leading: 16, bottom: 10, trailing: 16))
-            .listRowSeparatorBetweenCells(
-                isFirst: isFirstSection && row.isFirst,
-                isLast: isLastSection && row.isLast
-            )
+            case .guide(let guide):
+                Button {
+                    router.push(guide.route)
+                } label: {
+                    HStack(spacing: DesignSpacing.sm) {
+                        guideLabel(guide)
+                        Image(systemName: "chevron.right")
+                            .font(.footnote.weight(.semibold))
+                            .foregroundStyle(DesignTheme.textMuted)
+                            .accessibilityHidden(true)
+                    }
+                }
+                .buttonStyle(.borderless)
+                .contextMenu { removeGuideButton(guide) }
+                .accessibilityActions { removeGuideButton(guide) }
         }
     }
 
@@ -337,28 +363,7 @@ struct LibraryHomeView: View {
     /// A watch guide row. Swipe, the context menu, or a VoiceOver action removes it.
     private func guideLink(_ guide: LibraryGuideRow) -> some View {
         NavigationLink(value: guide.route) {
-            HStack(alignment: .center, spacing: DesignSpacing.md) {
-                RemoteImageView(
-                    path: guide.posterPath,
-                    kind: .poster,
-                    width: 64,
-                    aspectRatio: 1,
-                    imageLoader: imageLoader,
-                    placeholderSystemImage: "list.number"
-                )
-                .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: DesignSpacing.xs) {
-                    Text(guide.title)
-                        .font(DesignTypography.section)
-                        .foregroundStyle(DesignTheme.textPrimary)
-                    Text(guide.detail)
-                        .font(DesignTypography.metadata)
-                        .foregroundStyle(DesignTheme.textSecondary)
-                }
-                Spacer(minLength: 0)
-            }
-            .contentShape(Rectangle())
-            .accessibilityElement(children: .combine)
+            guideLabel(guide)
         }
         .listRowInsets(EdgeInsets(top: 10, leading: 16, bottom: 10, trailing: 16))
         .swipeActions(edge: .trailing, allowsFullSwipe: true) {
@@ -370,6 +375,31 @@ struct LibraryHomeView: View {
         .accessibilityActions {
             removeGuideButton(guide)
         }
+    }
+
+    private func guideLabel(_ guide: LibraryGuideRow) -> some View {
+        HStack(alignment: .center, spacing: DesignSpacing.md) {
+            RemoteImageView(
+                path: guide.posterPath,
+                kind: .poster,
+                width: 64,
+                aspectRatio: 1,
+                imageLoader: imageLoader,
+                placeholderSystemImage: "list.number"
+            )
+            .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: DesignSpacing.xs) {
+                Text(guide.title)
+                    .font(DesignTypography.section)
+                    .foregroundStyle(DesignTheme.textPrimary)
+                Text(guide.detail)
+                    .font(DesignTypography.metadata)
+                    .foregroundStyle(DesignTheme.textSecondary)
+            }
+            Spacer(minLength: 0)
+        }
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .combine)
     }
 
     private func removeGuideButton(_ guide: LibraryGuideRow) -> some View {

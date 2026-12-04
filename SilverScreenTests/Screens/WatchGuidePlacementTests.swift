@@ -11,6 +11,7 @@ import XCTest
 @MainActor
 final class WatchGuidePlacementTests: XCTestCase {
     private let guides = WatchGuideFixtures.repository()
+    private let libraryLists = ListsRepository.empty()
     private let emptyPage = Data("""
         {"page": 1, "total_pages": 1, "results": []}
         """.utf8)
@@ -154,6 +155,75 @@ final class WatchGuidePlacementTests: XCTestCase {
         viewModel.segment = .people
 
         XCTAssertTrue(viewModel.displayedGuides.isEmpty)
+    }
+
+    func test_library_newGuide_joinsTheTopOfTheCustomLists() async throws {
+        let viewModel = try await libraryWithGuideAndLists()
+
+        XCTAssertEqual(names(viewModel.displayedCustomRows), ["Finale", "Noir", "Friday"])
+        XCTAssertTrue(viewModel.canReorderLists)
+    }
+
+    func test_library_dragGuideBelowAList_keepsThatPlaceAfterReload() async throws {
+        let viewModel = try await libraryWithGuideAndLists()
+
+        await viewModel.moveCustomRows(from: [0], to: 2)
+        let reopened = LibraryHomeViewModel(lists: libraryLists, watchGuides: guides)
+        await reopened.load()
+
+        XCTAssertEqual(names(viewModel.displayedCustomRows), ["Noir", "Finale", "Friday"])
+        XCTAssertEqual(names(reopened.displayedCustomRows), ["Noir", "Finale", "Friday"])
+    }
+
+    func test_library_dragListAboveGuide_movesTheListInTheListsStore() async throws {
+        let viewModel = try await libraryWithGuideAndLists()
+
+        await viewModel.moveCustomRows(from: [2], to: 0)
+
+        XCTAssertEqual(names(viewModel.displayedCustomRows), ["Friday", "Finale", "Noir"])
+        let stored = try await libraryLists.snapshot().lists(in: .moviesAndTV).filter { !$0.isSystem }
+        XCTAssertEqual(stored.map(\.name), ["Friday", "Noir"])
+    }
+
+    func test_library_whileFindListHidesTheGuide_cannotReorder() async throws {
+        let viewModel = try await libraryWithGuideAndLists()
+
+        viewModel.searchText = "Noir"
+
+        XCTAssertFalse(viewModel.canReorderLists)
+    }
+
+    func test_customRows_guideWhoseListWasDeleted_followsTheListBeforeIt() throws {
+        let (a, b, c) = (customList("A"), customList("B"), customList("C"))
+        let guide = LibraryGuideRow(guide: try XCTUnwrap(guides.guide(id: "finale")))
+        let saved = [a, b].map { LibraryCustomRow.list($0).id } + [LibraryCustomRow.guide(guide).id]
+
+        let rows = LibraryCustomRow.merged(lists: [a, c], guides: [guide], savedOrder: saved)
+
+        XCTAssertEqual(rows.map(\.id), [LibraryCustomRow.list(a).id, LibraryCustomRow.guide(guide).id, LibraryCustomRow.list(c).id])
+    }
+
+    /// Two custom lists, Noir then Friday, and the guide joined through a watched movie.
+    private func libraryWithGuideAndLists() async throws -> LibraryHomeViewModel {
+        _ = try await libraryLists.createList(name: "Noir", segment: .moviesAndTV)
+        _ = try await libraryLists.createList(name: "Friday", segment: .moviesAndTV)
+        _ = try await libraryLists.addToWatched(movieDraft(id: 1))
+        let viewModel = LibraryHomeViewModel(lists: libraryLists, watchGuides: guides)
+        await viewModel.load()
+        return viewModel
+    }
+
+    private func customList(_ name: String) -> LibraryList {
+        LibraryList(id: UUID(), name: name, segment: .moviesAndTV, system: nil, sort: .dateAdded, position: 0)
+    }
+
+    private func names(_ rows: [LibraryCustomRow]) -> [String] {
+        rows.map { row in
+            switch row {
+                case .list(let list): list.name
+                case .guide(let guide): guide.title
+            }
+        }
     }
 
     func test_search_beforeAnyQuery_matchesNoGuides() {

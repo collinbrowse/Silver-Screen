@@ -126,6 +126,13 @@ final class WatchGuidesRepository: Sendable {
         preferences.removeFromLibrary(id)
     }
 
+    /// Where guides sit among the custom lists. See `LibraryCustomRow.merged`.
+    var libraryOrder: [String] { preferences.libraryOrder }
+
+    func setLibraryOrder(_ ids: [String]) {
+        preferences.libraryOrder = ids
+    }
+
     /// Guides that list this movie, or are built around it.
     func memberships(movieID: Int) -> [WatchGuideMembership] {
         guides.compactMap { guide in

@@ -70,9 +70,11 @@ release date or runtime. Tests: `python3 scripts/test_build_watch_guides.py`.
   franchise, or keywords (`marvel`, `mcu`, `doomsday`) shows it above the title results,
   featured or not.
 - **Library:** once a movie from the guide is on Watched, or a series from it is on
-  Watched or In Progress, the guide joins a section under the pinned lists in Movies &
-  TV. It stays there, even if that title is unmarked, until the person removes it
-  (swipe or context menu). A removed guide does not come back on its own; the
+  Watched or In Progress, the guide joins the top of the custom lists in Movies & TV.
+  It sits among those lists and drags into any place like one (`LibraryCustomRow`; the
+  lists store keeps list order, `WatchGuidePreferencesStore.libraryOrder` keeps which
+  list each guide follows). It stays, even if that title is unmarked, until the person
+  removes it (swipe or context menu). A removed guide does not come back on its own; the
   Add to Library button at the top right of the guide screen puts it back, and the same
   button removes a guide that is already in the Library.
 - **Detail screens:** a movie, series, or season in a guide shows a card under its rating

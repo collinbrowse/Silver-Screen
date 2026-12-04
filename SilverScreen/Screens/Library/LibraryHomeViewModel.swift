@@ -16,6 +16,8 @@ final class LibraryHomeViewModel {
 
     /// Watch guides in the Library, refreshed with each load. Read through `displayedGuides`.
     private(set) var guideRows: [LibraryGuideRow] = []
+    /// Which list each guide follows in the custom section. See `LibraryCustomRow.merged`.
+    private var libraryOrder: [String] = []
 
     private let lists: ListsRepository
     private let watchGuides: WatchGuidesRepository
@@ -25,7 +27,7 @@ final class LibraryHomeViewModel {
         self.watchGuides = watchGuides
     }
 
-    /// Guides shown under the pinned lists: Movies & TV only, filtered by Find list.
+    /// Guides shown among the custom lists: Movies & TV only, filtered by Find list.
     var displayedGuides: [LibraryGuideRow] {
         guard segment == .moviesAndTV else { return [] }
         let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -44,12 +46,24 @@ final class LibraryHomeViewModel {
         return LibraryQuery.lists(in: segment, snapshot: snapshot, matching: searchText)
     }
 
-    /// Dragging is off while Find list is hiding a custom row.
+    /// The custom section: the person's lists with their watch guides among them.
+    var displayedCustomRows: [LibraryCustomRow] {
+        LibraryCustomRow.merged(
+            lists: displayedLists.filter { !$0.isSystem },
+            guides: displayedGuides,
+            savedOrder: libraryOrder
+        )
+    }
+
+    /// Dragging is off while Find list is hiding a custom row or guide.
     var canReorderLists: Bool {
         guard case .loaded(let snapshot, _) = state else { return false }
         let allCustom = snapshot.lists(in: segment).filter { !$0.isSystem }
         let shownCustom = displayedLists.filter { !$0.isSystem }
-        return !allCustom.isEmpty && shownCustom.count == allCustom.count
+        let allGuides = segment == .moviesAndTV ? guideRows.count : 0
+        return allCustom.count + allGuides > 0
+            && shownCustom.count == allCustom.count
+            && displayedGuides.count == allGuides
     }
 
     /// The Movies & TV segment holds no titles yet, so the Library offers onboarding again.
@@ -94,6 +108,7 @@ final class LibraryHomeViewModel {
         do {
             let snapshot = try await lists.snapshot()
             guideRows = Self.guideRows(for: snapshot, in: watchGuides)
+            libraryOrder = watchGuides.libraryOrder
             state = .loaded(snapshot)
         } catch is CancellationError {
             return
@@ -150,10 +165,23 @@ final class LibraryHomeViewModel {
         }
     }
 
-    func moveLists(from source: IndexSet, to destination: Int) async {
+    /// Drags rows in the custom section, guides included. Guides' places are saved with
+    /// the guide preferences; lists move in the lists store as before.
+    func moveCustomRows(from source: IndexSet, to destination: Int) async {
         guard canReorderLists else { return }
+        let rows = displayedCustomRows
+        var moved = rows
+        moved.move(fromOffsets: source, toOffset: destination)
+        libraryOrder = moved.map(\.id)
+        watchGuides.setLibraryOrder(libraryOrder)
+
+        // The same move counted over lists alone, which is what the lists store keeps.
+        let listOffsets = rows.indices.filter { !rows[$0].isGuide }
+        let listSource = IndexSet(source.compactMap { listOffsets.firstIndex(of: $0) })
+        guard !listSource.isEmpty else { return }
+        let listDestination = listOffsets.filter { $0 < destination }.count
         do {
-            try await lists.moveLists(in: segment, fromOffsets: source, toOffset: destination)
+            try await lists.moveLists(in: segment, fromOffsets: listSource, toOffset: listDestination)
             await load()
         } catch is CancellationError {
             return

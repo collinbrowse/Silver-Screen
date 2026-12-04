@@ -3,7 +3,8 @@
 //  SilverScreen
 //
 //  What the device remembers about watch guides, in UserDefaults: guides dismissed
-//  from Browse, guides in the Library, and guides the person removed from it.
+//  from Browse, guides in the Library, guides the person removed from it, and where
+//  each guide sits among the custom lists.
 //
 
 import Foundation
@@ -25,6 +26,7 @@ struct WatchGuidePreferencesStore: Sendable {
         static let dismissedFromBrowse = "watchGuide.dismissedFromBrowse"
         static let inLibrary = "watchGuide.inLibrary"
         static let removedFromLibrary = "watchGuide.removedFromLibrary"
+        static let libraryOrder = "watchGuide.libraryOrder"
     }
 
     /// Guides whose Browse card the person closed.
@@ -33,6 +35,14 @@ struct WatchGuidePreferencesStore: Sendable {
     var inLibrary: [String] { defaults.stringArray(forKey: Key.inLibrary) ?? [] }
     /// Guides the person took out of the Library. They are not added back on their own.
     var removedFromLibrary: Set<String> { ids(Key.removedFromLibrary) }
+
+    /// The Library's custom section as the person last arranged it, as
+    /// `LibraryCustomRow` ids. Lists keep their own order in the lists store; this
+    /// only says which list each guide follows.
+    var libraryOrder: [String] {
+        get { defaults.stringArray(forKey: Key.libraryOrder) ?? [] }
+        nonmutating set { defaults.set(newValue, forKey: Key.libraryOrder) }
+    }
 
     func dismissFromBrowse(_ id: String) {
         insert(id, into: Key.dismissedFromBrowse)

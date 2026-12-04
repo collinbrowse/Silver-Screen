@@ -278,6 +278,7 @@
 		L1B000132788B823003D8011 /* LibraryHomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = L1B000142788B823003D8011 /* LibraryHomeView.swift */; };
 		L1B000152788B823003D8011 /* LibraryHomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = L1B000162788B823003D8011 /* LibraryHomeViewModel.swift */; };
 		60210ECFB2FB4A09ACFE75BB /* LibraryGuideRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84C90D95B470423A9F90B155 /* LibraryGuideRow.swift */; };
+		7CFE2B6D4C81495D821BD374 /* LibraryCustomRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D03B7341D544AECADF2C72C /* LibraryCustomRow.swift */; };
 		L1B000172788B823003D8011 /* LibraryDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = L1B000182788B823003D8011 /* LibraryDetailView.swift */; };
 		L1B000192788B823003D8011 /* LibraryDetailViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = L1B0001A2788B823003D8011 /* LibraryDetailViewModel.swift */; };
 		L1B0001B2788B823003D8011 /* ListsRepositoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = L1B0001C2788B823003D8011 /* ListsRepositoryTests.swift */; };
@@ -670,6 +671,7 @@
 		L1B000142788B823003D8011 /* LibraryHomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryHomeView.swift; sourceTree = "<group>"; };
 		L1B000162788B823003D8011 /* LibraryHomeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryHomeViewModel.swift; sourceTree = "<group>"; };
 		84C90D95B470423A9F90B155 /* LibraryGuideRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryGuideRow.swift; sourceTree = "<group>"; };
+		1D03B7341D544AECADF2C72C /* LibraryCustomRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryCustomRow.swift; sourceTree = "<group>"; };
 		L1B000182788B823003D8011 /* LibraryDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryDetailView.swift; sourceTree = "<group>"; };
 		L1B0001A2788B823003D8011 /* LibraryDetailViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryDetailViewModel.swift; sourceTree = "<group>"; };
 		L1B0001C2788B823003D8011 /* ListsRepositoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListsRepositoryTests.swift; sourceTree = "<group>"; };
@@ -1006,6 +1008,7 @@
 				L1B000242788B823003D8011 /* LibraryListCoverView.swift */,
 				L1B000162788B823003D8011 /* LibraryHomeViewModel.swift */,
 				84C90D95B470423A9F90B155 /* LibraryGuideRow.swift */,
+				1D03B7341D544AECADF2C72C /* LibraryCustomRow.swift */,
 				L1B000182788B823003D8011 /* LibraryDetailView.swift */,
 				L1B0001A2788B823003D8011 /* LibraryDetailViewModel.swift */,
 			);
@@ -1852,6 +1855,7 @@
 				L1B000232788B823003D8011 /* LibraryListCoverView.swift in Sources */,
 				L1B000152788B823003D8011 /* LibraryHomeViewModel.swift in Sources */,
 				60210ECFB2FB4A09ACFE75BB /* LibraryGuideRow.swift in Sources */,
+				7CFE2B6D4C81495D821BD374 /* LibraryCustomRow.swift in Sources */,
 				L1B000172788B823003D8011 /* LibraryDetailView.swift in Sources */,
 				L1B000192788B823003D8011 /* LibraryDetailViewModel.swift in Sources */,
 				C77D45342788B821003D8011 /* SceneDelegate.swift in Sources */,
