@@ -172,22 +172,34 @@ final class LibraryHomeViewModel {
         let rows = displayedCustomRows
         var moved = rows
         moved.move(fromOffsets: source, toOffset: destination)
-        libraryOrder = moved.map(\.id)
-        watchGuides.setLibraryOrder(libraryOrder)
+        let newOrder = moved.map(\.id)
 
         // The same move counted over lists alone, which is what the lists store keeps.
         let listOffsets = rows.indices.filter { !rows[$0].isGuide }
         let listSource = IndexSet(source.compactMap { listOffsets.firstIndex(of: $0) })
-        guard !listSource.isEmpty else { return }
+        guard !listSource.isEmpty else {
+            saveGuideOrder(newOrder)
+            return
+        }
         let listDestination = listOffsets.filter { $0 < destination }.count
         do {
             try await lists.moveLists(in: segment, fromOffsets: listSource, toOffset: listDestination)
+            // Saved only once the lists moved, so a failed move leaves guides where they were.
+            saveGuideOrder(newOrder)
             await load()
         } catch is CancellationError {
             return
         } catch {
             fail(with: .persistence)
         }
+    }
+
+    /// Remembers where guides sit. Guides live only in Movies & TV, so a drag in
+    /// People, whose rows hold no guide tokens, must not overwrite their places.
+    private func saveGuideOrder(_ order: [String]) {
+        guard segment == .moviesAndTV else { return }
+        libraryOrder = order
+        watchGuides.setLibraryOrder(order)
     }
 
     /// Adds any guide with a watched title, then lists every guide in the Library.

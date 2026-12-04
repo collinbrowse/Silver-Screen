@@ -5,6 +5,7 @@
 //  The guide cards and links each screen's view model hands its view.
 //
 
+import Synchronization
 import XCTest
 @testable import SilverScreen
 
@@ -98,6 +99,23 @@ final class WatchGuidePlacementTests: XCTestCase {
         XCTAssertEqual(viewModel.matchingGuideFeatures.map(\.id), ["finale"])
     }
 
+    func test_browse_refreshFeaturedGuides_whenTheWindowOpensLater_featuresTheGuide() {
+        let clock = TestClock(WatchGuideFixtures.date("2026-01-01"))
+        let client = FakeHTTPClient(stub: .success(emptyPage))
+        let viewModel = BrowseListViewModel(
+            movies: MovieRepository.test(client: client),
+            shows: TVRepository.test(client: client),
+            annotations: .empty(),
+            watchGuides: guides,
+            today: { clock.now }
+        )
+
+        clock.now = WatchGuideFixtures.date("2026-12-03")
+        viewModel.refreshFeaturedGuides()
+
+        XCTAssertEqual(viewModel.featuredGuides.map(\.headline), ["Get ready for Finale"])
+    }
+
     func test_browse_dismissFeaturedGuide_removesTheCard() {
         let viewModel = makeBrowse(today: WatchGuideFixtures.date("2026-12-03"))
 
@@ -183,6 +201,21 @@ final class WatchGuidePlacementTests: XCTestCase {
         XCTAssertEqual(names(viewModel.displayedCustomRows), ["Friday", "Finale", "Noir"])
         let stored = try await libraryLists.snapshot().lists(in: .moviesAndTV).filter { !$0.isSystem }
         XCTAssertEqual(stored.map(\.name), ["Friday", "Noir"])
+    }
+
+    func test_library_dragInPeople_keepsTheGuidesPlace() async throws {
+        let viewModel = try await libraryWithGuideAndLists()
+        await viewModel.moveCustomRows(from: [0], to: 2)
+        _ = try await libraryLists.createList(name: "Directors", segment: .people)
+        _ = try await libraryLists.createList(name: "Actors", segment: .people)
+        viewModel.segment = .people
+        await viewModel.load()
+
+        await viewModel.moveCustomRows(from: [1], to: 0)
+        let reopened = LibraryHomeViewModel(lists: libraryLists, watchGuides: guides)
+        await reopened.load()
+
+        XCTAssertEqual(names(reopened.displayedCustomRows), ["Noir", "Finale", "Friday"])
     }
 
     func test_library_whileFindListHidesTheGuide_cannotReorder() async throws {
@@ -289,5 +322,19 @@ final class WatchGuidePlacementTests: XCTestCase {
             sleeper: NoopSleeper(),
             now: { now }
         )
+    }
+}
+
+/// A date a test can move forward between calls to a view model's `today`.
+private final class TestClock: Sendable {
+    private let value: Mutex<Date>
+
+    init(_ date: Date) {
+        value = Mutex(date)
+    }
+
+    var now: Date {
+        get { value.withLock { $0 } }
+        set { value.withLock { $0 = newValue } }
     }
 }

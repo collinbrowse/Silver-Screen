@@ -40,6 +40,7 @@ struct BrowseListView: View {
             }
         }
         .onAppear {
+            viewModel.refreshFeaturedGuides()
             Task { await viewModel.reloadDisplayedScores() }
         }
         .onChange(of: router?.path.count ?? 0) { _, _ in

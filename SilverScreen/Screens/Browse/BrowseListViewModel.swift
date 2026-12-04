@@ -64,14 +64,19 @@ final class BrowseListViewModel {
     }
 
     /// Guides promoted above the list: release within the feature window and not
-    /// closed with the card's X. Refreshed on load, so a guide drops off once its
-    /// window ends.
+    /// closed with the card's X. Refreshed each time Browse appears and on pull to
+    /// refresh, so a guide joins and drops off as its window opens and ends.
     private(set) var featuredGuides: [WatchGuideFeature]
 
     /// Closes a guide's Browse card for good. Search and the Library still list it.
     func dismissFeaturedGuide(id: String) {
         watchGuides.dismissFromBrowse(id: id)
         featuredGuides.removeAll { $0.id == id }
+    }
+
+    /// Re-reads the feature window against today's date.
+    func refreshFeaturedGuides() {
+        featuredGuides = Self.featuredGuides(in: watchGuides, now: today())
     }
 
     private static func featuredGuides(in guides: WatchGuidesRepository, now: Date) -> [WatchGuideFeature] {
@@ -89,7 +94,7 @@ final class BrowseListViewModel {
 
     /// Pull to refresh. The rows stay up until the new first page arrives.
     func refresh() async {
-        featuredGuides = Self.featuredGuides(in: watchGuides, now: today())
+        refreshFeaturedGuides()
         await reload(keepVisible: true)
     }
 
