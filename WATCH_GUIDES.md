@@ -47,3 +47,13 @@ release date or runtime. Tests: `python3 scripts/test_build_watch_guides.py`.
   marking a row would mark the whole series, so seasons are checked off on their own screen.
 - A guide is featured on Browse from 120 days before its target's release until 45 days
   after (`WatchGuidesRepository.featureLeadDays` and `featureTrailDays`).
+
+## Where people find a guide
+
+- **Browse:** a Watch Guide card above the list while the guide is featured.
+- **Search:** every guide sits above the award shelves on the empty Search page, and a
+  query that matches a guide's title, franchise, or keywords (`marvel`, `mcu`,
+  `doomsday`) shows it above the title results.
+- **Detail screens:** a movie, series, or season in a guide shows a card under its rating
+  ("No. 3 of 63 in story order") that opens the guide. The target film's card says how
+  many titles lead into it.

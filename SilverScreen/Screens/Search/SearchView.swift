@@ -25,6 +25,21 @@ struct SearchView: View {
     /// Mirrors the system search field's focus. Not passed into `.searchable`,
     /// because binding `isPresented` clears the visible query after a pop.
     @State private var fieldPresented = false
+    @Environment(\.watchGuides) private var watchGuides
+
+    /// Every guide, for the shelf page.
+    private var allGuideFeatures: [WatchGuideFeature] {
+        let now = Date()
+        return (watchGuides?.guides ?? []).map { WatchGuideFeature(guide: $0, now: now) }
+    }
+
+    /// Guides that match the committed query, shown above the title results.
+    private var matchingGuideFeatures: [WatchGuideFeature] {
+        guard let watchGuides else { return [] }
+        let now = Date()
+        return WatchGuideFeature.guides(matching: viewModel.committedQuery, in: watchGuides)
+            .map { WatchGuideFeature(guide: $0, now: now) }
+    }
 
     var body: some View {
         Group {
@@ -119,6 +134,16 @@ struct SearchView: View {
             let columns = ShelfGridMetrics.columnCount(forWidth: width)
             ScrollView {
                 VStack(alignment: .leading, spacing: DesignSpacing.lg) {
+                    if !allGuideFeatures.isEmpty {
+                        VStack(alignment: .leading, spacing: DesignSpacing.sm) {
+                            ForEach(allGuideFeatures) { feature in
+                                WatchGuideFeatureCard(feature: feature, imageLoader: imageLoader) { route in
+                                    open(route)
+                                }
+                            }
+                        }
+                        .padding(.horizontal, DesignSpacing.lg)
+                    }
                     shelves(
                         viewModel.shelves,
                         id: \.id,
@@ -239,6 +264,20 @@ struct SearchView: View {
     private func previewList(_ sections: SearchPreviewSections, activity: LoadActivity) -> some View {
         CatalogColumnsReader { columns in
             List {
+                let guides = matchingGuideFeatures
+                if !guides.isEmpty {
+                    Section {
+                        ForEach(guides) { feature in
+                            WatchGuideFeatureCard(feature: feature, imageLoader: imageLoader) { route in
+                                open(route)
+                            }
+                            .listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 8, trailing: 16))
+                            .listRowSeparator(.hidden)
+                        }
+                    } header: {
+                        Text("Watch Guides")
+                    }
+                }
                 switch sections.emphasis {
                     case .titlesFirst:
                         previewMoviesSection(sections.movies, columns: columns)
