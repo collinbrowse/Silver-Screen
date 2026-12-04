@@ -143,6 +143,15 @@ struct AppRouteDestination: View {
                     router: router,
                     scope: DiaryScope(subject: DiarySubject(kind: kind, tmdbID: id, episode: episode), title: title)
                 )
+            case .watchGuide(let id):
+                WatchGuideRouteView(
+                    guideID: id,
+                    tvWatch: tvWatch,
+                    lists: lists,
+                    listsIndex: listsIndex,
+                    imageLoader: imageLoader,
+                    router: router
+                )
             case .genreBrowse(let genre):
                 GenreBrowseView(
                     genre: genre,

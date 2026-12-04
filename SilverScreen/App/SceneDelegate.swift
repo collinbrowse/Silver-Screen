@@ -110,6 +110,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             .offlineBanner()
             .environment(dependencies.diary)
             .environment(dependencies.network)
+            .environment(\.watchGuides, dependencies.watchGuides)
             if let seedURL = demo?.seedURL {
                 // A demo launch holds the first frame until the seed is written, so
                 // screens never read an empty library and miss the seeded rows.
