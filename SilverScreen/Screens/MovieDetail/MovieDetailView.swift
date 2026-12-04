@@ -213,7 +213,7 @@ struct MovieDetailView: View {
             case .rating:
                 VStack(alignment: .leading, spacing: DesignSpacing.md) {
                     ratingCard(content)
-                    WatchGuideLinkCard(subject: .movie(id: content.detail.id), router: router)
+                    WatchGuideLinkCard(links: viewModel.watchGuideLinks, router: router)
                 }
             case .watchHistory:
                 if let watchHistory {

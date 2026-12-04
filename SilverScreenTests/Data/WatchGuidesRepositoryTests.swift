@@ -9,6 +9,7 @@ import XCTest
 /// Catalog JSON shaped like `build_watch_guides.py` output, for repository and view model tests.
 enum WatchGuideFixtures {
     /// Story order: Origins (2011), Show S1 (2021), Sequel (2008, released first), Show S2 (no date).
+    /// Origins and Show S2 are essentials.
     static let catalogJSON = """
     {
       "generatedAt": "2026-12-03T00:00:00Z",
@@ -23,7 +24,7 @@ enum WatchGuideFixtures {
         "entries": [
           {"key": "movie-1", "kind": "movie", "movieID": 1, "title": "Origins", "posterPath": "/1.jpg",
            "releaseDate": "2011-07-22", "runtimeMinutes": 120, "genres": ["Action"], "voteAverage": 7,
-           "popularity": 10, "storyPosition": 1},
+           "popularity": 10, "storyPosition": 1, "essential": true, "essentialNote": "Introduces the hero."},
           {"key": "season-9-1", "kind": "season", "seriesID": 9, "seasonNumber": 1, "episodeCount": 4,
            "title": "Show", "posterPath": "/s1.jpg", "releaseDate": "2021-06-09", "runtimeMinutes": 200,
            "genres": ["Drama"], "voteAverage": 8, "popularity": 20, "storyPosition": 2,
@@ -31,15 +32,24 @@ enum WatchGuideFixtures {
           {"key": "movie-2", "kind": "movie", "movieID": 2, "title": "Sequel", "posterPath": "/2.jpg",
            "releaseDate": "2008-04-30", "runtimeMinutes": 90, "storyPosition": 3},
           {"key": "season-9-2", "kind": "season", "seriesID": 9, "seasonNumber": 2, "episodeCount": 6,
-           "title": "Show", "runtimeMinutes": 300, "storyPosition": 4},
+           "title": "Show", "runtimeMinutes": 300, "storyPosition": 4, "essential": true,
+           "essentialNote": "Sets up the finale."},
           {"key": "broken", "kind": "movie", "title": "No id", "storyPosition": 5}
         ]
       }]
     }
     """
 
-    static func repository() -> WatchGuidesRepository {
-        WatchGuidesRepository(data: Data(catalogJSON.utf8), logger: SilentLogger())
+    /// A repository over the fixture catalog with its own empty preferences suite.
+    static func repository(preferences: WatchGuidePreferencesStore = freshPreferences()) -> WatchGuidesRepository {
+        WatchGuidesRepository(data: Data(catalogJSON.utf8), logger: SilentLogger(), preferences: preferences)
+    }
+
+    /// An empty UserDefaults suite, so dismissals and Library changes never leak between tests.
+    static func freshPreferences() -> WatchGuidePreferencesStore {
+        let name = "WatchGuideTests-\(UUID().uuidString)"
+        UserDefaults().removePersistentDomain(forName: name)
+        return WatchGuidePreferencesStore(suiteName: name)
     }
 
     static func date(_ raw: String) -> Date {
@@ -53,6 +63,14 @@ final class WatchGuidesRepositoryTests: XCTestCase {
 
         XCTAssertEqual(guide?.entries.map(\.id), ["movie-1", "season-9-1", "movie-2", "season-9-2"])
         XCTAssertEqual(guide?.target.releaseDate, WatchGuideFixtures.date("2026-12-16"))
+    }
+
+    func test_decode_readsEssentialsAndTheirNotes() throws {
+        let guide = try XCTUnwrap(WatchGuideFixtures.repository().guide(id: "finale"))
+
+        XCTAssertEqual(guide.entries.filter(\.isEssential).map(\.id), ["movie-1", "season-9-2"])
+        XCTAssertEqual(guide.entries.first?.essentialNote, "Introduces the hero.")
+        XCTAssertTrue(guide.hasEssentials)
     }
 
     func test_decode_whenFileIsMalformed_hasNoGuides() {
@@ -114,6 +132,45 @@ final class WatchGuidesRepositoryTests: XCTestCase {
 
         XCTAssertTrue(repository.featured(now: WatchGuideFixtures.date("2026-01-01")).isEmpty)
         XCTAssertTrue(repository.featured(now: WatchGuideFixtures.date("2027-03-01")).isEmpty)
+    }
+
+    func test_featuredOnBrowse_afterDismiss_dropsTheGuideButSearchStillFeaturesIt() {
+        let repository = WatchGuideFixtures.repository()
+        let now = WatchGuideFixtures.date("2026-12-03")
+
+        repository.dismissFromBrowse(id: "finale")
+
+        XCTAssertTrue(repository.featuredOnBrowse(now: now).isEmpty)
+        XCTAssertEqual(repository.featured(now: now).map(\.id), ["finale"])
+    }
+
+    func test_dismissFromBrowse_isRememberedAcrossLaunches() {
+        let preferences = WatchGuideFixtures.freshPreferences()
+        WatchGuideFixtures.repository(preferences: preferences).dismissFromBrowse(id: "finale")
+
+        let relaunched = WatchGuideFixtures.repository(preferences: preferences)
+
+        XCTAssertTrue(relaunched.featuredOnBrowse(now: WatchGuideFixtures.date("2026-12-03")).isEmpty)
+    }
+
+    func test_libraryGuides_withNothingWatched_isEmpty() {
+        XCTAssertTrue(WatchGuideFixtures.repository().libraryGuides { _ in false }.isEmpty)
+    }
+
+    func test_libraryGuides_onceWatched_staysAfterTheTitleIsUnmarked() {
+        let repository = WatchGuideFixtures.repository()
+
+        XCTAssertEqual(repository.libraryGuides { _ in true }.map(\.id), ["finale"])
+        XCTAssertEqual(repository.libraryGuides { _ in false }.map(\.id), ["finale"])
+    }
+
+    func test_libraryGuides_afterRemove_doesNotComeBackOnItsOwn() {
+        let repository = WatchGuideFixtures.repository()
+        _ = repository.libraryGuides { _ in true }
+
+        repository.removeFromLibrary(id: "finale")
+
+        XCTAssertTrue(repository.libraryGuides { _ in true }.isEmpty)
     }
 
     func test_hasArrived_usesTheDeviceCalendarDayNotTheUTCInstant() throws {

@@ -17,6 +17,7 @@ struct SearchTabRoot: View {
     let annotations: AnnotationsRepository
     let tvWatch: TVWatchRepository
     let awards: AwardsRepository
+    let watchGuides: WatchGuidesRepository
 
     var body: some View {
         NavigationStack(path: $router.path) {
@@ -40,6 +41,7 @@ struct SearchTabRoot: View {
                     annotations: annotations,
                     tvWatch: tvWatch,
                     awards: awards,
+                    watchGuides: watchGuides,
                     imageLoader: imageLoader,
                     router: router
                 )

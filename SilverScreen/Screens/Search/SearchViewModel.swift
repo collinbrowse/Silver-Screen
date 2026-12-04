@@ -35,6 +35,8 @@ final class SearchViewModel {
     private let annotations: AnnotationsRepository
     private let tvWatch: TVWatchRepository?
     private let awards: AwardsRepository
+    private let watchGuides: WatchGuidesRepository
+    private let now: () -> Date
     private let sleeper: any Sleeper
     private let locale: Locale
 
@@ -58,8 +60,10 @@ final class SearchViewModel {
         annotations: AnnotationsRepository,
         tvWatch: TVWatchRepository? = nil,
         awards: AwardsRepository = AwardsRepository(catalog: .empty),
+        watchGuides: WatchGuidesRepository = WatchGuidesRepository(guides: []),
         sleeper: any Sleeper = TaskSleeper(),
-        locale: Locale = .current
+        locale: Locale = .current,
+        now: @escaping () -> Date = Date.init
     ) {
         self.movies = movies
         self.shows = shows
@@ -67,8 +71,25 @@ final class SearchViewModel {
         self.annotations = annotations
         self.tvWatch = tvWatch
         self.awards = awards
+        self.watchGuides = watchGuides
+        self.now = now
         self.sleeper = sleeper
         self.locale = locale
+    }
+
+    /// The award section of the empty Search page: a card for each guide inside its
+    /// feature window (up to 45 days after release), then the award shelves.
+    var homeShelves: [SearchShelf] {
+        let now = now()
+        let guides = watchGuides.featured(now: now).map { SearchShelf.guide(WatchGuideFeature(guide: $0, now: now)) }
+        return guides + shelves.map(SearchShelf.award)
+    }
+
+    /// Guides that match the committed query, listed above the title results.
+    var matchingGuideFeatures: [WatchGuideFeature] {
+        let now = now()
+        return WatchGuideFeature.guides(matching: committedQuery, in: watchGuides)
+            .map { WatchGuideFeature(guide: $0, now: now) }
     }
 
     /// Shelves stay up while the field is empty and not showing the focused placeholder.

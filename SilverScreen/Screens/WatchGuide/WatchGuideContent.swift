@@ -8,6 +8,14 @@
 
 import Foundation
 
+/// Which titles the guide lists.
+enum WatchGuideScope: String, Sendable, Hashable {
+    /// Every film and season in the guide.
+    case all
+    /// Only the short list that introduces characters or storylines in the target.
+    case essentials
+}
+
 /// One guide, ready to render.
 struct WatchGuideContent: Sendable, Equatable {
     let title: String
@@ -18,11 +26,16 @@ struct WatchGuideContent: Sendable, Equatable {
     let posterPath: String?
     let targetRoute: Route
     let order: WatchGuideOrder
+    let scope: WatchGuideScope
+    /// "All 63", for the scope control.
+    let allLabel: String
+    /// "Essentials 14", or nil when the guide has no short list (the control is hidden).
+    let essentialsLabel: String?
     let hidesWatched: Bool
     let progress: WatchGuideProgress
     /// The first released, unwatched entry in the chosen order. Nil when caught up.
     let upNext: WatchGuideRow?
-    /// Rows in the chosen order, without watched rows when `hidesWatched` is on.
+    /// Rows in the chosen scope and order, without watched rows when `hidesWatched` is on.
     let rows: [WatchGuideRow]
     /// Explains where the chosen order comes from.
     let orderFootnote: String
@@ -50,13 +63,15 @@ struct WatchGuideProgress: Sendable, Equatable {
 /// One film or season in the list.
 struct WatchGuideRow: Identifiable, Sendable, Equatable {
     let id: String
-    /// 1-based place in the chosen order, counted before Hide Watched filters rows.
+    /// 1-based place in the chosen scope and order, counted before Hide Watched filters rows.
     let number: Int
     let title: String
     /// "2008 · 2h 6m" for a movie; "Season 2 · 6 episodes" for a season.
     let detailLine: String
     /// "3 of 6 episodes", "Coming Dec 18, 2026", or nil.
     let statusLine: String?
+    /// Why the title is essential. Set only in the Essentials scope.
+    let essentialNote: String?
     let isWatched: Bool
     let isReleased: Bool
     let imagePath: String?

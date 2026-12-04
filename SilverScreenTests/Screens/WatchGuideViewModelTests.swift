@@ -30,23 +30,95 @@ final class WatchGuideViewModelTests: XCTestCase {
         )
     }
 
-    private func viewModel(defaults: UserDefaults) -> WatchGuideViewModel {
+    func test_content_essentials_listsOnlyEssentialsNumberedFromOne() throws {
+        let content = try WatchGuideViewModel.content(
+            guide: guide(),
+            order: .story,
+            scope: .essentials,
+            hidesWatched: false,
+            isMovieWatched: { _ in false },
+            completedEpisodes: [:],
+            now: now
+        )
+
+        XCTAssertEqual(content.rows.map(\.id), ["movie-1", "season-9-2"])
+        XCTAssertEqual(content.rows.map(\.number), [1, 2])
+        XCTAssertEqual(content.rows.map(\.essentialNote), ["Introduces the hero.", "Sets up the finale."])
+        XCTAssertEqual(content.progress.total, 2)
+        XCTAssertEqual(content.essentialsLabel, "Essentials 2")
+    }
+
+    func test_content_allScope_hidesEssentialNotes() throws {
+        let content = try content(order: .story)
+
+        XCTAssertEqual(content.rows.count, 4)
+        XCTAssertTrue(content.rows.allSatisfy { $0.essentialNote == nil })
+        XCTAssertEqual(content.allLabel, "All 4")
+    }
+
+    func test_content_essentials_countsOnlyEssentialsAsWatched() throws {
+        let content = try WatchGuideViewModel.content(
+            guide: guide(),
+            order: .story,
+            scope: .essentials,
+            hidesWatched: false,
+            isMovieWatched: { $0 == 1 || $0 == 2 },
+            completedEpisodes: [:],
+            now: now
+        )
+
+        XCTAssertEqual(content.progress.watched, 1)
+        // The only essential left, Show S2, has no release date yet.
+        XCTAssertNil(content.upNext)
+    }
+
+    func test_setScope_essentials_thenAll_restoresEveryRow() async {
+        let viewModel = viewModel()
+        await viewModel.load()
+
+        viewModel.setScope(.essentials)
+        guard case .loaded(let essentials, _) = viewModel.state else { return XCTFail("expected loaded") }
+        viewModel.setScope(.all)
+        guard case .loaded(let all, _) = viewModel.state else { return XCTFail("expected loaded") }
+
+        XCTAssertEqual(essentials.rows.count, 2)
+        XCTAssertEqual(all.rows.count, 4)
+    }
+
+    func test_toggleLibrary_addsTheGuideThenRemovesIt() {
+        let guides = WatchGuideFixtures.repository()
+        let viewModel = viewModel(guides: guides)
+        XCTAssertFalse(viewModel.isInLibrary)
+
+        viewModel.toggleLibrary()
+        XCTAssertTrue(viewModel.isInLibrary)
+        XCTAssertTrue(guides.isInLibrary(id: "finale"))
+
+        viewModel.toggleLibrary()
+        XCTAssertFalse(viewModel.isInLibrary)
+        XCTAssertFalse(guides.isInLibrary(id: "finale"))
+    }
+
+    func test_toggleLibrary_bringsBackAGuideRemovedFromTheLibrary() {
+        let guides = WatchGuideFixtures.repository()
+        _ = guides.libraryGuides { _ in true }
+        guides.removeFromLibrary(id: "finale")
+        let viewModel = viewModel(guides: guides)
+
+        viewModel.toggleLibrary()
+
+        XCTAssertEqual(guides.libraryGuides { _ in false }.map(\.id), ["finale"])
+    }
+
+    private func viewModel(guides: WatchGuidesRepository = WatchGuideFixtures.repository()) -> WatchGuideViewModel {
         let tvWatch = TVWatchRepository(store: InMemoryTVWatchStore(), lists: .empty(), logger: SilentLogger())
         return WatchGuideViewModel(
             guideID: "finale",
-            guides: WatchGuideFixtures.repository(),
+            guides: guides,
             tvWatch: tvWatch,
             listsIndex: ListsIndex(),
-            defaults: defaults,
             now: { [now] in now }
         )
-    }
-
-    private func scratchDefaults() -> UserDefaults {
-        let name = "WatchGuideViewModelTests.\(UUID().uuidString)"
-        let defaults = UserDefaults(suiteName: name)!
-        addTeardownBlock { defaults.removePersistentDomain(forName: name) }
-        return defaults
     }
 
     func test_content_releaseOrder_numbersRowsByPremiere() throws {
@@ -126,8 +198,7 @@ final class WatchGuideViewModelTests: XCTestCase {
             guideID: "missing",
             guides: WatchGuideFixtures.repository(),
             tvWatch: TVWatchRepository(store: InMemoryTVWatchStore(), lists: .empty(), logger: SilentLogger()),
-            listsIndex: ListsIndex(),
-            defaults: scratchDefaults()
+            listsIndex: ListsIndex()
         )
 
         await viewModel.load()
@@ -136,7 +207,7 @@ final class WatchGuideViewModelTests: XCTestCase {
     }
 
     func test_load_withEmptyLibrary_loadsEveryRowUnwatched() async throws {
-        let viewModel = viewModel(defaults: scratchDefaults())
+        let viewModel = viewModel()
 
         await viewModel.load()
 
@@ -145,13 +216,23 @@ final class WatchGuideViewModelTests: XCTestCase {
         XCTAssertEqual(content.rows.count, 4)
     }
 
-    func test_setOrder_isRememberedForTheNextGuide() async {
-        let defaults = scratchDefaults()
-        let first = viewModel(defaults: defaults)
+    func test_load_opensInStoryOrder() async {
+        let viewModel = viewModel()
+
+        await viewModel.load()
+
+        guard case .loaded(let content, _) = viewModel.state else { return XCTFail("expected loaded") }
+        XCTAssertEqual(content.order, .story)
+        XCTAssertEqual(content.rows.map(\.id), ["movie-1", "season-9-1", "movie-2", "season-9-2"])
+    }
+
+    func test_setOrder_release_isNotCarriedToTheNextGuideScreen() async {
+        let guides = WatchGuideFixtures.repository()
+        let first = viewModel(guides: guides)
         await first.load()
 
-        first.setOrder(.story)
-        let second = viewModel(defaults: defaults)
+        first.setOrder(.release)
+        let second = viewModel(guides: guides)
         await second.load()
 
         guard case .loaded(let content, _) = second.state else { return XCTFail("expected loaded") }

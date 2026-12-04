@@ -14,10 +14,31 @@ final class LibraryHomeViewModel {
     var searchText: String = ""
     var nameError: String?
 
-    private let lists: ListsRepository
+    /// Watch guides in the Library, refreshed with each load. Read through `displayedGuides`.
+    private(set) var guideRows: [LibraryGuideRow] = []
+    /// Which list each guide follows in the custom section. See `LibraryCustomRow.merged`.
+    private var libraryOrder: [String] = []
 
-    init(lists: ListsRepository) {
+    private let lists: ListsRepository
+    private let watchGuides: WatchGuidesRepository
+
+    init(lists: ListsRepository, watchGuides: WatchGuidesRepository = WatchGuidesRepository(guides: [])) {
         self.lists = lists
+        self.watchGuides = watchGuides
+    }
+
+    /// Guides shown among the custom lists: Movies & TV only, filtered by Find list.
+    var displayedGuides: [LibraryGuideRow] {
+        guard segment == .moviesAndTV else { return [] }
+        let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !query.isEmpty else { return guideRows }
+        return guideRows.filter { FuzzyTextMatch.matches(query: query, candidate: $0.title) }
+    }
+
+    /// Takes a guide out of the Library. It does not come back on its own.
+    func removeGuide(_ row: LibraryGuideRow) {
+        watchGuides.removeFromLibrary(id: row.id)
+        guideRows.removeAll { $0.id == row.id }
     }
 
     var displayedLists: [LibraryList] {
@@ -25,12 +46,24 @@ final class LibraryHomeViewModel {
         return LibraryQuery.lists(in: segment, snapshot: snapshot, matching: searchText)
     }
 
-    /// Dragging is off while Find list is hiding a custom row.
+    /// The custom section: the person's lists with their watch guides among them.
+    var displayedCustomRows: [LibraryCustomRow] {
+        LibraryCustomRow.merged(
+            lists: displayedLists.filter { !$0.isSystem },
+            guides: displayedGuides,
+            savedOrder: libraryOrder
+        )
+    }
+
+    /// Dragging is off while Find list is hiding a custom row or guide.
     var canReorderLists: Bool {
         guard case .loaded(let snapshot, _) = state else { return false }
         let allCustom = snapshot.lists(in: segment).filter { !$0.isSystem }
         let shownCustom = displayedLists.filter { !$0.isSystem }
-        return !allCustom.isEmpty && shownCustom.count == allCustom.count
+        let allGuides = segment == .moviesAndTV ? guideRows.count : 0
+        return allCustom.count + allGuides > 0
+            && shownCustom.count == allCustom.count
+            && displayedGuides.count == allGuides
     }
 
     /// The Movies & TV segment holds no titles yet, so the Library offers onboarding again.
@@ -74,6 +107,8 @@ final class LibraryHomeViewModel {
         }
         do {
             let snapshot = try await lists.snapshot()
+            guideRows = Self.guideRows(for: snapshot, in: watchGuides)
+            libraryOrder = watchGuides.libraryOrder
             state = .loaded(snapshot)
         } catch is CancellationError {
             return
@@ -130,16 +165,52 @@ final class LibraryHomeViewModel {
         }
     }
 
-    func moveLists(from source: IndexSet, to destination: Int) async {
+    /// Drags rows in the custom section, guides included. Guides' places are saved with
+    /// the guide preferences; lists move in the lists store as before.
+    func moveCustomRows(from source: IndexSet, to destination: Int) async {
         guard canReorderLists else { return }
+        let rows = displayedCustomRows
+        var moved = rows
+        moved.move(fromOffsets: source, toOffset: destination)
+        let newOrder = moved.map(\.id)
+
+        // The same move counted over lists alone, which is what the lists store keeps.
+        let listOffsets = rows.indices.filter { !rows[$0].isGuide }
+        let listSource = IndexSet(source.compactMap { listOffsets.firstIndex(of: $0) })
+        guard !listSource.isEmpty else {
+            saveGuideOrder(newOrder)
+            return
+        }
+        let listDestination = listOffsets.filter { $0 < destination }.count
         do {
-            try await lists.moveLists(in: segment, fromOffsets: source, toOffset: destination)
+            try await lists.moveLists(in: segment, fromOffsets: listSource, toOffset: listDestination)
+            // Saved only once the lists moved, so a failed move leaves guides where they were.
+            saveGuideOrder(newOrder)
             await load()
         } catch is CancellationError {
             return
         } catch {
             fail(with: .persistence)
         }
+    }
+
+    /// Remembers where guides sit. Guides live only in Movies & TV, so a drag in
+    /// People, whose rows hold no guide tokens, must not overwrite their places.
+    private func saveGuideOrder(_ order: [String]) {
+        guard segment == .moviesAndTV else { return }
+        libraryOrder = order
+        watchGuides.setLibraryOrder(order)
+    }
+
+    /// Adds any guide with a watched title, then lists every guide in the Library.
+    private static func guideRows(for snapshot: LibrarySnapshot, in guides: WatchGuidesRepository) -> [LibraryGuideRow] {
+        let watchedListIDs = Set(
+            snapshot.lists.filter { $0.system == .watched || $0.system == .inProgress }.map(\.id)
+        )
+        let watchedKeys = Set(snapshot.entries.filter { watchedListIDs.contains($0.listID) }.map(\.itemKey))
+        return guides
+            .libraryGuides { LibraryGuideRow.hasWatchedAny(of: $0, watchedKeys: watchedKeys) }
+            .map(LibraryGuideRow.init(guide:))
     }
 
     private func fail(with error: AppError) {

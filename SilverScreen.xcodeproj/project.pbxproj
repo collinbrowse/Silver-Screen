@@ -100,6 +100,8 @@
 		665AA528CAB840F0988AB12C /* WatchGuideContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = B562208B80C24D4E8E5F421C /* WatchGuideContent.swift */; };
 		DC11EE1B5ED54B358C73A1F1 /* WatchGuideViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B2A89E70A4046C4A41BA1BB /* WatchGuideViewModel.swift */; };
 		A4FEC6FC4B73434EA8963693 /* AwardShelfCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2634D24760DD46BF8A6A53D6 /* AwardShelfCard.swift */; };
+		BC78DA51245B434A86BDEC32 /* WatchGuideShelfCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FD49D87D9E940FE9FEDD0E1 /* WatchGuideShelfCard.swift */; };
+		827F697F95D242CD9362C1B8 /* SearchShelf.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE74DE63AD2F4981B6EDC06F /* SearchShelf.swift */; };
 		A8C1F0E24B7D9A116E305C42 /* TVWatchConfirmPresentationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7D2E1F35C8E0B227F416D53 /* TVWatchConfirmPresentationTests.swift */; };
 		A96046B216C64FA592FE31FA /* BrowseTabRoot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01FFF924CF8B4156A2A7D52C /* BrowseTabRoot.swift */; };
 		AE0100022788B823003D8011 /* VerdictEditorSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE0100012788B823003D8011 /* VerdictEditorSheet.swift */; };
@@ -237,6 +239,7 @@
 		E2A0002F2788B823003D8011 /* CollectionViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2A000302788B823003D8011 /* CollectionViewModelTests.swift */; };
 		B45F75D6A93B48A8A40B9586 /* WatchGuideViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA7CBF8710584B3CA0D9AFEB /* WatchGuideViewModelTests.swift */; };
 		C26ED8381FBF4FE6BF5C7520 /* WatchGuideLinkTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0125078EF4484B59B7582642 /* WatchGuideLinkTests.swift */; };
+		E74995505CA14942A47BD3D3 /* WatchGuidePlacementTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD47DDC26BB94D1F8DF9B757 /* WatchGuidePlacementTests.swift */; };
 		E2A000312788B823003D8011 /* TVRepositoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2A000322788B823003D8011 /* TVRepositoryTests.swift */; };
 		E2A000332788B823003D8011 /* TVSeriesViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2A000342788B823003D8011 /* TVSeriesViewModelTests.swift */; };
 		E2A000352788B823003D8011 /* TVSeasonViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2A000362788B823003D8011 /* TVSeasonViewModelTests.swift */; };
@@ -274,6 +277,8 @@
 		L1B000112788B823003D8011 /* ListChangeNotice.swift in Sources */ = {isa = PBXBuildFile; fileRef = L1B000122788B823003D8011 /* ListChangeNotice.swift */; };
 		L1B000132788B823003D8011 /* LibraryHomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = L1B000142788B823003D8011 /* LibraryHomeView.swift */; };
 		L1B000152788B823003D8011 /* LibraryHomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = L1B000162788B823003D8011 /* LibraryHomeViewModel.swift */; };
+		60210ECFB2FB4A09ACFE75BB /* LibraryGuideRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84C90D95B470423A9F90B155 /* LibraryGuideRow.swift */; };
+		7CFE2B6D4C81495D821BD374 /* LibraryCustomRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D03B7341D544AECADF2C72C /* LibraryCustomRow.swift */; };
 		L1B000172788B823003D8011 /* LibraryDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = L1B000182788B823003D8011 /* LibraryDetailView.swift */; };
 		L1B000192788B823003D8011 /* LibraryDetailViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = L1B0001A2788B823003D8011 /* LibraryDetailViewModel.swift */; };
 		L1B0001B2788B823003D8011 /* ListsRepositoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = L1B0001C2788B823003D8011 /* ListsRepositoryTests.swift */; };
@@ -361,6 +366,7 @@
 		1A186138F52C4395EB3B0492 /* ProSurvey.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B002F6F77375308C4B8E936 /* ProSurvey.swift */; };
 		C5CDE7C62A4C84CF4BF5259B /* ProSurveyRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = A694B0EF43ED6B5737CDA58B /* ProSurveyRequest.swift */; };
 		0BD62B196A8D1FB9E9A4AAA2 /* ProSurveyStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 421B50FA9C6BBD72EA906A5A /* ProSurveyStore.swift */; };
+		36ABA243F505499DAEA21B59 /* WatchGuidePreferencesStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0E5DF6D2790411095CD7861 /* WatchGuidePreferencesStore.swift */; };
 		BD1876B81D35B9FE86D1329F /* ProSurveyRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96E97362DC04DDF3F36A7DD4 /* ProSurveyRepository.swift */; };
 		5FE8372C8CC17C03B31B2056 /* ProSurveyPrompt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66D122707B909D3B419865E4 /* ProSurveyPrompt.swift */; };
 		6F5DFBFB1FC6D039B10994E0 /* ProSurveyViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9241393AB1F0F44387E3ABF5 /* ProSurveyViewModel.swift */; };
@@ -448,6 +454,8 @@
 		B562208B80C24D4E8E5F421C /* WatchGuideContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchGuideContent.swift; sourceTree = "<group>"; };
 		7B2A89E70A4046C4A41BA1BB /* WatchGuideViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchGuideViewModel.swift; sourceTree = "<group>"; };
 		2634D24760DD46BF8A6A53D6 /* AwardShelfCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AwardShelfCard.swift; sourceTree = "<group>"; };
+		9FD49D87D9E940FE9FEDD0E1 /* WatchGuideShelfCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchGuideShelfCard.swift; sourceTree = "<group>"; };
+		DE74DE63AD2F4981B6EDC06F /* SearchShelf.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchShelf.swift; sourceTree = "<group>"; };
 		2F3E697FB233459DB9439B74 /* StartupFailureView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StartupFailureView.swift; sourceTree = "<group>"; };
 		3A69A5AF5B7D4118BCE0A893 /* ZoomableImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZoomableImage.swift; sourceTree = "<group>"; };
 		3DCD56F5C53946BEB242F775 /* PersonDetailRouteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonDetailRouteView.swift; sourceTree = "<group>"; };
@@ -626,6 +634,7 @@
 		E2A000302788B823003D8011 /* CollectionViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollectionViewModelTests.swift; sourceTree = "<group>"; };
 		FA7CBF8710584B3CA0D9AFEB /* WatchGuideViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchGuideViewModelTests.swift; sourceTree = "<group>"; };
 		0125078EF4484B59B7582642 /* WatchGuideLinkTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchGuideLinkTests.swift; sourceTree = "<group>"; };
+		CD47DDC26BB94D1F8DF9B757 /* WatchGuidePlacementTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchGuidePlacementTests.swift; sourceTree = "<group>"; };
 		E2A000322788B823003D8011 /* TVRepositoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVRepositoryTests.swift; sourceTree = "<group>"; };
 		E2A000342788B823003D8011 /* TVSeriesViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVSeriesViewModelTests.swift; sourceTree = "<group>"; };
 		E2A000362788B823003D8011 /* TVSeasonViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVSeasonViewModelTests.swift; sourceTree = "<group>"; };
@@ -661,6 +670,8 @@
 		L1B000122788B823003D8011 /* ListChangeNotice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListChangeNotice.swift; sourceTree = "<group>"; };
 		L1B000142788B823003D8011 /* LibraryHomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryHomeView.swift; sourceTree = "<group>"; };
 		L1B000162788B823003D8011 /* LibraryHomeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryHomeViewModel.swift; sourceTree = "<group>"; };
+		84C90D95B470423A9F90B155 /* LibraryGuideRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryGuideRow.swift; sourceTree = "<group>"; };
+		1D03B7341D544AECADF2C72C /* LibraryCustomRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryCustomRow.swift; sourceTree = "<group>"; };
 		L1B000182788B823003D8011 /* LibraryDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryDetailView.swift; sourceTree = "<group>"; };
 		L1B0001A2788B823003D8011 /* LibraryDetailViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryDetailViewModel.swift; sourceTree = "<group>"; };
 		L1B0001C2788B823003D8011 /* ListsRepositoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListsRepositoryTests.swift; sourceTree = "<group>"; };
@@ -748,6 +759,7 @@
 		3B002F6F77375308C4B8E936 /* ProSurvey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProSurvey.swift; sourceTree = "<group>"; };
 		A694B0EF43ED6B5737CDA58B /* ProSurveyRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProSurveyRequest.swift; sourceTree = "<group>"; };
 		421B50FA9C6BBD72EA906A5A /* ProSurveyStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProSurveyStore.swift; sourceTree = "<group>"; };
+		E0E5DF6D2790411095CD7861 /* WatchGuidePreferencesStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchGuidePreferencesStore.swift; sourceTree = "<group>"; };
 		96E97362DC04DDF3F36A7DD4 /* ProSurveyRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProSurveyRepository.swift; sourceTree = "<group>"; };
 		66D122707B909D3B419865E4 /* ProSurveyPrompt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProSurveyPrompt.swift; sourceTree = "<group>"; };
 		9241393AB1F0F44387E3ABF5 /* ProSurveyViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProSurveyViewModel.swift; sourceTree = "<group>"; };
@@ -873,6 +885,7 @@
 			isa = PBXGroup;
 			children = (
 				421B50FA9C6BBD72EA906A5A /* ProSurveyStore.swift */,
+				E0E5DF6D2790411095CD7861 /* WatchGuidePreferencesStore.swift */,
 				15ABDEE87F9AFE1CD5E1CD73 /* OnboardingMarkerStore.swift */,
 				C20000032788B823003D8011 /* AnnotationsStore.swift */,
 				FE6E288267EFBC31634DA3FD /* DiaryStore.swift */,
@@ -994,6 +1007,8 @@
 				L1B000222788B823003D8011 /* LibraryListArtwork.swift */,
 				L1B000242788B823003D8011 /* LibraryListCoverView.swift */,
 				L1B000162788B823003D8011 /* LibraryHomeViewModel.swift */,
+				84C90D95B470423A9F90B155 /* LibraryGuideRow.swift */,
+				1D03B7341D544AECADF2C72C /* LibraryCustomRow.swift */,
 				L1B000182788B823003D8011 /* LibraryDetailView.swift */,
 				L1B0001A2788B823003D8011 /* LibraryDetailViewModel.swift */,
 			);
@@ -1236,6 +1251,8 @@
 				F15000042788B823003D8011 /* SearchViewAllRow.swift */,
 				5939FD58B12C4CEC80243B31 /* SearchFocusObserver.swift */,
 				2634D24760DD46BF8A6A53D6 /* AwardShelfCard.swift */,
+				9FD49D87D9E940FE9FEDD0E1 /* WatchGuideShelfCard.swift */,
+				DE74DE63AD2F4981B6EDC06F /* SearchShelf.swift */,
 				F3A000022788B823003D8011 /* FuzzyTextMatch.swift */,
 				E2A000142788B823003D8011 /* SearchView.swift */,
 				E2A000122788B823003D8011 /* SearchViewModel.swift */,
@@ -1308,6 +1325,7 @@
 				E2A000302788B823003D8011 /* CollectionViewModelTests.swift */,
 				FA7CBF8710584B3CA0D9AFEB /* WatchGuideViewModelTests.swift */,
 				0125078EF4484B59B7582642 /* WatchGuideLinkTests.swift */,
+				CD47DDC26BB94D1F8DF9B757 /* WatchGuidePlacementTests.swift */,
 				E2A000342788B823003D8011 /* TVSeriesViewModelTests.swift */,
 				E2A000362788B823003D8011 /* TVSeasonViewModelTests.swift */,
 				E2A000382788B823003D8011 /* TVEpisodeViewModelTests.swift */,
@@ -1573,6 +1591,7 @@
 				5FE8372C8CC17C03B31B2056 /* ProSurveyPrompt.swift in Sources */,
 				BD1876B81D35B9FE86D1329F /* ProSurveyRepository.swift in Sources */,
 				0BD62B196A8D1FB9E9A4AAA2 /* ProSurveyStore.swift in Sources */,
+				36ABA243F505499DAEA21B59 /* WatchGuidePreferencesStore.swift in Sources */,
 				C5CDE7C62A4C84CF4BF5259B /* ProSurveyRequest.swift in Sources */,
 				1A186138F52C4395EB3B0492 /* ProSurvey.swift in Sources */,
 				1CC482D9627E246053972AE5 /* TourOverlay.swift in Sources */,
@@ -1760,6 +1779,8 @@
 				92749A1D386F40EA875C9E69 /* SearchListing.swift in Sources */,
 				27947E37F891460DBF889492 /* SearchFocusObserver.swift in Sources */,
 				A4FEC6FC4B73434EA8963693 /* AwardShelfCard.swift in Sources */,
+				BC78DA51245B434A86BDEC32 /* WatchGuideShelfCard.swift in Sources */,
+				827F697F95D242CD9362C1B8 /* SearchShelf.swift in Sources */,
 				7A1D0C0E5B6F4E2A9C3B1D03 /* WatchGuideView.swift in Sources */,
 				15B385FBFDA843C1B9432C6C /* WatchGuideFeatureCard.swift in Sources */,
 				8891E2BA00614B8FAF20155D /* WatchGuideLinkCard.swift in Sources */,
@@ -1833,6 +1854,8 @@
 				L1B000212788B823003D8011 /* LibraryListArtwork.swift in Sources */,
 				L1B000232788B823003D8011 /* LibraryListCoverView.swift in Sources */,
 				L1B000152788B823003D8011 /* LibraryHomeViewModel.swift in Sources */,
+				60210ECFB2FB4A09ACFE75BB /* LibraryGuideRow.swift in Sources */,
+				7CFE2B6D4C81495D821BD374 /* LibraryCustomRow.swift in Sources */,
 				L1B000172788B823003D8011 /* LibraryDetailView.swift in Sources */,
 				L1B000192788B823003D8011 /* LibraryDetailViewModel.swift in Sources */,
 				C77D45342788B821003D8011 /* SceneDelegate.swift in Sources */,
@@ -1877,6 +1900,7 @@
 				E2A0002F2788B823003D8011 /* CollectionViewModelTests.swift in Sources */,
 				B45F75D6A93B48A8A40B9586 /* WatchGuideViewModelTests.swift in Sources */,
 				C26ED8381FBF4FE6BF5C7520 /* WatchGuideLinkTests.swift in Sources */,
+				E74995505CA14942A47BD3D3 /* WatchGuidePlacementTests.swift in Sources */,
 				E2A000312788B823003D8011 /* TVRepositoryTests.swift in Sources */,
 				E2A000332788B823003D8011 /* TVSeriesViewModelTests.swift in Sources */,
 				E2A000352788B823003D8011 /* TVSeasonViewModelTests.swift in Sources */,

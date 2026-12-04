@@ -18,13 +18,6 @@ struct BrowseListView: View {
     var router: NavigationRouter?
 
     @State private var scrolledID: String?
-    @Environment(\.watchGuides) private var watchGuides
-
-    /// Guides whose release is close enough to promote above the list.
-    private var featuredGuides: [WatchGuideFeature] {
-        let now = Date()
-        return (watchGuides?.featured(now: now) ?? []).map { WatchGuideFeature(guide: $0, now: now) }
-    }
 
     var body: some View {
         content
@@ -47,6 +40,7 @@ struct BrowseListView: View {
             }
         }
         .onAppear {
+            viewModel.refreshFeaturedGuides()
             Task { await viewModel.reloadDisplayedScores() }
         }
         .onChange(of: router?.path.count ?? 0) { _, _ in
@@ -139,13 +133,20 @@ struct BrowseListView: View {
     private func list(_ rows: [BrowseRow], activity: LoadActivity) -> some View {
         CatalogColumnsReader { columns in
             List {
+                let featuredGuides = viewModel.featuredGuides
                 if !featuredGuides.isEmpty {
                     Section {
                         ForEach(featuredGuides) { feature in
-                            WatchGuideFeatureCard(feature: feature, imageLoader: imageLoader) { route in
-                                router?.push(route)
-                            }
-                            .listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 8, trailing: 16))
+                            WatchGuideFeatureCard(
+                                feature: feature,
+                                imageLoader: imageLoader,
+                                onDismiss: {
+                                    withAnimation { viewModel.dismissFeaturedGuide(id: feature.id) }
+                                },
+                                open: { route in router?.push(route) }
+                            )
+                            // Extra top and trailing room for the X on the card's corner.
+                            .listRowInsets(EdgeInsets(top: 22, leading: 16, bottom: 8, trailing: 24))
                             .listRowSeparator(.hidden)
                         }
                     }

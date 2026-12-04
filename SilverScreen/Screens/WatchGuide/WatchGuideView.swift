@@ -52,6 +52,21 @@ struct WatchGuideView: View {
         .background(DesignTheme.canvas)
         .navigationTitle(viewModel.navigationTitle)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            if case .loaded = viewModel.state {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        viewModel.toggleLibrary()
+                    } label: {
+                        Label(
+                            viewModel.isInLibrary ? "Remove from Library" : "Add to Library",
+                            systemImage: viewModel.isInLibrary ? "text.badge.checkmark" : "text.badge.plus"
+                        )
+                    }
+                    .accessibilityValue(viewModel.isInLibrary ? "In your Library" : "Not in your Library")
+                }
+            }
+        }
         .task {
             await viewModel.load()
         }
@@ -101,12 +116,24 @@ struct WatchGuideView: View {
 
     private func controls(_ content: WatchGuideContent) -> some View {
         VStack(alignment: .leading, spacing: DesignSpacing.sm) {
+            if let essentialsLabel = content.essentialsLabel {
+                Picker("Titles", selection: Binding(
+                    get: { content.scope },
+                    set: { viewModel.setScope($0) }
+                )) {
+                    Text(content.allLabel).tag(WatchGuideScope.all)
+                    Text(essentialsLabel).tag(WatchGuideScope.essentials)
+                }
+                .pickerStyle(.segmented)
+                .accessibilityLabel("Which titles to show")
+                .accessibilityHint("Essentials lists only the titles that introduce characters or storylines in this release.")
+            }
             Picker("Order", selection: Binding(
                 get: { content.order },
                 set: { viewModel.setOrder($0) }
             )) {
-                Text("Release Order").tag(WatchGuideOrder.release)
                 Text("Story Order").tag(WatchGuideOrder.story)
+                Text("Release Order").tag(WatchGuideOrder.release)
             }
             .pickerStyle(.segmented)
             .accessibilityLabel("Watch order")
@@ -134,7 +161,7 @@ struct WatchGuideView: View {
                     title: "\(row.number). \(row.title)",
                     nextUp: row.statusLine,
                     genre: row.detailLine,
-                    metadata: "",
+                    metadata: row.essentialNote ?? "",
                     kindLabel: row.kindLabel,
                     imagePath: row.imagePath,
                     imageKind: .poster,

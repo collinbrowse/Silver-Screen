@@ -53,7 +53,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
                 }
                 appRouter = dependencies.router
             }
-            let libraryHomeViewModel = LibraryHomeViewModel(lists: dependencies.lists)
+            let libraryHomeViewModel = LibraryHomeViewModel(lists: dependencies.lists, watchGuides: dependencies.watchGuides)
             let tour = TourController(router: dependencies.router, lists: dependencies.lists)
             let onboarding = OnboardingGate(
                 marker: OnboardingMarkerStore(defaults: .standard),
@@ -100,6 +100,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
                 tvWatch: dependencies.tvWatch,
                 watches: dependencies.watches,
                 awards: dependencies.awards,
+                watchGuides: dependencies.watchGuides,
                 imageLoader: dependencies.imageLoader,
                 libraryHomeViewModel: libraryHomeViewModel,
                 settings: dependencies.settings,
@@ -110,7 +111,6 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             .offlineBanner()
             .environment(dependencies.diary)
             .environment(dependencies.network)
-            .environment(\.watchGuides, dependencies.watchGuides)
             if let seedURL = demo?.seedURL {
                 // A demo launch holds the first frame until the seed is written, so
                 // screens never read an empty library and miss the seeded rows.

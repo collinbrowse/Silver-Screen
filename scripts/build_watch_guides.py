@@ -52,6 +52,8 @@ def validate_source(source: dict) -> None:
         if key in seen:
             raise SourceError(f"{source['id']}: {key} is listed twice")
         seen.add(key)
+        if entry.get("essential") and not entry.get("essentialNote"):
+            raise SourceError(f"{source['id']}: {key} is essential but has no essentialNote")
 
 
 def entry_key(entry: dict) -> str:
@@ -114,13 +116,18 @@ def assemble_guide(source: dict, fetch) -> dict:
     series_cache: dict[int, dict] = {}
     for position, source_entry in enumerate(source["entries"], start=1):
         if source_entry["kind"] == "movie":
-            entries.append(movie_entry(source_entry, fetch(f"/movie/{source_entry['movieID']}"), position))
+            entry = movie_entry(source_entry, fetch(f"/movie/{source_entry['movieID']}"), position)
         else:
             series_id = source_entry["seriesID"]
             if series_id not in series_cache:
                 series_cache[series_id] = fetch(f"/tv/{series_id}")
             season = fetch(f"/tv/{series_id}/season/{source_entry['seasonNumber']}")
-            entries.append(season_entry(source_entry, series_cache[series_id], season, position))
+            entry = season_entry(source_entry, series_cache[series_id], season, position)
+        # Essentials are the hand-picked short list; the note says why the title made it.
+        if source_entry.get("essential"):
+            entry["essential"] = True
+            entry["essentialNote"] = source_entry["essentialNote"]
+        entries.append(entry)
     return {
         "id": source["id"],
         "title": source["title"],

@@ -237,7 +237,7 @@ struct TVSeriesView: View {
                         addRatingTitle: "Rate show",
                         onEdit: { viewModel.openAnnotationEditor() }
                     )
-                    WatchGuideLinkCard(subject: .series(id: content.detail.id), router: router)
+                    WatchGuideLinkCard(links: viewModel.watchGuideLinks, router: router)
                     // Your rating here is a verdict on the show. Watches belong to its episodes.
                     if let watchHistory, watchHistory.hasHistory {
                         WatchHistoryCard(

@@ -26,6 +26,7 @@ final class BrowseListViewModel {
     private let shows: TVRepository
     private let annotations: AnnotationsRepository
     private let tvWatch: TVWatchRepository?
+    private let watchGuides: WatchGuidesRepository
     private let locale: Locale
     private let timeZone: TimeZone
     private let today: @Sendable () -> Date
@@ -46,6 +47,7 @@ final class BrowseListViewModel {
         shows: TVRepository,
         annotations: AnnotationsRepository,
         tvWatch: TVWatchRepository? = nil,
+        watchGuides: WatchGuidesRepository = WatchGuidesRepository(guides: []),
         locale: Locale = .current,
         timeZone: TimeZone = .current,
         today: @escaping @Sendable () -> Date = { Date() }
@@ -54,9 +56,31 @@ final class BrowseListViewModel {
         self.shows = shows
         self.annotations = annotations
         self.tvWatch = tvWatch
+        self.watchGuides = watchGuides
         self.locale = locale
         self.timeZone = timeZone
         self.today = today
+        self.featuredGuides = Self.featuredGuides(in: watchGuides, now: today())
+    }
+
+    /// Guides promoted above the list: release within the feature window and not
+    /// closed with the card's X. Refreshed each time Browse appears and on pull to
+    /// refresh, so a guide joins and drops off as its window opens and ends.
+    private(set) var featuredGuides: [WatchGuideFeature]
+
+    /// Closes a guide's Browse card for good. Search and the Library still list it.
+    func dismissFeaturedGuide(id: String) {
+        watchGuides.dismissFromBrowse(id: id)
+        featuredGuides.removeAll { $0.id == id }
+    }
+
+    /// Re-reads the feature window against today's date.
+    func refreshFeaturedGuides() {
+        featuredGuides = Self.featuredGuides(in: watchGuides, now: today())
+    }
+
+    private static func featuredGuides(in guides: WatchGuidesRepository, now: Date) -> [WatchGuideFeature] {
+        guides.featuredOnBrowse(now: now).map { WatchGuideFeature(guide: $0, now: now) }
     }
 
     func load() async {
@@ -70,6 +94,7 @@ final class BrowseListViewModel {
 
     /// Pull to refresh. The rows stay up until the new first page arrives.
     func refresh() async {
+        refreshFeaturedGuides()
         await reload(keepVisible: true)
     }
 

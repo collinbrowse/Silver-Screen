@@ -63,6 +63,9 @@ final class TVSeasonViewModel {
     private let annotations: AnnotationsRepository
     private let tvWatch: TVWatchRepository?
     private let awards: AwardsRepository
+    /// Watch guides that list this title, for the link under its rating. The
+    /// catalog is bundled, so this is fixed for the screen's lifetime.
+    let watchGuideLinks: [WatchGuideLink]
 
     init(
         seriesID: Int,
@@ -72,7 +75,8 @@ final class TVSeasonViewModel {
         shows: TVRepository,
         annotations: AnnotationsRepository,
         tvWatch: TVWatchRepository? = nil,
-        awards: AwardsRepository = AwardsRepository(catalog: .empty)
+        awards: AwardsRepository = AwardsRepository(catalog: .empty),
+        watchGuides: WatchGuidesRepository = WatchGuidesRepository(guides: [])
     ) {
         self.seriesID = seriesID
         self.seriesName = seriesName
@@ -82,6 +86,10 @@ final class TVSeasonViewModel {
         self.annotations = annotations
         self.tvWatch = tvWatch
         self.awards = awards
+        self.watchGuideLinks = WatchGuideLink.links(
+            for: .season(seriesID: seriesID, seasonNumber: seasonNumber),
+            in: watchGuides
+        )
     }
 
     func load() async {

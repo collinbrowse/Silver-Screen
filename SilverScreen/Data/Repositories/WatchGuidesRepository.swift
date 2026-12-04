@@ -19,15 +19,23 @@ final class WatchGuidesRepository: Sendable {
     /// Days after release that the guide stays featured.
     static let featureTrailDays = 45
 
-    init(guides: [WatchGuide]) {
+    /// Dismissals and Library membership. Private: callers go through the methods below.
+    private let preferences: WatchGuidePreferencesStore
+
+    init(guides: [WatchGuide], preferences: WatchGuidePreferencesStore = WatchGuidePreferencesStore()) {
         self.guides = guides
+        self.preferences = preferences
     }
 
     /// Decodes catalog JSON. A malformed file yields no guides and logs once, so a bad
     /// catalog hides the feature instead of stopping launch. Malformed entries are skipped.
-    convenience init(data: Data?, logger: (any AppLogging)?) {
+    convenience init(
+        data: Data?,
+        logger: (any AppLogging)?,
+        preferences: WatchGuidePreferencesStore = WatchGuidePreferencesStore()
+    ) {
         guard let data else {
-            self.init(guides: [])
+            self.init(guides: [], preferences: preferences)
             return
         }
         do {
@@ -37,15 +45,19 @@ final class WatchGuidesRepository: Sendable {
             if skipped > 0 {
                 logger?.error("Watch guides skipped \(skipped) malformed entries", category: .persistence)
             }
-            self.init(guides: guides)
+            self.init(guides: guides, preferences: preferences)
         } catch {
             logger?.error("Watch guide catalog decode failed: \(error)", category: .persistence)
-            self.init(guides: [])
+            self.init(guides: [], preferences: preferences)
         }
     }
 
     /// Reads the bundled catalog. A missing resource is logged and yields no guides.
-    convenience init(bundleURL: URL?, logger: any AppLogging) {
+    convenience init(
+        bundleURL: URL?,
+        logger: any AppLogging,
+        preferences: WatchGuidePreferencesStore = WatchGuidePreferencesStore()
+    ) {
         var data: Data?
         if let bundleURL {
             do {
@@ -56,7 +68,7 @@ final class WatchGuidesRepository: Sendable {
         } else {
             logger.error("Watch guide catalog missing from bundle", category: .persistence)
         }
-        self.init(data: data, logger: logger)
+        self.init(data: data, logger: logger, preferences: preferences)
     }
 
     func guide(id: String) -> WatchGuide? {
@@ -75,6 +87,50 @@ final class WatchGuidesRepository: Sendable {
                 return now >= lead && now <= trail
             }
             .sorted { ($0.target.releaseDate ?? .distantFuture) < ($1.target.releaseDate ?? .distantFuture) }
+    }
+
+    /// `featured(now:)` minus the guides whose Browse card the person closed.
+    func featuredOnBrowse(now: Date) -> [WatchGuide] {
+        let dismissed = preferences.dismissedFromBrowse
+        return featured(now: now).filter { !dismissed.contains($0.id) }
+    }
+
+    /// Hides a guide's Browse card for good. Search still lists it.
+    func dismissFromBrowse(id: String) {
+        preferences.dismissFromBrowse(id)
+    }
+
+    /// The guides in the Library. A guide joins once `hasWatchedAny` says the person has
+    /// seen one of its titles, then stays until they remove it, even if that title is
+    /// later unmarked. A removed guide does not come back on its own.
+    func libraryGuides(hasWatchedAny: (WatchGuide) -> Bool) -> [WatchGuide] {
+        let removed = preferences.removedFromLibrary
+        let current = preferences.inLibrary
+        let joining = guides
+            .filter { !removed.contains($0.id) && !current.contains($0.id) && hasWatchedAny($0) }
+            .map(\.id)
+        preferences.addToLibrary(joining)
+        return (current + joining).compactMap(guide(id:))
+    }
+
+    func isInLibrary(id: String) -> Bool {
+        preferences.inLibrary.contains(id)
+    }
+
+    /// Adds a guide from its own screen, including one the person removed before.
+    func addToLibrary(id: String) {
+        preferences.restoreToLibrary(id)
+    }
+
+    func removeFromLibrary(id: String) {
+        preferences.removeFromLibrary(id)
+    }
+
+    /// Where guides sit among the custom lists. See `LibraryCustomRow.merged`.
+    var libraryOrder: [String] { preferences.libraryOrder }
+
+    func setLibraryOrder(_ ids: [String]) {
+        preferences.libraryOrder = ids
     }
 
     /// Guides that list this movie, or are built around it.
@@ -173,6 +229,8 @@ private struct WatchGuideEntryDTO: Decodable {
     let storyPosition: Int
     let seriesPosterPath: String?
     let seriesFirstAirDate: String?
+    let essential: Bool?
+    let essentialNote: String?
 
     func domain() -> WatchGuideEntry? {
         let work: WatchGuideWork
@@ -198,7 +256,9 @@ private struct WatchGuideEntryDTO: Decodable {
             popularity: popularity ?? 0,
             storyPosition: storyPosition,
             seriesPosterPath: seriesPosterPath,
-            seriesFirstAirDate: seriesFirstAirDate.flatMap(MovieRepository.parseReleaseDate)
+            seriesFirstAirDate: seriesFirstAirDate.flatMap(MovieRepository.parseReleaseDate),
+            isEssential: essential ?? false,
+            essentialNote: essentialNote
         )
     }
 }

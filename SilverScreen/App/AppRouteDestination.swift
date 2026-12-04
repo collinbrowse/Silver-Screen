@@ -15,6 +15,7 @@ struct AppRouteDestination: View {
     let annotations: AnnotationsRepository
     let tvWatch: TVWatchRepository
     let awards: AwardsRepository
+    let watchGuides: WatchGuidesRepository
     let imageLoader: ImageLoader
     let router: NavigationRouter
 
@@ -28,6 +29,7 @@ struct AppRouteDestination: View {
                     listsIndex: listsIndex,
                     annotations: annotations,
                     awards: awards,
+                    watchGuides: watchGuides,
                     imageLoader: imageLoader,
                     router: router
                 )
@@ -70,6 +72,7 @@ struct AppRouteDestination: View {
                     annotations: annotations,
                     tvWatch: tvWatch,
                     awards: awards,
+                    watchGuides: watchGuides,
                     imageLoader: imageLoader,
                     router: router
                 )
@@ -92,6 +95,7 @@ struct AppRouteDestination: View {
                     annotations: annotations,
                     tvWatch: tvWatch,
                     awards: awards,
+                    watchGuides: watchGuides,
                     imageLoader: imageLoader,
                     router: router
                 )
@@ -146,6 +150,7 @@ struct AppRouteDestination: View {
             case .watchGuide(let id):
                 WatchGuideRouteView(
                     guideID: id,
+                    guides: watchGuides,
                     tvWatch: tvWatch,
                     lists: lists,
                     listsIndex: listsIndex,

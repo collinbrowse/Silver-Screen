@@ -1,7 +1,7 @@
 # Watch guides
 
 A watch guide lists every film and season that leads into one release, such as
-*Avengers: Doomsday*, in **release order** or **story order**, with progress taken from
+*Avengers: Doomsday*, in **story order** (the default) or **release order**, with progress taken from
 the library the person already keeps.
 
 ## Where the data comes from
@@ -45,15 +45,39 @@ release date or runtime. Tests: `python3 scripts/test_build_watch_guides.py`.
 - A movie counts as watched when it is on the Watched list. A season counts as watched
   when every episode is checked off in the episode ledger. Seasons have no row eye:
   marking a row would mark the whole series, so seasons are checked off on their own screen.
-- A guide is featured on Browse from 120 days before its target's release until 45 days
-  after (`WatchGuidesRepository.featureLeadDays` and `featureTrailDays`).
+- A guide is featured from 120 days before its target's release until 45 days after
+  (`WatchGuidesRepository.featureLeadDays` and `featureTrailDays`). Featured guides get
+  the Browse card and the Search shelf card; search results find a guide at any time.
+- Dismissals and Library membership live in UserDefaults through
+  `WatchGuidePreferencesStore`, which only `WatchGuidesRepository` touches.
+
+- A guide screen always opens in story order. Release order is only a view on that
+  screen's segmented control and is not remembered; links on detail screens always
+  number titles in story order.
+
+- **Essentials:** a source entry can carry `"essential": true` with an `essentialNote`
+  saying why (the builder rejects one without a note). The guide screen's All / Essentials
+  control lists only those, numbered from 1, with progress counted over them and the note
+  under each row. Essentials is Silver Screen's own pick, written down in the source's
+  `essentialsSource`; like Release order it is not remembered between visits.
 
 ## Where people find a guide
 
-- **Browse:** a Watch Guide card above the list while the guide is featured.
-- **Search:** every guide sits above the award shelves on the empty Search page, and a
-  query that matches a guide's title, franchise, or keywords (`marvel`, `mcu`,
-  `doomsday`) shows it above the title results.
+- **Browse:** a Watch Guide card above the list while the guide is featured. Its X hides
+  the card on Browse for good; Search and the Library still list the guide.
+- **Search:** while the guide is featured, a card shaped like the award cards leads the
+  award section of the empty Search page. A query that matches a guide's title,
+  franchise, or keywords (`marvel`, `mcu`, `doomsday`) shows it above the title results,
+  featured or not.
+- **Library:** once a movie from the guide is on Watched, or a series from it is on
+  Watched or In Progress, the guide joins the top of the custom lists in Movies & TV.
+  It sits among those lists and drags into any place like one (`LibraryCustomRow`; the
+  lists store keeps list order, `WatchGuidePreferencesStore.libraryOrder` keeps which
+  list each guide follows). It stays, even if that title is unmarked, until the person
+  removes it (swipe or context menu). A removed guide does not come back on its own; the
+  Add to Library button at the top right of the guide screen puts it back, and the same
+  button removes a guide that is already in the Library.
 - **Detail screens:** a movie, series, or season in a guide shows a card under its rating
-  ("No. 3 of 63 in story order") that opens the guide. The target film's card says how
+  labeled Watch Guide, then the guide's name and
+  "No. 3 of 63 in story order", that opens the guide. The target film's card says how
   many titles lead into it.

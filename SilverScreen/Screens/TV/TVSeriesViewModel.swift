@@ -74,6 +74,9 @@ final class TVSeriesViewModel {
     private let lists: ListsRepository
     private let tvWatch: TVWatchRepository?
     private let awards: AwardsRepository
+    /// Watch guides that list this title, for the link under its rating. The
+    /// catalog is bundled, so this is fixed for the screen's lifetime.
+    let watchGuideLinks: [WatchGuideLink]
 
     init(
         seriesID: Int,
@@ -81,7 +84,8 @@ final class TVSeriesViewModel {
         annotations: AnnotationsRepository,
         lists: ListsRepository,
         tvWatch: TVWatchRepository? = nil,
-        awards: AwardsRepository = AwardsRepository(catalog: .empty)
+        awards: AwardsRepository = AwardsRepository(catalog: .empty),
+        watchGuides: WatchGuidesRepository = WatchGuidesRepository(guides: [])
     ) {
         self.seriesID = seriesID
         self.shows = shows
@@ -89,6 +93,7 @@ final class TVSeriesViewModel {
         self.lists = lists
         self.tvWatch = tvWatch
         self.awards = awards
+        self.watchGuideLinks = WatchGuideLink.links(for: .series(id: seriesID), in: watchGuides)
     }
 
     /// Episodes that would be newly marked if the whole series is marked watched.
