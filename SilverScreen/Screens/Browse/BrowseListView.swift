@@ -136,9 +136,14 @@ struct BrowseListView: View {
                 if !featuredGuides.isEmpty {
                     Section {
                         ForEach(featuredGuides) { feature in
-                            WatchGuideFeatureCard(feature: feature, imageLoader: imageLoader) { route in
-                                router?.push(route)
-                            }
+                            WatchGuideFeatureCard(
+                                feature: feature,
+                                imageLoader: imageLoader,
+                                onDismiss: {
+                                    withAnimation { viewModel.dismissFeaturedGuide(id: feature.id) }
+                                },
+                                open: { route in router?.push(route) }
+                            )
                             .listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 8, trailing: 16))
                             .listRowSeparator(.hidden)
                         }

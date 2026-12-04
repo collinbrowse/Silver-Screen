@@ -77,10 +77,12 @@ final class SearchViewModel {
         self.locale = locale
     }
 
-    /// Every guide, as cards above the award shelves.
-    var allGuideFeatures: [WatchGuideFeature] {
+    /// The award section of the empty Search page: a card for each guide inside its
+    /// feature window (up to 45 days after release), then the award shelves.
+    var homeShelves: [SearchShelf] {
         let now = now()
-        return watchGuides.guides.map { WatchGuideFeature(guide: $0, now: now) }
+        let guides = watchGuides.featured(now: now).map { SearchShelf.guide(WatchGuideFeature(guide: $0, now: now)) }
+        return guides + shelves.map(SearchShelf.award)
     }
 
     /// Guides that match the committed query, listed above the title results.

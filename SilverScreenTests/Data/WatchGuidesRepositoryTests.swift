@@ -38,8 +38,16 @@ enum WatchGuideFixtures {
     }
     """
 
-    static func repository() -> WatchGuidesRepository {
-        WatchGuidesRepository(data: Data(catalogJSON.utf8), logger: SilentLogger())
+    /// A repository over the fixture catalog with its own empty preferences suite.
+    static func repository(preferences: WatchGuidePreferencesStore = freshPreferences()) -> WatchGuidesRepository {
+        WatchGuidesRepository(data: Data(catalogJSON.utf8), logger: SilentLogger(), preferences: preferences)
+    }
+
+    /// An empty UserDefaults suite, so dismissals and Library changes never leak between tests.
+    static func freshPreferences() -> WatchGuidePreferencesStore {
+        let name = "WatchGuideTests-\(UUID().uuidString)"
+        UserDefaults().removePersistentDomain(forName: name)
+        return WatchGuidePreferencesStore(suiteName: name)
     }
 
     static func date(_ raw: String) -> Date {
@@ -114,6 +122,45 @@ final class WatchGuidesRepositoryTests: XCTestCase {
 
         XCTAssertTrue(repository.featured(now: WatchGuideFixtures.date("2026-01-01")).isEmpty)
         XCTAssertTrue(repository.featured(now: WatchGuideFixtures.date("2027-03-01")).isEmpty)
+    }
+
+    func test_featuredOnBrowse_afterDismiss_dropsTheGuideButSearchStillFeaturesIt() {
+        let repository = WatchGuideFixtures.repository()
+        let now = WatchGuideFixtures.date("2026-12-03")
+
+        repository.dismissFromBrowse(id: "finale")
+
+        XCTAssertTrue(repository.featuredOnBrowse(now: now).isEmpty)
+        XCTAssertEqual(repository.featured(now: now).map(\.id), ["finale"])
+    }
+
+    func test_dismissFromBrowse_isRememberedAcrossLaunches() {
+        let preferences = WatchGuideFixtures.freshPreferences()
+        WatchGuideFixtures.repository(preferences: preferences).dismissFromBrowse(id: "finale")
+
+        let relaunched = WatchGuideFixtures.repository(preferences: preferences)
+
+        XCTAssertTrue(relaunched.featuredOnBrowse(now: WatchGuideFixtures.date("2026-12-03")).isEmpty)
+    }
+
+    func test_libraryGuides_withNothingWatched_isEmpty() {
+        XCTAssertTrue(WatchGuideFixtures.repository().libraryGuides { _ in false }.isEmpty)
+    }
+
+    func test_libraryGuides_onceWatched_staysAfterTheTitleIsUnmarked() {
+        let repository = WatchGuideFixtures.repository()
+
+        XCTAssertEqual(repository.libraryGuides { _ in true }.map(\.id), ["finale"])
+        XCTAssertEqual(repository.libraryGuides { _ in false }.map(\.id), ["finale"])
+    }
+
+    func test_libraryGuides_afterRemove_doesNotComeBackOnItsOwn() {
+        let repository = WatchGuideFixtures.repository()
+        _ = repository.libraryGuides { _ in true }
+
+        repository.removeFromLibrary(id: "finale")
+
+        XCTAssertTrue(repository.libraryGuides { _ in true }.isEmpty)
     }
 
     func test_hasArrived_usesTheDeviceCalendarDayNotTheUTCInstant() throws {

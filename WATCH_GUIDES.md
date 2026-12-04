@@ -45,15 +45,24 @@ release date or runtime. Tests: `python3 scripts/test_build_watch_guides.py`.
 - A movie counts as watched when it is on the Watched list. A season counts as watched
   when every episode is checked off in the episode ledger. Seasons have no row eye:
   marking a row would mark the whole series, so seasons are checked off on their own screen.
-- A guide is featured on Browse from 120 days before its target's release until 45 days
-  after (`WatchGuidesRepository.featureLeadDays` and `featureTrailDays`).
+- A guide is featured from 120 days before its target's release until 45 days after
+  (`WatchGuidesRepository.featureLeadDays` and `featureTrailDays`). Featured guides get
+  the Browse card and the Search shelf card; search results find a guide at any time.
+- Dismissals and Library membership live in UserDefaults through
+  `WatchGuidePreferencesStore`, which only `WatchGuidesRepository` touches.
 
 ## Where people find a guide
 
-- **Browse:** a Watch Guide card above the list while the guide is featured.
-- **Search:** every guide sits above the award shelves on the empty Search page, and a
-  query that matches a guide's title, franchise, or keywords (`marvel`, `mcu`,
-  `doomsday`) shows it above the title results.
+- **Browse:** a Watch Guide card above the list while the guide is featured. Its X hides
+  the card on Browse for good; Search and the Library still list the guide.
+- **Search:** while the guide is featured, a card shaped like the award cards leads the
+  award section of the empty Search page. A query that matches a guide's title,
+  franchise, or keywords (`marvel`, `mcu`, `doomsday`) shows it above the title results,
+  featured or not.
+- **Library:** once a movie from the guide is on Watched, or a series from it is on
+  Watched or In Progress, the guide joins a section under the pinned lists in Movies &
+  TV. It stays there, even if that title is unmarked, until the person removes it
+  (swipe or context menu). A removed guide does not come back on its own.
 - **Detail screens:** a movie, series, or season in a guide shows a card under its rating
   ("No. 3 of 63 in story order") that opens the guide. The target film's card says how
   many titles lead into it.

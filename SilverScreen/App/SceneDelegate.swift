@@ -53,7 +53,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
                 }
                 appRouter = dependencies.router
             }
-            let libraryHomeViewModel = LibraryHomeViewModel(lists: dependencies.lists)
+            let libraryHomeViewModel = LibraryHomeViewModel(lists: dependencies.lists, watchGuides: dependencies.watchGuides)
             let tour = TourController(router: dependencies.router, lists: dependencies.lists)
             let onboarding = OnboardingGate(
                 marker: OnboardingMarkerStore(defaults: .standard),

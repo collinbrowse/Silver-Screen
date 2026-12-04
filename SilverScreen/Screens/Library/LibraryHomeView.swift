@@ -151,8 +151,9 @@ struct LibraryHomeView: View {
         let displayed = viewModel.displayedLists
         let system = displayed.filter { $0.isSystem }
         let custom = displayed.filter { !$0.isSystem }
+        let guides = viewModel.displayedGuides
         return Group {
-            if displayed.isEmpty {
+            if displayed.isEmpty && guides.isEmpty {
                 EmptyStateView(
                     title: noMatchesTitle,
                     message: noMatchesMessage,
@@ -194,14 +195,31 @@ struct LibraryHomeView: View {
                                         listLink(list)
                                             .listRowSeparatorBetweenCells(
                                                 isFirst: index == 0,
-                                                isLast: custom.isEmpty && index == system.count - 1
+                                                isLast: custom.isEmpty && guides.isEmpty && index == system.count - 1
                                             )
                                     }
                                 } else {
-                                    columnRows(system, columns: columns, isFirstSection: true, isLastSection: custom.isEmpty)
+                                    columnRows(
+                                        system,
+                                        columns: columns,
+                                        isFirstSection: true,
+                                        isLastSection: custom.isEmpty && guides.isEmpty
+                                    )
                                 }
                             }
-                            .listSectionSeparatorBetweenCells(isFirstSection: true, isLastSection: custom.isEmpty)
+                            .listSectionSeparatorBetweenCells(isFirstSection: true, isLastSection: custom.isEmpty && guides.isEmpty)
+                        }
+                        if !guides.isEmpty, !editMode.isEditing {
+                            Section {
+                                ForEach(Array(guides.enumerated()), id: \.element.id) { index, guide in
+                                    guideLink(guide)
+                                        .listRowSeparatorBetweenCells(
+                                            isFirst: system.isEmpty && index == 0,
+                                            isLast: custom.isEmpty && index == guides.count - 1
+                                        )
+                                }
+                            }
+                            .listSectionSeparatorBetweenCells(isFirstSection: system.isEmpty, isLastSection: custom.isEmpty)
                         }
                         if !custom.isEmpty {
                             Section {
@@ -314,6 +332,51 @@ struct LibraryHomeView: View {
         }
         .buttonStyle(.borderless)
         .tourAnchor(Self.tourAnchor(for: list))
+    }
+
+    /// A watch guide row. Swipe, the context menu, or a VoiceOver action removes it.
+    private func guideLink(_ guide: LibraryGuideRow) -> some View {
+        NavigationLink(value: guide.route) {
+            HStack(alignment: .center, spacing: DesignSpacing.md) {
+                RemoteImageView(
+                    path: guide.posterPath,
+                    kind: .poster,
+                    width: 64,
+                    aspectRatio: 1,
+                    imageLoader: imageLoader,
+                    placeholderSystemImage: "list.number"
+                )
+                .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: DesignSpacing.xs) {
+                    Text(guide.title)
+                        .font(DesignTypography.section)
+                        .foregroundStyle(DesignTheme.textPrimary)
+                    Text(guide.detail)
+                        .font(DesignTypography.metadata)
+                        .foregroundStyle(DesignTheme.textSecondary)
+                }
+                Spacer(minLength: 0)
+            }
+            .contentShape(Rectangle())
+            .accessibilityElement(children: .combine)
+        }
+        .listRowInsets(EdgeInsets(top: 10, leading: 16, bottom: 10, trailing: 16))
+        .swipeActions(edge: .trailing, allowsFullSwipe: true) {
+            removeGuideButton(guide)
+        }
+        .contextMenu {
+            removeGuideButton(guide)
+        }
+        .accessibilityActions {
+            removeGuideButton(guide)
+        }
+    }
+
+    private func removeGuideButton(_ guide: LibraryGuideRow) -> some View {
+        Button("Remove", role: .destructive) {
+            withAnimation { viewModel.removeGuide(guide) }
+        }
+        .accessibilityLabel("Remove \(guide.title)")
     }
 
     private func listLabel(_ list: LibraryList) -> some View {

@@ -14,10 +14,29 @@ final class LibraryHomeViewModel {
     var searchText: String = ""
     var nameError: String?
 
-    private let lists: ListsRepository
+    /// Watch guides in the Library, refreshed with each load. Read through `displayedGuides`.
+    private(set) var guideRows: [LibraryGuideRow] = []
 
-    init(lists: ListsRepository) {
+    private let lists: ListsRepository
+    private let watchGuides: WatchGuidesRepository
+
+    init(lists: ListsRepository, watchGuides: WatchGuidesRepository = WatchGuidesRepository(guides: [])) {
         self.lists = lists
+        self.watchGuides = watchGuides
+    }
+
+    /// Guides shown under the pinned lists: Movies & TV only, filtered by Find list.
+    var displayedGuides: [LibraryGuideRow] {
+        guard segment == .moviesAndTV else { return [] }
+        let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !query.isEmpty else { return guideRows }
+        return guideRows.filter { FuzzyTextMatch.matches(query: query, candidate: $0.title) }
+    }
+
+    /// Takes a guide out of the Library. It does not come back on its own.
+    func removeGuide(_ row: LibraryGuideRow) {
+        watchGuides.removeFromLibrary(id: row.id)
+        guideRows.removeAll { $0.id == row.id }
     }
 
     var displayedLists: [LibraryList] {
@@ -74,6 +93,7 @@ final class LibraryHomeViewModel {
         }
         do {
             let snapshot = try await lists.snapshot()
+            guideRows = Self.guideRows(for: snapshot, in: watchGuides)
             state = .loaded(snapshot)
         } catch is CancellationError {
             return
@@ -140,6 +160,17 @@ final class LibraryHomeViewModel {
         } catch {
             fail(with: .persistence)
         }
+    }
+
+    /// Adds any guide with a watched title, then lists every guide in the Library.
+    private static func guideRows(for snapshot: LibrarySnapshot, in guides: WatchGuidesRepository) -> [LibraryGuideRow] {
+        let watchedListIDs = Set(
+            snapshot.lists.filter { $0.system == .watched || $0.system == .inProgress }.map(\.id)
+        )
+        let watchedKeys = Set(snapshot.entries.filter { watchedListIDs.contains($0.listID) }.map(\.itemKey))
+        return guides
+            .libraryGuides { LibraryGuideRow.hasWatchedAny(of: $0, watchedKeys: watchedKeys) }
+            .map(LibraryGuideRow.init(guide:))
     }
 
     private func fail(with error: AppError) {

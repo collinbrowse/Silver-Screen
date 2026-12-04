@@ -112,29 +112,19 @@ struct SearchView: View {
     }
 
     /// Two cards a row on a phone, more as the width allows; see `ShelfGridMetrics`.
-    /// The three award cards never leave empty slots beside them. Across the iPhone
+    /// A featured watch guide leads the award cards, which never leave empty slots beside them. Across the iPhone
     /// Duo's fold each section becomes one grid per pane, so no card sits on the crease.
     private var shelfGrid: some View {
         ContentWidthReader { width in
             let columns = ShelfGridMetrics.columnCount(forWidth: width)
             ScrollView {
                 VStack(alignment: .leading, spacing: DesignSpacing.lg) {
-                    let allGuideFeatures = viewModel.allGuideFeatures
-                    if !allGuideFeatures.isEmpty {
-                        VStack(alignment: .leading, spacing: DesignSpacing.sm) {
-                            ForEach(allGuideFeatures) { feature in
-                                WatchGuideFeatureCard(feature: feature, imageLoader: imageLoader) { route in
-                                    open(route)
-                                }
-                            }
-                        }
-                        .padding(.horizontal, DesignSpacing.lg)
-                    }
+                    let homeShelves = viewModel.homeShelves
                     shelves(
-                        viewModel.shelves,
+                        homeShelves,
                         id: \.id,
-                        columns: min(columns, viewModel.shelves.count),
-                        cell: awardShelfButton
+                        columns: min(columns, homeShelves.count),
+                        cell: homeShelfButton
                     )
                     .tourAnchor(.awardShelves)
 
@@ -148,6 +138,23 @@ struct SearchView: View {
                 }
             }
             .onFoldSplitChange { shelfFold = $0 }
+        }
+    }
+
+    @ViewBuilder
+    private func homeShelfButton(_ shelf: SearchShelf) -> some View {
+        switch shelf {
+            case .award(let award):
+                awardShelfButton(award)
+            case .guide(let feature):
+                Button {
+                    open(feature.route)
+                } label: {
+                    WatchGuideShelfCard(feature: feature, imageLoader: imageLoader)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("\(feature.headline) watch guide, \(feature.detail)")
+                .accessibilityHint("Opens the watch guide")
         }
     }
 

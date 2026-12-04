@@ -60,13 +60,22 @@ final class BrowseListViewModel {
         self.locale = locale
         self.timeZone = timeZone
         self.today = today
+        self.featuredGuides = Self.featuredGuides(in: watchGuides, now: today())
     }
 
-    /// Guides whose release is close enough to promote above the list. Read on each
-    /// render so a guide drops off on its own once its window closes.
-    var featuredGuides: [WatchGuideFeature] {
-        let now = today()
-        return watchGuides.featured(now: now).map { WatchGuideFeature(guide: $0, now: now) }
+    /// Guides promoted above the list: release within the feature window and not
+    /// closed with the card's X. Refreshed on load, so a guide drops off once its
+    /// window ends.
+    private(set) var featuredGuides: [WatchGuideFeature]
+
+    /// Closes a guide's Browse card for good. Search and the Library still list it.
+    func dismissFeaturedGuide(id: String) {
+        watchGuides.dismissFromBrowse(id: id)
+        featuredGuides.removeAll { $0.id == id }
+    }
+
+    private static func featuredGuides(in guides: WatchGuidesRepository, now: Date) -> [WatchGuideFeature] {
+        guides.featuredOnBrowse(now: now).map { WatchGuideFeature(guide: $0, now: now) }
     }
 
     func load() async {
@@ -80,6 +89,7 @@ final class BrowseListViewModel {
 
     /// Pull to refresh. The rows stay up until the new first page arrives.
     func refresh() async {
+        featuredGuides = Self.featuredGuides(in: watchGuides, now: today())
         await reload(keepVisible: true)
     }
 

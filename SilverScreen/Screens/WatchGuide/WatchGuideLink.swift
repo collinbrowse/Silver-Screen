@@ -75,13 +75,16 @@ extension WatchGuideWork {
 
 /// A guide promoted on Browse and Search: the release it leads into and how much
 /// is in it.
-struct WatchGuideFeature: Sendable, Identifiable, Equatable {
+struct WatchGuideFeature: Sendable, Identifiable, Hashable {
     let id: String
     /// "Get ready for Avengers: Doomsday", or "Catch up on …" once it is out.
     let headline: String
     /// "In theaters Dec 16, 2026 · 63 titles".
     let detail: String
     let posterPath: String?
+    let backdropPath: String?
+    /// The release on its own ("Avengers: Doomsday"), for the Search shelf card.
+    let targetTitle: String
 
     var route: Route { .watchGuide(id: id) }
 
@@ -99,6 +102,8 @@ struct WatchGuideFeature: Sendable, Identifiable, Equatable {
         parts.append(String(localized: "\(guide.entries.count) titles"))
         detail = parts.joined(separator: " · ")
         posterPath = guide.target.posterPath
+        backdropPath = guide.target.backdropPath
+        targetTitle = guide.target.title
     }
 
     /// Guides whose title, franchise, or keywords match a typed query. Blank finds nothing.

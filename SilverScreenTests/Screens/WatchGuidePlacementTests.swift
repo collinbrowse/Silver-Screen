@@ -76,10 +76,83 @@ final class WatchGuidePlacementTests: XCTestCase {
         XCTAssertTrue(viewModel.featuredGuides.isEmpty)
     }
 
-    func test_search_listsEveryGuideOnTheShelfPage() {
-        let viewModel = makeSearch()
+    func test_search_insideTheFeatureWindow_leadsTheAwardShelvesWithTheGuide() {
+        let ids = makeSearch(now: WatchGuideFixtures.date("2027-01-20")).homeShelves.map(\.id)
 
-        XCTAssertEqual(viewModel.allGuideFeatures.map(\.id), ["finale"])
+        XCTAssertEqual(ids, ["guide-finale", "award-academy", "award-bafta", "award-emmy"])
+    }
+
+    func test_search_moreThan45DaysAfterRelease_showsOnlyAwardShelves() {
+        let ids = makeSearch(now: WatchGuideFixtures.date("2027-02-05")).homeShelves.map(\.id)
+
+        XCTAssertEqual(ids, ["award-academy", "award-bafta", "award-emmy"])
+    }
+
+    func test_search_moreThan45DaysAfterRelease_stillFindsTheGuideByName() async {
+        let viewModel = makeSearch(now: WatchGuideFixtures.date("2027-06-01"))
+        viewModel.query = "finale"
+
+        await viewModel.submit()
+
+        XCTAssertEqual(viewModel.matchingGuideFeatures.map(\.id), ["finale"])
+    }
+
+    func test_browse_dismissFeaturedGuide_removesTheCard() {
+        let viewModel = makeBrowse(today: WatchGuideFixtures.date("2026-12-03"))
+
+        viewModel.dismissFeaturedGuide(id: "finale")
+
+        XCTAssertTrue(viewModel.featuredGuides.isEmpty)
+    }
+
+    func test_browse_dismissedGuide_staysHiddenForANewViewModel() {
+        let day = WatchGuideFixtures.date("2026-12-03")
+        makeBrowse(today: day).dismissFeaturedGuide(id: "finale")
+
+        XCTAssertTrue(makeBrowse(today: day).featuredGuides.isEmpty)
+    }
+
+    func test_library_withNoGuideTitleWatched_listsNoGuide() async {
+        let viewModel = LibraryHomeViewModel(lists: .empty(), watchGuides: guides)
+
+        await viewModel.load()
+
+        XCTAssertTrue(viewModel.displayedGuides.isEmpty)
+    }
+
+    func test_library_afterWatchingAGuideMovie_listsTheGuide() async throws {
+        let lists = ListsRepository.empty()
+        _ = try await lists.addToWatched(movieDraft(id: 1))
+        let viewModel = LibraryHomeViewModel(lists: lists, watchGuides: guides)
+
+        await viewModel.load()
+
+        XCTAssertEqual(viewModel.displayedGuides.map(\.title), ["Finale Watch Guide"])
+        XCTAssertEqual(viewModel.displayedGuides.first?.route, .watchGuide(id: "finale"))
+    }
+
+    func test_library_removeGuide_keepsItOutAfterReload() async throws {
+        let lists = ListsRepository.empty()
+        _ = try await lists.addToWatched(movieDraft(id: 1))
+        let viewModel = LibraryHomeViewModel(lists: lists, watchGuides: guides)
+        await viewModel.load()
+        let row = try XCTUnwrap(viewModel.displayedGuides.first)
+
+        viewModel.removeGuide(row)
+        await viewModel.load()
+
+        XCTAssertTrue(viewModel.displayedGuides.isEmpty)
+    }
+
+    func test_library_peopleSegment_listsNoGuide() async throws {
+        let lists = ListsRepository.empty()
+        _ = try await lists.addToWatched(movieDraft(id: 1))
+        let viewModel = LibraryHomeViewModel(lists: lists, watchGuides: guides)
+        await viewModel.load()
+
+        viewModel.segment = .people
+
+        XCTAssertTrue(viewModel.displayedGuides.isEmpty)
     }
 
     func test_search_beforeAnyQuery_matchesNoGuides() {
@@ -117,7 +190,20 @@ final class WatchGuidePlacementTests: XCTestCase {
         )
     }
 
-    private func makeSearch() -> SearchViewModel {
+    private func movieDraft(id: Int) -> ListItemDraft {
+        ListItemDraft(
+            id: id,
+            kind: .movie,
+            title: "Origins",
+            imagePath: nil,
+            releaseDate: nil,
+            genreNames: [],
+            voteAverage: 0,
+            popularity: 0
+        )
+    }
+
+    private func makeSearch(now: Date = WatchGuideFixtures.date("2026-12-03")) -> SearchViewModel {
         let client = RoutingHTTPClient(routes: [
             "search/movie": .success(emptyPage),
             "search/tv": .success(emptyPage),
@@ -130,7 +216,7 @@ final class WatchGuidePlacementTests: XCTestCase {
             annotations: .empty(),
             watchGuides: guides,
             sleeper: NoopSleeper(),
-            now: { WatchGuideFixtures.date("2026-12-03") }
+            now: { now }
         )
     }
 }

@@ -2,7 +2,8 @@
 //  WatchGuideFeatureCard.swift
 //  SilverScreen
 //
-//  The card that promotes a watch guide on Browse and Search. Tapping it opens the guide.
+//  The card that promotes a watch guide on Browse and in Search results. Tapping it
+//  opens the guide. With `onDismiss`, an X closes it instead of a chevron.
 //
 
 import SwiftUI
@@ -10,9 +11,30 @@ import SwiftUI
 struct WatchGuideFeatureCard: View {
     let feature: WatchGuideFeature
     let imageLoader: ImageLoader
+    /// Set on Browse, where the card can be closed for good.
+    var onDismiss: (() -> Void)?
     let open: (Route) -> Void
 
     var body: some View {
+        ZStack(alignment: .trailing) {
+            openButton
+            if let onDismiss {
+                Button(action: onDismiss) {
+                    Image(systemName: "xmark")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(DesignTheme.textSecondary)
+                        .frame(width: 44, height: 44)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .padding(.trailing, DesignSpacing.xs)
+                .accessibilityLabel("Dismiss \(feature.headline)")
+                .accessibilityHint("Hides this guide on Browse. Search still finds it.")
+            }
+        }
+    }
+
+    private var openButton: some View {
         Button {
             open(feature.route)
         } label: {
@@ -41,9 +63,14 @@ struct WatchGuideFeatureCard: View {
                             .foregroundStyle(DesignTheme.textSecondary)
                     }
                     Spacer(minLength: 0)
-                    Image(systemName: "chevron.right")
-                        .foregroundStyle(DesignTheme.textMuted)
-                        .accessibilityHidden(true)
+                    if onDismiss == nil {
+                        Image(systemName: "chevron.right")
+                            .foregroundStyle(DesignTheme.textMuted)
+                            .accessibilityHidden(true)
+                    } else {
+                        // Room for the X drawn over the card.
+                        Color.clear.frame(width: 32, height: 1)
+                    }
                 }
             }
         }
