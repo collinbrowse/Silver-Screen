@@ -70,6 +70,8 @@ final class WatchGuideViewModel {
         do {
             let states = try await tvWatch.states(for: seriesIDs)
             completedEpisodes = states.mapValues(\.completed)
+        } catch is CancellationError {
+            return
         } catch {
             failure = .persistence
         }
@@ -162,7 +164,7 @@ final class WatchGuideViewModel {
         status: WatchGuideEntryStatus,
         now: Date
     ) -> WatchGuideRow {
-        let isReleased = entry.releaseDate.map { $0 <= now } ?? false
+        let isReleased = entry.releaseDate.map { WatchGuide.hasArrived($0, now: now) } ?? false
         var detail: [String] = []
         var statusLine: String?
         switch entry.work {
@@ -201,7 +203,9 @@ final class WatchGuideViewModel {
     private static func releaseLine(for target: WatchGuideTarget, now: Date) -> String? {
         guard let date = target.releaseDate else { return nil }
         let day = DisplayDate.day(date)
-        return date > now ? String(localized: "In theaters \(day)") : String(localized: "Released \(day)")
+        return WatchGuide.hasArrived(date, now: now)
+            ? String(localized: "Released \(day)")
+            : String(localized: "In theaters \(day)")
     }
 
     /// "2h 6m", or "45m" under an hour.

@@ -62,6 +62,17 @@ struct WatchGuide: Sendable, Identifiable, Hashable {
     func entries(seriesID: Int) -> [WatchGuideEntry] {
         entries.filter { $0.work.seriesID == seriesID }.sorted { $0.storyPosition < $1.storyPosition }
     }
+
+    /// Whether a TMDB calendar day (parsed as UTC midnight) has arrived on the device's
+    /// own calendar. Comparing the raw instant to `now` would call a film out the evening
+    /// before its release anywhere west of UTC.
+    static func hasArrived(_ day: Date, now: Date, calendar: Calendar = .current) -> Bool {
+        var utc = Calendar(identifier: .gregorian)
+        utc.timeZone = TimeZone(secondsFromGMT: 0)!
+        let today = calendar.dateComponents([.year, .month, .day], from: now)
+        guard let todayAsUTCDay = utc.date(from: today) else { return day <= now }
+        return day <= todayAsUTCDay
+    }
 }
 
 /// The release a guide leads into.

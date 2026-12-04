@@ -116,6 +116,18 @@ final class WatchGuidesRepositoryTests: XCTestCase {
         XCTAssertTrue(repository.featured(now: WatchGuideFixtures.date("2027-03-01")).isEmpty)
     }
 
+    func test_hasArrived_usesTheDeviceCalendarDayNotTheUTCInstant() throws {
+        var pacific = Calendar(identifier: .gregorian)
+        pacific.timeZone = try XCTUnwrap(TimeZone(identifier: "America/Los_Angeles"))
+        let release = WatchGuideFixtures.date("2026-12-18")
+        // 6 PM Dec 17 in Los Angeles is already Dec 18 in UTC.
+        let eveningBefore = try XCTUnwrap(pacific.date(from: DateComponents(year: 2026, month: 12, day: 17, hour: 18)))
+        let morningOf = try XCTUnwrap(pacific.date(from: DateComponents(year: 2026, month: 12, day: 18, hour: 8)))
+
+        XCTAssertFalse(WatchGuide.hasArrived(release, now: eveningBefore, calendar: pacific))
+        XCTAssertTrue(WatchGuide.hasArrived(release, now: morningOf, calendar: pacific))
+    }
+
     func test_seasonEntry_routesToSeasonWithSeriesSnapshot() throws {
         let guide = try XCTUnwrap(WatchGuideFixtures.repository().guide(id: "finale"))
         let season = try XCTUnwrap(guide.entries.first { $0.id == "season-9-1" })

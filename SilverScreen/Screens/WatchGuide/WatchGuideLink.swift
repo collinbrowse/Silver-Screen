@@ -87,7 +87,7 @@ struct WatchGuideFeature: Sendable, Identifiable, Equatable {
 
     init(guide: WatchGuide, now: Date) {
         id = guide.id
-        let isOut = guide.target.releaseDate.map { $0 <= now } ?? false
+        let isOut = guide.target.releaseDate.map { WatchGuide.hasArrived($0, now: now) } ?? false
         headline = isOut
             ? String(localized: "Catch up on \(guide.target.title)")
             : String(localized: "Get ready for \(guide.target.title)")

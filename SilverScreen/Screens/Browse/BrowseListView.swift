@@ -149,6 +149,7 @@ struct BrowseListView: View {
                             .listRowSeparator(.hidden)
                         }
                     }
+                    .listSectionSeparator(.hidden)
                 }
                 Section {
                     ForEach(CatalogGrid.rows(rows, columns: columns, id: \.id)) { gridRow in
