@@ -74,13 +74,17 @@
 		A10000062788B823003D8011 /* TMDBFixtures.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000052788B823003D8011 /* TMDBFixtures.swift */; };
 		A10000082788B823003D8011 /* FakeHTTPClientTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000072788B823003D8011 /* FakeHTTPClientTests.swift */; };
 		A1A000012788B823003D8011 /* AwardsCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1A000022788B823003D8011 /* AwardsCatalog.swift */; };
+		84F33DE984284C69BF098707 /* WatchGuide.swift in Sources */ = {isa = PBXBuildFile; fileRef = F717F3FDA704425299E61D68 /* WatchGuide.swift */; };
 		A1A000032788B823003D8011 /* AwardsRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1A000042788B823003D8011 /* AwardsRepository.swift */; };
+		A6C62BFE96B5473EB249603A /* WatchGuidesRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4076F8A820A1423FB07AAB1D /* WatchGuidesRepository.swift */; };
 		A1A000052788B823003D8011 /* AwardsCatalog.json in Resources */ = {isa = PBXBuildFile; fileRef = A1A000062788B823003D8011 /* AwardsCatalog.json */; };
+		3FF6F69FBDE5456CB4E5E6D8 /* WatchGuides.json in Resources */ = {isa = PBXBuildFile; fileRef = 13C1FD3E44414699B77CC7EE /* WatchGuides.json */; };
 		A1A000072788B823003D8011 /* AwardFamilyViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1A000082788B823003D8011 /* AwardFamilyViewModel.swift */; };
 		A1A000092788B823003D8011 /* AwardFamilyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1A0000A2788B823003D8011 /* AwardFamilyView.swift */; };
 		A1A0000B2788B823003D8011 /* AwardTitlesViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1A0000C2788B823003D8011 /* AwardTitlesViewModel.swift */; };
 		A1A0000D2788B823003D8011 /* AwardTitlesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1A0000E2788B823003D8011 /* AwardTitlesView.swift */; };
 		A1A0000F2788B823003D8011 /* AwardsRepositoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1A000102788B823003D8011 /* AwardsRepositoryTests.swift */; };
+		17B603A5471C4A4B8E96A43B /* WatchGuidesRepositoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64D088A539B940789C5D1955 /* WatchGuidesRepositoryTests.swift */; };
 		A1A000112788B823003D8011 /* AwardTitlesViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1A000122788B823003D8011 /* AwardTitlesViewModelTests.swift */; };
 		A1A000132788B823003D8011 /* AwardDetailLabelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1A000142788B823003D8011 /* AwardDetailLabelTests.swift */; };
 		A1A000172788B823003D8011 /* AwardRowsDisplayTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1A000182788B823003D8011 /* AwardRowsDisplayTests.swift */; };
@@ -448,13 +452,17 @@
 		A10000052788B823003D8011 /* TMDBFixtures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TMDBFixtures.swift; sourceTree = "<group>"; };
 		A10000072788B823003D8011 /* FakeHTTPClientTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FakeHTTPClientTests.swift; sourceTree = "<group>"; };
 		A1A000022788B823003D8011 /* AwardsCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AwardsCatalog.swift; sourceTree = "<group>"; };
+		F717F3FDA704425299E61D68 /* WatchGuide.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchGuide.swift; sourceTree = "<group>"; };
 		A1A000042788B823003D8011 /* AwardsRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AwardsRepository.swift; sourceTree = "<group>"; };
+		4076F8A820A1423FB07AAB1D /* WatchGuidesRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchGuidesRepository.swift; sourceTree = "<group>"; };
 		A1A000062788B823003D8011 /* AwardsCatalog.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = AwardsCatalog.json; sourceTree = "<group>"; };
+		13C1FD3E44414699B77CC7EE /* WatchGuides.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = WatchGuides.json; sourceTree = "<group>"; };
 		A1A000082788B823003D8011 /* AwardFamilyViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AwardFamilyViewModel.swift; sourceTree = "<group>"; };
 		A1A0000A2788B823003D8011 /* AwardFamilyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AwardFamilyView.swift; sourceTree = "<group>"; };
 		A1A0000C2788B823003D8011 /* AwardTitlesViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AwardTitlesViewModel.swift; sourceTree = "<group>"; };
 		A1A0000E2788B823003D8011 /* AwardTitlesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AwardTitlesView.swift; sourceTree = "<group>"; };
 		A1A000102788B823003D8011 /* AwardsRepositoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AwardsRepositoryTests.swift; sourceTree = "<group>"; };
+		64D088A539B940789C5D1955 /* WatchGuidesRepositoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchGuidesRepositoryTests.swift; sourceTree = "<group>"; };
 		A1A000122788B823003D8011 /* AwardTitlesViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AwardTitlesViewModelTests.swift; sourceTree = "<group>"; };
 		A1A000142788B823003D8011 /* AwardDetailLabelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AwardDetailLabelTests.swift; sourceTree = "<group>"; };
 		A1A000182788B823003D8011 /* AwardRowsDisplayTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AwardRowsDisplayTests.swift; sourceTree = "<group>"; };
@@ -813,6 +821,7 @@
 			isa = PBXGroup;
 			children = (
 				A1A000062788B823003D8011 /* AwardsCatalog.json */,
+				13C1FD3E44414699B77CC7EE /* WatchGuides.json */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -825,6 +834,7 @@
 				7A1E00042788B823003D8011 /* RecentTrailerScan.swift */,
 				B100001F2788B823003D8011 /* MovieRepository.swift */,
 				A1A000042788B823003D8011 /* AwardsRepository.swift */,
+				4076F8A820A1423FB07AAB1D /* WatchGuidesRepository.swift */,
 				B10003072788B823003D8011 /* PersonRepository.swift */,
 				C20000072788B823003D8011 /* AnnotationsRepository.swift */,
 				891B46E4269F72AF8EDD60D7 /* DiaryRepository.swift */,
@@ -1131,6 +1141,7 @@
 				E2A000062788B823003D8011 /* TVSeries.swift */,
 				B10000172788B823003D8011 /* Movie.swift */,
 				A1A000022788B823003D8011 /* AwardsCatalog.swift */,
+				F717F3FDA704425299E61D68 /* WatchGuide.swift */,
 				B10002412788B823003D8011 /* MovieImage.swift */,
 				B10002432788B823003D8011 /* MovieCredit.swift */,
 				B10002452788B823003D8011 /* MovieCollection.swift */,
@@ -1283,6 +1294,7 @@
 			children = (
 				7128E6A94B99678C3C797185 /* ProSurveyRepositoryTests.swift */,
 				A1A000102788B823003D8011 /* AwardsRepositoryTests.swift */,
+				64D088A539B940789C5D1955 /* WatchGuidesRepositoryTests.swift */,
 				G1E000152788B823003D8011 /* MergedGenreTests.swift */,
 				E2A000322788B823003D8011 /* TVRepositoryTests.swift */,
 				B10000232788B823003D8011 /* MovieRepositoryTests.swift */,
@@ -1490,6 +1502,7 @@
 				CA43CE328828E2573DBB5EE7 /* Localizable.xcstrings in Resources */,
 				C77D453B2788B822003D8011 /* Assets.xcassets in Resources */,
 				A1A000052788B823003D8011 /* AwardsCatalog.json in Resources */,
+				3FF6F69FBDE5456CB4E5E6D8 /* WatchGuides.json in Resources */,
 				FE0000042788B823003D8011 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1585,7 +1598,9 @@
 				F15000012788B823003D8011 /* SearchFilterPills.swift in Sources */,
 				F15000032788B823003D8011 /* SearchViewAllRow.swift in Sources */,
 				A1A000012788B823003D8011 /* AwardsCatalog.swift in Sources */,
+				84F33DE984284C69BF098707 /* WatchGuide.swift in Sources */,
 				A1A000032788B823003D8011 /* AwardsRepository.swift in Sources */,
+				A6C62BFE96B5473EB249603A /* WatchGuidesRepository.swift in Sources */,
 				A1A000072788B823003D8011 /* AwardFamilyViewModel.swift in Sources */,
 				A1A000092788B823003D8011 /* AwardFamilyView.swift in Sources */,
 				A1A0000B2788B823003D8011 /* AwardTitlesViewModel.swift in Sources */,
@@ -1809,6 +1824,7 @@
 				F3A000032788B823003D8011 /* FuzzyTextMatchTests.swift in Sources */,
 				1A5CCEDE858714DBC5D333B6 /* AdaptiveLayoutTests.swift in Sources */,
 				A1A0000F2788B823003D8011 /* AwardsRepositoryTests.swift in Sources */,
+				17B603A5471C4A4B8E96A43B /* WatchGuidesRepositoryTests.swift in Sources */,
 				A1A000112788B823003D8011 /* AwardTitlesViewModelTests.swift in Sources */,
 				A1A000132788B823003D8011 /* AwardDetailLabelTests.swift in Sources */,
 				A1A000172788B823003D8011 /* AwardRowsDisplayTests.swift in Sources */,

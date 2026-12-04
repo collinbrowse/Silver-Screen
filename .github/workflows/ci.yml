@@ -28,7 +28,7 @@ jobs:
       - name: Validate rules
         run: python3 scripts/validate-rules.py
       - name: Test awards catalog builder
-        run: python3 scripts/test_build_awards_catalog.py
+        run: python3 scripts/test_build_awards_catalog.py && python3 scripts/test_build_watch_guides.py
       - name: Test marketing tooling
         run: python3 scripts/test_marketing.py
       - name: Test Claude Code hooks
