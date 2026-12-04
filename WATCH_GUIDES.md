@@ -1,7 +1,7 @@
 # Watch guides
 
 A watch guide lists every film and season that leads into one release, such as
-*Avengers: Doomsday*, in **release order** or **story order**, with progress taken from
+*Avengers: Doomsday*, in **story order** (the default) or **release order**, with progress taken from
 the library the person already keeps.
 
 ## Where the data comes from
@@ -50,6 +50,10 @@ release date or runtime. Tests: `python3 scripts/test_build_watch_guides.py`.
   the Browse card and the Search shelf card; search results find a guide at any time.
 - Dismissals and Library membership live in UserDefaults through
   `WatchGuidePreferencesStore`, which only `WatchGuidesRepository` touches.
+
+- A guide screen always opens in story order. Release order is only a view on that
+  screen's segmented control and is not remembered; links on detail screens always
+  number titles in story order.
 
 ## Where people find a guide
 

@@ -26,43 +26,50 @@ struct WatchGuideLink: Sendable, Identifiable, Equatable {
 
     var route: Route { .watchGuide(id: guideID) }
 
-    /// Links for `subject` across every guide. A season only links guides that list
-    /// that season; a series links any guide that lists one of its seasons.
+    /// Links for `subject` across every guide, numbered in story order, the order a
+    /// guide opens in. A season only links guides that list that season; a series
+    /// links any guide that lists one of its seasons.
     static func links(for subject: WatchGuideSubject, in guides: WatchGuidesRepository) -> [WatchGuideLink] {
         let memberships: [WatchGuideMembership]
         switch subject {
             case .movie(let id):
                 memberships = guides.memberships(movieID: id)
-            case .series(let id):
+            case .series(let id), .season(let id, _):
                 memberships = guides.memberships(seriesID: id)
-            case .season(let seriesID, let seasonNumber):
-                memberships = guides.memberships(seriesID: seriesID).compactMap { membership in
-                    guard let entry = membership.guide.entries(seriesID: seriesID)
-                        .first(where: { $0.work.seasonNumber == seasonNumber }) else { return nil }
-                    return WatchGuideMembership(guide: membership.guide, storyPositions: [entry.storyPosition])
-                }
         }
-        return memberships.map { link(for: $0) }
+        return memberships.compactMap { membership in
+            let guide = membership.guide
+            let matched = entries(matching: subject, in: guide)
+            if case .season = subject, matched.isEmpty { return nil }
+            return link(guide: guide, positions: matched.map(\.storyPosition).sorted())
+        }
     }
 
-    private static func link(for membership: WatchGuideMembership) -> WatchGuideLink {
-        let guide = membership.guide
+    private static func entries(matching subject: WatchGuideSubject, in guide: WatchGuide) -> [WatchGuideEntry] {
+        switch subject {
+            case .movie(let id):
+                return guide.entry(movieID: id).map { [$0] } ?? []
+            case .series(let id):
+                return guide.entries(seriesID: id)
+            case .season(let seriesID, let seasonNumber):
+                return guide.entries(seriesID: seriesID).filter { $0.work.seasonNumber == seasonNumber }
+        }
+    }
+
+    /// No positions means `guide` is built around the subject: it is the target film.
+    private static func link(guide: WatchGuide, positions: [Int]) -> WatchGuideLink {
         let total = guide.entries.count
         let detail: String
-        switch membership.storyPositions.count {
+        switch positions.count {
             case 0:
                 detail = String(localized: "\(total) titles lead into this film")
             case 1:
-                detail = String(localized: "No. \(membership.storyPositions[0]) of \(total) in story order")
+                detail = String(localized: "No. \(positions[0]) of \(total) in story order")
             default:
-                let numbers = membership.storyPositions.map { "\($0)" }.formatted(.list(type: .and))
+                let numbers = positions.map { "\($0)" }.formatted(.list(type: .and))
                 detail = String(localized: "Nos. \(numbers) of \(total) in story order")
         }
-        return WatchGuideLink(
-            guideID: guide.id,
-            title: guide.title,
-            detail: detail
-        )
+        return WatchGuideLink(guideID: guide.id, title: guide.title, detail: detail)
     }
 }
 

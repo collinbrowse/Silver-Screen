@@ -32,7 +32,7 @@ final class WatchGuideViewModelTests: XCTestCase {
 
     func test_toggleLibrary_addsTheGuideThenRemovesIt() {
         let guides = WatchGuideFixtures.repository()
-        let viewModel = viewModel(defaults: scratchDefaults(), guides: guides)
+        let viewModel = viewModel(guides: guides)
         XCTAssertFalse(viewModel.isInLibrary)
 
         viewModel.toggleLibrary()
@@ -48,33 +48,22 @@ final class WatchGuideViewModelTests: XCTestCase {
         let guides = WatchGuideFixtures.repository()
         _ = guides.libraryGuides { _ in true }
         guides.removeFromLibrary(id: "finale")
-        let viewModel = viewModel(defaults: scratchDefaults(), guides: guides)
+        let viewModel = viewModel(guides: guides)
 
         viewModel.toggleLibrary()
 
         XCTAssertEqual(guides.libraryGuides { _ in false }.map(\.id), ["finale"])
     }
 
-    private func viewModel(
-        defaults: UserDefaults,
-        guides: WatchGuidesRepository = WatchGuideFixtures.repository()
-    ) -> WatchGuideViewModel {
+    private func viewModel(guides: WatchGuidesRepository = WatchGuideFixtures.repository()) -> WatchGuideViewModel {
         let tvWatch = TVWatchRepository(store: InMemoryTVWatchStore(), lists: .empty(), logger: SilentLogger())
         return WatchGuideViewModel(
             guideID: "finale",
             guides: guides,
             tvWatch: tvWatch,
             listsIndex: ListsIndex(),
-            defaults: defaults,
             now: { [now] in now }
         )
-    }
-
-    private func scratchDefaults() -> UserDefaults {
-        let name = "WatchGuideViewModelTests.\(UUID().uuidString)"
-        let defaults = UserDefaults(suiteName: name)!
-        addTeardownBlock { defaults.removePersistentDomain(forName: name) }
-        return defaults
     }
 
     func test_content_releaseOrder_numbersRowsByPremiere() throws {
@@ -154,8 +143,7 @@ final class WatchGuideViewModelTests: XCTestCase {
             guideID: "missing",
             guides: WatchGuideFixtures.repository(),
             tvWatch: TVWatchRepository(store: InMemoryTVWatchStore(), lists: .empty(), logger: SilentLogger()),
-            listsIndex: ListsIndex(),
-            defaults: scratchDefaults()
+            listsIndex: ListsIndex()
         )
 
         await viewModel.load()
@@ -164,7 +152,7 @@ final class WatchGuideViewModelTests: XCTestCase {
     }
 
     func test_load_withEmptyLibrary_loadsEveryRowUnwatched() async throws {
-        let viewModel = viewModel(defaults: scratchDefaults())
+        let viewModel = viewModel()
 
         await viewModel.load()
 
@@ -173,13 +161,23 @@ final class WatchGuideViewModelTests: XCTestCase {
         XCTAssertEqual(content.rows.count, 4)
     }
 
-    func test_setOrder_isRememberedForTheNextGuide() async {
-        let defaults = scratchDefaults()
-        let first = viewModel(defaults: defaults)
+    func test_load_opensInStoryOrder() async {
+        let viewModel = viewModel()
+
+        await viewModel.load()
+
+        guard case .loaded(let content, _) = viewModel.state else { return XCTFail("expected loaded") }
+        XCTAssertEqual(content.order, .story)
+        XCTAssertEqual(content.rows.map(\.id), ["movie-1", "season-9-1", "movie-2", "season-9-2"])
+    }
+
+    func test_setOrder_release_isNotCarriedToTheNextGuideScreen() async {
+        let guides = WatchGuideFixtures.repository()
+        let first = viewModel(guides: guides)
         await first.load()
 
-        first.setOrder(.story)
-        let second = viewModel(defaults: defaults)
+        first.setOrder(.release)
+        let second = viewModel(guides: guides)
         await second.load()
 
         guard case .loaded(let content, _) = second.state else { return XCTFail("expected loaded") }

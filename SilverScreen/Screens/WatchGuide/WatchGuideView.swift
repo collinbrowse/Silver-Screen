@@ -120,8 +120,8 @@ struct WatchGuideView: View {
                 get: { content.order },
                 set: { viewModel.setOrder($0) }
             )) {
-                Text("Release Order").tag(WatchGuideOrder.release)
                 Text("Story Order").tag(WatchGuideOrder.story)
+                Text("Release Order").tag(WatchGuideOrder.release)
             }
             .pickerStyle(.segmented)
             .accessibilityLabel("Watch order")

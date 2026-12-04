@@ -9,12 +9,13 @@
 
 import Foundation
 
-/// The order a guide's entries are listed in.
+/// The order a guide's entries are listed in. Story order is the default everywhere;
+/// release order is only a view on the guide screen.
 enum WatchGuideOrder: String, Sendable, CaseIterable, Hashable {
-    /// Premiere date, oldest first. Taken from TMDB.
-    case release
     /// In-universe order, as the guide's source lists it.
     case story
+    /// Premiere date, oldest first. Taken from TMDB.
+    case release
 }
 
 /// One guide, built around the release it prepares for.

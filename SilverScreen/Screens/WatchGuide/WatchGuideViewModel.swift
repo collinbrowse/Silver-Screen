@@ -20,32 +20,27 @@ final class WatchGuideViewModel {
     private let guides: WatchGuidesRepository
     private let tvWatch: TVWatchRepository
     private let listsIndex: ListsIndex
-    private let defaults: UserDefaults
     private let now: () -> Date
     private var guide: WatchGuide?
     /// Completed episodes by series id, from the last ledger read.
     private var completedEpisodes: [Int: [TVEpisodeRef]] = [:]
+    /// Story order on open. Release order lasts only while this screen is up.
     private var order: WatchGuideOrder
     private var hidesWatched: Bool
-
-    /// The order the person last picked, shared by every guide.
-    static let orderDefaultsKey = "watchGuide.order"
 
     init(
         guideID: String,
         guides: WatchGuidesRepository,
         tvWatch: TVWatchRepository,
         listsIndex: ListsIndex,
-        defaults: UserDefaults = .standard,
         now: @escaping () -> Date = Date.init
     ) {
         self.guideID = guideID
         self.guides = guides
         self.tvWatch = tvWatch
         self.listsIndex = listsIndex
-        self.defaults = defaults
         self.now = now
-        self.order = defaults.string(forKey: Self.orderDefaultsKey).flatMap(WatchGuideOrder.init(rawValue:)) ?? .release
+        self.order = .story
         self.hidesWatched = false
         self.isInLibrary = guides.isInLibrary(id: guideID)
     }
@@ -95,7 +90,6 @@ final class WatchGuideViewModel {
     func setOrder(_ newOrder: WatchGuideOrder) {
         guard newOrder != order else { return }
         order = newOrder
-        defaults.set(newOrder.rawValue, forKey: Self.orderDefaultsKey)
         publish(activity: .none)
     }
 
