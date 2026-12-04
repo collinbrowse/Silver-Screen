@@ -127,7 +127,8 @@ final class WatchGuidePlacementTests: XCTestCase {
 
         await viewModel.load()
 
-        XCTAssertEqual(viewModel.displayedGuides.map(\.title), ["Finale Watch Guide"])
+        XCTAssertEqual(viewModel.displayedGuides.map(\.title), ["Finale"])
+        XCTAssertEqual(viewModel.displayedGuides.map(\.detail), ["Watch Guide · 4 titles"])
         XCTAssertEqual(viewModel.displayedGuides.first?.route, .watchGuide(id: "finale"))
     }
 

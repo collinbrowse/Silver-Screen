@@ -11,9 +11,9 @@ import Foundation
 struct LibraryGuideRow: Sendable, Identifiable, Equatable {
     /// The guide's id.
     let id: String
-    /// "Avengers: Doomsday Watch Guide".
+    /// "Avengers: Doomsday".
     let title: String
-    /// "63 titles".
+    /// "Watch Guide · 63 titles".
     let detail: String
     let posterPath: String?
 
@@ -21,8 +21,8 @@ struct LibraryGuideRow: Sendable, Identifiable, Equatable {
 
     init(guide: WatchGuide) {
         id = guide.id
-        title = String(localized: "\(guide.title) Watch Guide")
-        detail = String(localized: "\(guide.entries.count) titles")
+        title = guide.title
+        detail = String(localized: "Watch Guide · \(guide.entries.count) titles")
         posterPath = guide.target.posterPath
     }
 

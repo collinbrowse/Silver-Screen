@@ -3,7 +3,7 @@
 //  SilverScreen
 //
 //  The card that promotes a watch guide on Browse and in Search results. Tapping it
-//  opens the guide. With `onDismiss`, an X closes it instead of a chevron.
+//  opens the guide. With `onDismiss`, an X sits on the top-right corner to close it.
 //
 
 import SwiftUI
@@ -16,22 +16,26 @@ struct WatchGuideFeatureCard: View {
     let open: (Route) -> Void
 
     var body: some View {
-        ZStack(alignment: .trailing) {
-            openButton
-            if let onDismiss {
-                Button(action: onDismiss) {
-                    Image(systemName: "xmark")
-                        .font(.footnote.weight(.semibold))
-                        .foregroundStyle(DesignTheme.textSecondary)
-                        .frame(width: 44, height: 44)
-                        .contentShape(Rectangle())
+        openButton
+            .overlay(alignment: .topTrailing) {
+                if let onDismiss {
+                    Button(action: onDismiss) {
+                        Image(systemName: "xmark")
+                            .font(.caption.weight(.bold))
+                            .foregroundStyle(DesignTheme.textSecondary)
+                            .frame(width: 28, height: 28)
+                            .background(DesignTheme.canvas, in: Circle())
+                            .overlay(Circle().strokeBorder(DesignTheme.separator, lineWidth: 1))
+                            .frame(width: 44, height: 44)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    // The 44pt target is centered on the card's corner, so the badge sits half on, half off.
+                    .offset(x: 22, y: -22)
+                    .accessibilityLabel("Dismiss \(feature.headline)")
+                    .accessibilityHint("Hides this guide on Browse. Search still finds it.")
                 }
-                .buttonStyle(.plain)
-                .padding(.trailing, DesignSpacing.xs)
-                .accessibilityLabel("Dismiss \(feature.headline)")
-                .accessibilityHint("Hides this guide on Browse. Search still finds it.")
             }
-        }
     }
 
     private var openButton: some View {
@@ -63,14 +67,9 @@ struct WatchGuideFeatureCard: View {
                             .foregroundStyle(DesignTheme.textSecondary)
                     }
                     Spacer(minLength: 0)
-                    if onDismiss == nil {
-                        Image(systemName: "chevron.right")
-                            .foregroundStyle(DesignTheme.textMuted)
-                            .accessibilityHidden(true)
-                    } else {
-                        // Room for the X drawn over the card.
-                        Color.clear.frame(width: 32, height: 1)
-                    }
+                    Image(systemName: "chevron.right")
+                        .foregroundStyle(DesignTheme.textMuted)
+                        .accessibilityHidden(true)
                 }
             }
         }

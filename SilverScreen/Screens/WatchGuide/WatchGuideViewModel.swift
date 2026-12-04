@@ -13,6 +13,8 @@ import Foundation
 @MainActor
 final class WatchGuideViewModel {
     private(set) var state: LoadState<WatchGuideContent> = .idle
+    /// Whether the guide is in the Library, for the toolbar button.
+    private(set) var isInLibrary: Bool
 
     private let guideID: String
     private let guides: WatchGuidesRepository
@@ -45,6 +47,18 @@ final class WatchGuideViewModel {
         self.now = now
         self.order = defaults.string(forKey: Self.orderDefaultsKey).flatMap(WatchGuideOrder.init(rawValue:)) ?? .release
         self.hidesWatched = false
+        self.isInLibrary = guides.isInLibrary(id: guideID)
+    }
+
+    /// The toolbar button: adds the guide to the Library, or takes it out. Adding brings
+    /// back a guide the person removed earlier.
+    func toggleLibrary() {
+        if isInLibrary {
+            guides.removeFromLibrary(id: guideID)
+        } else {
+            guides.addToLibrary(id: guideID)
+        }
+        isInLibrary = guides.isInLibrary(id: guideID)
     }
 
     var navigationTitle: String { guide?.title ?? String(localized: "Watch Guide") }

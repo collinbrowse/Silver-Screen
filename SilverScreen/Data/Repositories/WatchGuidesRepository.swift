@@ -113,6 +113,15 @@ final class WatchGuidesRepository: Sendable {
         return (current + joining).compactMap(guide(id:))
     }
 
+    func isInLibrary(id: String) -> Bool {
+        preferences.inLibrary.contains(id)
+    }
+
+    /// Adds a guide from its own screen, including one the person removed before.
+    func addToLibrary(id: String) {
+        preferences.restoreToLibrary(id)
+    }
+
     func removeFromLibrary(id: String) {
         preferences.removeFromLibrary(id)
     }

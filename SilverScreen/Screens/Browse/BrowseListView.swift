@@ -144,7 +144,8 @@ struct BrowseListView: View {
                                 },
                                 open: { route in router?.push(route) }
                             )
-                            .listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 8, trailing: 16))
+                            // Extra top and trailing room for the X on the card's corner.
+                            .listRowInsets(EdgeInsets(top: 22, leading: 16, bottom: 8, trailing: 24))
                             .listRowSeparator(.hidden)
                         }
                     }

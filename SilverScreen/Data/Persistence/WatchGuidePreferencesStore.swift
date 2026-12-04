@@ -45,6 +45,15 @@ struct WatchGuidePreferencesStore: Sendable {
         defaults.set(current + added, forKey: Key.inLibrary)
     }
 
+    /// Puts a guide back on the person's say-so, clearing an earlier removal.
+    func restoreToLibrary(_ id: String) {
+        var removed = removedFromLibrary
+        if removed.remove(id) != nil {
+            defaults.set(removed.sorted(), forKey: Key.removedFromLibrary)
+        }
+        addToLibrary([id])
+    }
+
     func removeFromLibrary(_ id: String) {
         defaults.set(inLibrary.filter { $0 != id }, forKey: Key.inLibrary)
         insert(id, into: Key.removedFromLibrary)

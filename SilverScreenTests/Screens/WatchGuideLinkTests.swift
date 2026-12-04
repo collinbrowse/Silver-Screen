@@ -13,7 +13,7 @@ final class WatchGuideLinkTests: XCTestCase {
         let links = WatchGuideLink.links(for: .movie(id: 2), in: guides)
 
         XCTAssertEqual(links.map(\.detail), ["No. 3 of 4 in story order"])
-        XCTAssertEqual(links.first?.title, "Finale Watch Guide")
+        XCTAssertEqual(links.first?.title, "Finale")
         XCTAssertEqual(links.first?.route, .watchGuide(id: "finale"))
     }
 

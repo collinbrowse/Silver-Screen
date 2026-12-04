@@ -62,7 +62,10 @@ release date or runtime. Tests: `python3 scripts/test_build_watch_guides.py`.
 - **Library:** once a movie from the guide is on Watched, or a series from it is on
   Watched or In Progress, the guide joins a section under the pinned lists in Movies &
   TV. It stays there, even if that title is unmarked, until the person removes it
-  (swipe or context menu). A removed guide does not come back on its own.
+  (swipe or context menu). A removed guide does not come back on its own; the
+  Add to Library button at the top right of the guide screen puts it back, and the same
+  button removes a guide that is already in the Library.
 - **Detail screens:** a movie, series, or season in a guide shows a card under its rating
-  ("No. 3 of 63 in story order") that opens the guide. The target film's card says how
+  labeled Watch Guide, then the guide's name and
+  "No. 3 of 63 in story order", that opens the guide. The target film's card says how
   many titles lead into it.

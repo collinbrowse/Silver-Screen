@@ -52,6 +52,21 @@ struct WatchGuideView: View {
         .background(DesignTheme.canvas)
         .navigationTitle(viewModel.navigationTitle)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            if case .loaded = viewModel.state {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        viewModel.toggleLibrary()
+                    } label: {
+                        Label(
+                            viewModel.isInLibrary ? "Remove from Library" : "Add to Library",
+                            systemImage: viewModel.isInLibrary ? "text.badge.checkmark" : "text.badge.plus"
+                        )
+                    }
+                    .accessibilityValue(viewModel.isInLibrary ? "In your Library" : "Not in your Library")
+                }
+            }
+        }
         .task {
             await viewModel.load()
         }

@@ -30,11 +30,39 @@ final class WatchGuideViewModelTests: XCTestCase {
         )
     }
 
-    private func viewModel(defaults: UserDefaults) -> WatchGuideViewModel {
+    func test_toggleLibrary_addsTheGuideThenRemovesIt() {
+        let guides = WatchGuideFixtures.repository()
+        let viewModel = viewModel(defaults: scratchDefaults(), guides: guides)
+        XCTAssertFalse(viewModel.isInLibrary)
+
+        viewModel.toggleLibrary()
+        XCTAssertTrue(viewModel.isInLibrary)
+        XCTAssertTrue(guides.isInLibrary(id: "finale"))
+
+        viewModel.toggleLibrary()
+        XCTAssertFalse(viewModel.isInLibrary)
+        XCTAssertFalse(guides.isInLibrary(id: "finale"))
+    }
+
+    func test_toggleLibrary_bringsBackAGuideRemovedFromTheLibrary() {
+        let guides = WatchGuideFixtures.repository()
+        _ = guides.libraryGuides { _ in true }
+        guides.removeFromLibrary(id: "finale")
+        let viewModel = viewModel(defaults: scratchDefaults(), guides: guides)
+
+        viewModel.toggleLibrary()
+
+        XCTAssertEqual(guides.libraryGuides { _ in false }.map(\.id), ["finale"])
+    }
+
+    private func viewModel(
+        defaults: UserDefaults,
+        guides: WatchGuidesRepository = WatchGuideFixtures.repository()
+    ) -> WatchGuideViewModel {
         let tvWatch = TVWatchRepository(store: InMemoryTVWatchStore(), lists: .empty(), logger: SilentLogger())
         return WatchGuideViewModel(
             guideID: "finale",
-            guides: WatchGuideFixtures.repository(),
+            guides: guides,
             tvWatch: tvWatch,
             listsIndex: ListsIndex(),
             defaults: defaults,

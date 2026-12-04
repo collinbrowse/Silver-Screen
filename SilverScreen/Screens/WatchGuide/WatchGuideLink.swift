@@ -19,7 +19,7 @@ enum WatchGuideSubject: Sendable, Hashable {
 struct WatchGuideLink: Sendable, Identifiable, Equatable {
     var id: String { guideID }
     let guideID: String
-    /// "Avengers: Doomsday Watch Guide".
+    /// The guide's name ("Avengers: Doomsday"). The card labels it Watch Guide first.
     let title: String
     /// "No. 12 of 63 in story order", or "63 titles lead into this film" for the target.
     let detail: String
@@ -60,7 +60,7 @@ struct WatchGuideLink: Sendable, Identifiable, Equatable {
         }
         return WatchGuideLink(
             guideID: guide.id,
-            title: String(localized: "\(guide.title) Watch Guide"),
+            title: guide.title,
             detail: detail
         )
     }

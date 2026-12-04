@@ -27,6 +27,10 @@ struct WatchGuideLinkCard: View {
                                     .foregroundStyle(DesignTheme.accent)
                                     .accessibilityHidden(true)
                                 VStack(alignment: .leading, spacing: 2) {
+                                    Text("Watch Guide")
+                                        .font(DesignTypography.factLabel)
+                                        .textCase(.uppercase)
+                                        .foregroundStyle(DesignTheme.accent)
                                     Text(link.title)
                                         .font(DesignTypography.section)
                                         .foregroundStyle(DesignTheme.textPrimary)
