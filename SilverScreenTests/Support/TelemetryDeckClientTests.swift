@@ -319,12 +319,75 @@ final class TelemetryDeckClientTests: XCTestCase {
         XCTAssertEqual(pending, TelemetryDeckOutbox.maxPending)
     }
 
+    // MARK: - TestFlight test mode
+
+    func test_flush_onTestFlight_uploadsReleaseSignalsInTestMode() async throws {
+        let uploaded = try await uploadedTestModes(resolving: [true])
+        XCTAssertEqual(uploaded, [[true]])
+    }
+
+    func test_flush_onAppStore_keepsReleaseSignalsInProduction() async throws {
+        let uploaded = try await uploadedTestModes(resolving: [false])
+        XCTAssertEqual(uploaded, [[false]])
+    }
+
+    func test_flush_whenChannelUnknown_sendsAsBuiltAndAsksAgain() async throws {
+        let uploaded = try await uploadedTestModes(resolving: [nil, true])
+        XCTAssertEqual(uploaded, [[false], [true]])
+    }
+
+    func test_flush_afterChannelResolves_doesNotAskAgain() async throws {
+        let answers = Answers([false, true])
+        _ = try await uploadedTestModes(answers: answers, uploads: 2)
+        let asked = await answers.asked
+        XCTAssertEqual(asked, 1)
+    }
+
     // MARK: - Helpers
 
-    private func makeFactory(suite: String) -> TelemetryDeckSignalFactory {
+    /// Hands out queued answers to the outbox's test-mode question and counts the asks.
+    private actor Answers {
+        private var queue: [Bool?]
+        private(set) var asked = 0
+        init(_ queue: [Bool?]) { self.queue = queue }
+        func next() -> Bool? {
+            asked += 1
+            return queue.isEmpty ? nil : queue.removeFirst()
+        }
+    }
+
+    private func uploadedTestModes(resolving answers: [Bool?]) async throws -> [[Bool]] {
+        try await uploadedTestModes(answers: Answers(answers), uploads: answers.count)
+    }
+
+    /// The `isTestMode` of each uploaded signal, per request, for Release-built signals
+    /// flushed `uploads` times through an outbox whose channel answers come from `answers`.
+    private func uploadedTestModes(answers: Answers, uploads: Int) async throws -> [[Bool]] {
+        let suite = makeTestSuite()
+        let http = RecordingHTTPClient(stub: .success(Data()))
+        let outbox = TelemetryDeckOutbox(
+            client: http,
+            preferences: AnalyticsPreferences(suiteName: suite),
+            sleeper: GateSleeper(),
+            logger: SilentLogger(),
+            resolveTestMode: { await answers.next() }
+        )
+        let factory = makeFactory(suite: suite, isTestMode: false)
+        for _ in 0..<uploads {
+            await outbox.enqueue(factory.signal(for: .listCreated, sessionID: "SESSION"))
+            await outbox.flush()
+        }
+        return try await http.requests.map { request in
+            let body = try XCTUnwrap(request.httpBody)
+            let array = try XCTUnwrap(JSONSerialization.jsonObject(with: body) as? [[String: Any]])
+            return array.compactMap { $0["isTestMode"] as? Bool }
+        }
+    }
+
+    private func makeFactory(suite: String, isTestMode: Bool = true) -> TelemetryDeckSignalFactory {
         TelemetryDeckSignalFactory(
             appID: appID,
-            isTestMode: true,
+            isTestMode: isTestMode,
             payload: TelemetryDeckSignalFactory.defaultPayload(
                 appInfo: AppInfo(marketingVersion: "1.2.0", build: "14"),
                 os: OperatingSystemVersion(majorVersion: 26, minorVersion: 0, patchVersion: 0),

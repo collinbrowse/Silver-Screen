@@ -116,9 +116,12 @@ go up as one request. Offline or 5xx uploads retry with backoff (30 s doubling
 to 15 min); a 4xx is dropped. Nothing is written to disk, so events queued when
 the app is killed are lost — fine for counts.
 
-Debug builds (simulator, Xcode runs, unit tests) send in TelemetryDeck's **test
-mode**, so they never reach production charts. Release builds (TestFlight and
-App Store) send production signals. Demo launches for marketing screenshots send
+Debug builds (simulator, Xcode runs, unit tests) and TestFlight installs send in
+TelemetryDeck's **test mode**, so they never reach production charts. Only App
+Store installs send production signals. TestFlight and the App Store run the same
+Release binary, so the outbox asks StoreKit (`AppTransaction`, whose environment
+is `sandbox` on TestFlight) before its first upload; until StoreKit answers, a
+batch goes as production and the outbox asks again next time. Demo launches for marketing screenshots send
 nothing. With no app ID, analytics is off and sends nothing.
 
 ### Setup
@@ -144,8 +147,8 @@ other per-environment values so a fresh clone sends nothing.
    and check Explore → Recent Signals for `TelemetryDeck.Session.started`,
    `TelemetryDeck.Acquisition.newInstallDetected`, and the `Library.*` types. Open
    one and check its payload has the model, orientation, and retention fields.
-4. After the first TestFlight build, turn Test Mode off and check the same signals
-   arrive from a TestFlight install.
+4. After a TestFlight build, check the same signals arrive from a TestFlight
+   install with Test Mode still **on**, and that none appear with it off.
 
 ### Onboarding event
 
