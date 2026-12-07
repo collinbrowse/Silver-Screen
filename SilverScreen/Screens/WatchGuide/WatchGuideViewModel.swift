@@ -13,7 +13,7 @@ import Foundation
 @MainActor
 final class WatchGuideViewModel {
     private(set) var state: LoadState<WatchGuideContent> = .idle
-    /// Whether the guide is in the Library, for the toolbar button.
+    /// Whether the guide is in the Library, for the toolbar's plus / checkmark.
     private(set) var isInLibrary: Bool
 
     private let guideID: String
@@ -47,7 +47,7 @@ final class WatchGuideViewModel {
         self.isInLibrary = guides.isInLibrary(id: guideID)
     }
 
-    /// The toolbar button: adds the guide to the Library, or takes it out. Adding brings
+    /// The toolbar's plus / checkmark: adds the guide to the Library, or takes it out. Adding brings
     /// back a guide the person removed earlier.
     func toggleLibrary() {
         if isInLibrary {
@@ -104,6 +104,14 @@ final class WatchGuideViewModel {
     func setHidesWatched(_ hides: Bool) {
         guard hides != hidesWatched else { return }
         hidesWatched = hides
+        publish(activity: .none)
+    }
+
+    /// Turns Essentials Only and Hide Watched off. Order stays as chosen.
+    func clearFilters() {
+        guard scope != .all || hidesWatched else { return }
+        scope = .all
+        hidesWatched = false
         publish(activity: .none)
     }
 
@@ -170,17 +178,17 @@ final class WatchGuideViewModel {
             targetRoute: .movieDetail(id: guide.target.movieID),
             order: order,
             scope: scope,
-            allLabel: String(localized: "All \(guide.entries.count)"),
-            essentialsLabel: guide.hasEssentials
-                ? String(localized: "Essentials \(guide.entries.filter(\.isEssential).count)")
+            essentialsToggleLabel: guide.hasEssentials
+                ? String(localized: "Essentials Only (\(guide.entries.filter(\.isEssential).count))")
                 : nil,
             hidesWatched: hidesWatched,
+            viewLine: viewLine(order: order, scope: scope, hidesWatched: hidesWatched),
             progress: WatchGuideProgress(watched: watchedCount, total: ordered.count, minutesLeft: minutesLeft),
             upNext: upNext,
             rows: hidesWatched ? rows.filter { !$0.isWatched } : rows,
             orderFootnote: scope == .essentials
                 ? footnote(for: order) + " " + String(
-                    localized: "Essentials are Silver Screen's pick of the titles that introduce characters or storylines in \(guide.target.title)."
+                    localized: "Essentials are Silver Screen's pick of the titles that move the story into \(guide.target.title)."
                 )
                 : footnote(for: order)
         )
@@ -196,6 +204,7 @@ final class WatchGuideViewModel {
         let isReleased = entry.releaseDate.map { WatchGuide.hasArrived($0, now: now) } ?? false
         var detail: [String] = []
         var statusLine: String?
+        var episodeProgress: EpisodeProgress?
         switch entry.work {
             case .movie:
                 if let year = DisplayDate.year(entry.releaseDate) { detail.append(year) }
@@ -207,8 +216,14 @@ final class WatchGuideViewModel {
                         episodeCount == 1 ? String(localized: "1 episode") : String(localized: "\(episodeCount) episodes")
                     )
                 }
-                if case .partial(let watched, let total) = status {
-                    statusLine = String(localized: "\(watched) of \(total) episodes watched")
+                switch status {
+                    case .partial(let watched, let total):
+                        statusLine = String(localized: "\(watched) of \(total) episodes watched")
+                        episodeProgress = EpisodeProgress(watched: watched, total: total)
+                    case .watched:
+                        episodeProgress = EpisodeProgress(watched: episodeCount, total: episodeCount)
+                    case .unwatched:
+                        episodeProgress = EpisodeProgress(watched: 0, total: episodeCount)
                 }
         }
         if !isReleased {
@@ -226,7 +241,8 @@ final class WatchGuideViewModel {
             isReleased: isReleased,
             imagePath: entry.posterPath,
             route: entry.route,
-            movieDraft: entry.movieListDraft
+            movieDraft: entry.movieListDraft,
+            episodeProgress: episodeProgress
         )
     }
 
@@ -244,6 +260,13 @@ final class WatchGuideViewModel {
         let rest = minutes % 60
         if hours == 0 { return String(localized: "\(rest)m") }
         return rest == 0 ? String(localized: "\(hours)h") : String(localized: "\(hours)h \(rest)m")
+    }
+
+    private static func viewLine(order: WatchGuideOrder, scope: WatchGuideScope, hidesWatched: Bool) -> String {
+        var parts = [order.title]
+        if scope == .essentials { parts.append(String(localized: "Essentials")) }
+        if hidesWatched { parts.append(String(localized: "Hiding watched")) }
+        return parts.joined(separator: " · ")
     }
 
     private static func footnote(for order: WatchGuideOrder) -> String {

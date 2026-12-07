@@ -241,6 +241,7 @@
 		C26ED8381FBF4FE6BF5C7520 /* WatchGuideLinkTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0125078EF4484B59B7582642 /* WatchGuideLinkTests.swift */; };
 		E74995505CA14942A47BD3D3 /* WatchGuidePlacementTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD47DDC26BB94D1F8DF9B757 /* WatchGuidePlacementTests.swift */; };
 		E2A000312788B823003D8011 /* TVRepositoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2A000322788B823003D8011 /* TVRepositoryTests.swift */; };
+		556026B73BFE4781982D83A0 /* EpisodeProgressTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA1F18D5A6E14FBE880D8DAF /* EpisodeProgressTests.swift */; };
 		E2A000332788B823003D8011 /* TVSeriesViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2A000342788B823003D8011 /* TVSeriesViewModelTests.swift */; };
 		E2A000352788B823003D8011 /* TVSeasonViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2A000362788B823003D8011 /* TVSeasonViewModelTests.swift */; };
 		E2A000372788B823003D8011 /* TVEpisodeViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2A000382788B823003D8011 /* TVEpisodeViewModelTests.swift */; };
@@ -275,6 +276,7 @@
 		L1B0000D2788B823003D8011 /* ListsIndex.swift in Sources */ = {isa = PBXBuildFile; fileRef = L1B0000E2788B823003D8011 /* ListsIndex.swift */; };
 		L1B0000F2788B823003D8011 /* ListMembershipButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = L1B000102788B823003D8011 /* ListMembershipButton.swift */; };
 		L1B000112788B823003D8011 /* ListChangeNotice.swift in Sources */ = {isa = PBXBuildFile; fileRef = L1B000122788B823003D8011 /* ListChangeNotice.swift */; };
+		200B448FAB684661887B553C /* EpisodeProgressRing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E00FFA736674F74A90309FF /* EpisodeProgressRing.swift */; };
 		L1B000132788B823003D8011 /* LibraryHomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = L1B000142788B823003D8011 /* LibraryHomeView.swift */; };
 		L1B000152788B823003D8011 /* LibraryHomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = L1B000162788B823003D8011 /* LibraryHomeViewModel.swift */; };
 		60210ECFB2FB4A09ACFE75BB /* LibraryGuideRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84C90D95B470423A9F90B155 /* LibraryGuideRow.swift */; };
@@ -291,6 +293,7 @@
 		M1C5E4A12F6D4A0E9B7C1D01 /* MacSearchField.swift in Sources */ = {isa = PBXBuildFile; fileRef = M1C5E4A12F6D4A0E9B7C1D02 /* MacSearchField.swift */; };
 		NU0000022788B823003D8011 /* TVNextUpLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = NU0000012788B823003D8011 /* TVNextUpLabel.swift */; };
 		TW0000022788B823003D8011 /* TVWatchProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = TW0000012788B823003D8011 /* TVWatchProgress.swift */; };
+		86BBAE335095414F8D0BBAD2 /* EpisodeProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6BD42EC09744CE9BBF5E0F8 /* EpisodeProgress.swift */; };
 		TW0000042788B823003D8011 /* TVWatchStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = TW0000032788B823003D8011 /* TVWatchStore.swift */; };
 		TW0000062788B823003D8011 /* FileTVWatchStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = TW0000052788B823003D8011 /* FileTVWatchStore.swift */; };
 		TW0000082788B823003D8011 /* TVWatchRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = TW0000072788B823003D8011 /* TVWatchRepository.swift */; };
@@ -636,6 +639,7 @@
 		0125078EF4484B59B7582642 /* WatchGuideLinkTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchGuideLinkTests.swift; sourceTree = "<group>"; };
 		CD47DDC26BB94D1F8DF9B757 /* WatchGuidePlacementTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchGuidePlacementTests.swift; sourceTree = "<group>"; };
 		E2A000322788B823003D8011 /* TVRepositoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVRepositoryTests.swift; sourceTree = "<group>"; };
+		DA1F18D5A6E14FBE880D8DAF /* EpisodeProgressTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EpisodeProgressTests.swift; sourceTree = "<group>"; };
 		E2A000342788B823003D8011 /* TVSeriesViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVSeriesViewModelTests.swift; sourceTree = "<group>"; };
 		E2A000362788B823003D8011 /* TVSeasonViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVSeasonViewModelTests.swift; sourceTree = "<group>"; };
 		E2A000382788B823003D8011 /* TVEpisodeViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVEpisodeViewModelTests.swift; sourceTree = "<group>"; };
@@ -668,6 +672,7 @@
 		L1B0000E2788B823003D8011 /* ListsIndex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListsIndex.swift; sourceTree = "<group>"; };
 		L1B000102788B823003D8011 /* ListMembershipButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListMembershipButton.swift; sourceTree = "<group>"; };
 		L1B000122788B823003D8011 /* ListChangeNotice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListChangeNotice.swift; sourceTree = "<group>"; };
+		3E00FFA736674F74A90309FF /* EpisodeProgressRing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EpisodeProgressRing.swift; sourceTree = "<group>"; };
 		L1B000142788B823003D8011 /* LibraryHomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryHomeView.swift; sourceTree = "<group>"; };
 		L1B000162788B823003D8011 /* LibraryHomeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryHomeViewModel.swift; sourceTree = "<group>"; };
 		84C90D95B470423A9F90B155 /* LibraryGuideRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryGuideRow.swift; sourceTree = "<group>"; };
@@ -684,6 +689,7 @@
 		M1C5E4A12F6D4A0E9B7C1D02 /* MacSearchField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacSearchField.swift; sourceTree = "<group>"; };
 		NU0000012788B823003D8011 /* TVNextUpLabel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVNextUpLabel.swift; sourceTree = "<group>"; };
 		TW0000012788B823003D8011 /* TVWatchProgress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVWatchProgress.swift; sourceTree = "<group>"; };
+		D6BD42EC09744CE9BBF5E0F8 /* EpisodeProgress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EpisodeProgress.swift; sourceTree = "<group>"; };
 		TW0000032788B823003D8011 /* TVWatchStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVWatchStore.swift; sourceTree = "<group>"; };
 		TW0000052788B823003D8011 /* FileTVWatchStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileTVWatchStore.swift; sourceTree = "<group>"; };
 		TW0000072788B823003D8011 /* TVWatchRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVWatchRepository.swift; sourceTree = "<group>"; };
@@ -949,6 +955,7 @@
 				WT0000052788B823003D8011 /* TVWatchConfirm.swift */,
 				TW00000B2788B823003D8011 /* EpisodeWatchButton.swift */,
 				L1B000122788B823003D8011 /* ListChangeNotice.swift */,
+				3E00FFA736674F74A90309FF /* EpisodeProgressRing.swift */,
 				AD3229ED9E6BA5C5569A2A85 /* ShareCardContent.swift */,
 				84710FD0371E9C6B3BAFBB5F /* ShareCardView.swift */,
 				B7AD90D3C3A9AB3E7F646C4C /* ShareCardSheet.swift */,
@@ -1173,6 +1180,7 @@
 				C20000012788B823003D8011 /* MediaAnnotation.swift */,
 				C97BE0A9149793537A169F88 /* DiaryEntry.swift */,
 				TW0000012788B823003D8011 /* TVWatchProgress.swift */,
+				D6BD42EC09744CE9BBF5E0F8 /* EpisodeProgress.swift */,
 				F10000042788B823003D8011 /* BrowseCatalog.swift */,
 				E2A000042788B823003D8011 /* CatalogMedia.swift */,
 				E2A000062788B823003D8011 /* TVSeries.swift */,
@@ -1353,6 +1361,7 @@
 				64D088A539B940789C5D1955 /* WatchGuidesRepositoryTests.swift */,
 				G1E000152788B823003D8011 /* MergedGenreTests.swift */,
 				E2A000322788B823003D8011 /* TVRepositoryTests.swift */,
+				DA1F18D5A6E14FBE880D8DAF /* EpisodeProgressTests.swift */,
 				B10000232788B823003D8011 /* MovieRepositoryTests.swift */,
 				C200000D2788B823003D8011 /* AnnotationsRepositoryTests.swift */,
 				650BB0C2EB6D4099886910E1 /* DiaryEntryTests.swift */,
@@ -1628,6 +1637,7 @@
 				C20000022788B823003D8011 /* MediaAnnotation.swift in Sources */,
 				A9467F8A6C5B5BA767DE181D /* DiaryEntry.swift in Sources */,
 				TW0000022788B823003D8011 /* TVWatchProgress.swift in Sources */,
+				86BBAE335095414F8D0BBAD2 /* EpisodeProgress.swift in Sources */,
 				C20000042788B823003D8011 /* AnnotationsStore.swift in Sources */,
 				4AE18EE022F013245427C59C /* DiaryStore.swift in Sources */,
 				TW0000042788B823003D8011 /* TVWatchStore.swift in Sources */,
@@ -1836,6 +1846,7 @@
 				WT0000062788B823003D8011 /* TVWatchConfirm.swift in Sources */,
 				TW00000C2788B823003D8011 /* EpisodeWatchButton.swift in Sources */,
 				L1B000112788B823003D8011 /* ListChangeNotice.swift in Sources */,
+				200B448FAB684661887B553C /* EpisodeProgressRing.swift in Sources */,
 				L1B000132788B823003D8011 /* LibraryHomeView.swift in Sources */,
 				4EFD75E34456B145E06AE26F /* DiaryContext.swift in Sources */,
 				954F58F25CA2FDF4A6A1004B /* DiaryLayout.swift in Sources */,
@@ -1902,6 +1913,7 @@
 				C26ED8381FBF4FE6BF5C7520 /* WatchGuideLinkTests.swift in Sources */,
 				E74995505CA14942A47BD3D3 /* WatchGuidePlacementTests.swift in Sources */,
 				E2A000312788B823003D8011 /* TVRepositoryTests.swift in Sources */,
+				556026B73BFE4781982D83A0 /* EpisodeProgressTests.swift in Sources */,
 				E2A000332788B823003D8011 /* TVSeriesViewModelTests.swift in Sources */,
 				E2A000352788B823003D8011 /* TVSeasonViewModelTests.swift in Sources */,
 				E2A000372788B823003D8011 /* TVEpisodeViewModelTests.swift in Sources */,

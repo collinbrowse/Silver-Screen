@@ -45,7 +45,9 @@ final class WatchGuideViewModelTests: XCTestCase {
         XCTAssertEqual(content.rows.map(\.number), [1, 2])
         XCTAssertEqual(content.rows.map(\.essentialNote), ["Introduces the hero.", "Sets up the finale."])
         XCTAssertEqual(content.progress.total, 2)
-        XCTAssertEqual(content.essentialsLabel, "Essentials 2")
+        XCTAssertEqual(content.essentialsToggleLabel, "Essentials Only (2)")
+        XCTAssertEqual(content.viewLine, "Story Order · Essentials")
+        XCTAssertTrue(content.isFiltered)
     }
 
     func test_content_allScope_hidesEssentialNotes() throws {
@@ -53,7 +55,8 @@ final class WatchGuideViewModelTests: XCTestCase {
 
         XCTAssertEqual(content.rows.count, 4)
         XCTAssertTrue(content.rows.allSatisfy { $0.essentialNote == nil })
-        XCTAssertEqual(content.allLabel, "All 4")
+        XCTAssertEqual(content.viewLine, "Story Order")
+        XCTAssertFalse(content.isFiltered)
     }
 
     func test_content_essentials_countsOnlyEssentialsAsWatched() throws {
@@ -83,6 +86,36 @@ final class WatchGuideViewModelTests: XCTestCase {
 
         XCTAssertEqual(essentials.rows.count, 2)
         XCTAssertEqual(all.rows.count, 4)
+    }
+
+    func test_content_essentialsAndHideWatched_listsUnwatchedEssentials() throws {
+        let content = try WatchGuideViewModel.content(
+            guide: guide(),
+            order: .release,
+            scope: .essentials,
+            hidesWatched: true,
+            isMovieWatched: { $0 == 1 },
+            completedEpisodes: [:],
+            now: now
+        )
+
+        XCTAssertEqual(content.rows.map(\.id), ["season-9-2"])
+        XCTAssertEqual(content.viewLine, "Release Order · Essentials · Hiding watched")
+    }
+
+    func test_clearFilters_turnsOffEssentialsAndHideWatchedButKeepsOrder() async {
+        let viewModel = viewModel()
+        await viewModel.load()
+        viewModel.setOrder(.release)
+        viewModel.setScope(.essentials)
+        viewModel.setHidesWatched(true)
+
+        viewModel.clearFilters()
+
+        guard case .loaded(let content, _) = viewModel.state else { return XCTFail("expected loaded") }
+        XCTAssertEqual(content.scope, .all)
+        XCTAssertFalse(content.hidesWatched)
+        XCTAssertEqual(content.order, .release)
     }
 
     func test_toggleLibrary_addsTheGuideThenRemovesIt() {
@@ -167,6 +200,19 @@ final class WatchGuideViewModelTests: XCTestCase {
         XCTAssertEqual(row.statusLine, "1 of 4 episodes watched")
         XCTAssertEqual(row.detailLine, "Season 1 · 4 episodes")
         XCTAssertFalse(row.isWatched)
+        XCTAssertEqual(row.episodeProgress, EpisodeProgress(watched: 1, total: 4))
+        XCTAssertEqual(row.episodeProgress?.fraction, 0.25)
+    }
+
+    func test_content_seasonProgressCircleIsEmptyThenComplete_andMoviesHaveNone() throws {
+        let untouched = try content().rows
+        XCTAssertEqual(untouched.first { $0.id == "season-9-1" }?.episodeProgress, EpisodeProgress(watched: 0, total: 4))
+        XCTAssertNil(untouched.first { $0.id == "movie-1" }?.episodeProgress)
+
+        let completed = [9: (1...4).map { TVEpisodeRef(seasonNumber: 1, episodeNumber: $0) }]
+        let done = try XCTUnwrap(try content(completed: completed).rows.first { $0.id == "season-9-1" }?.episodeProgress)
+        XCTAssertTrue(done.isComplete)
+        XCTAssertEqual(done.accessibilityLabel, "All episodes watched")
     }
 
     func test_content_undatedEntryIsUnreleasedWithoutAnEye() throws {

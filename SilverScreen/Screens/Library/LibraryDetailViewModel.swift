@@ -20,22 +20,32 @@ final class LibraryDetailViewModel {
     private(set) var progressCaptions: [String: String] = [:]
     /// Last completed episode per In Progress TV row — used to open that season scrolled to it.
     private(set) var progressAnchors: [String: TVEpisodeRef] = [:]
+    /// Whole-series episode progress per In Progress TV row, for the row's ring. Filled
+    /// after the captions, from each show's season list; a show that fails to load has none.
+    private(set) var progressRings: [String: EpisodeProgress] = [:]
+    /// Season lists already fetched for the rings, by series ID. Reloads after a remove,
+    /// move, or sort reuse them, so those actions do not wait on TMDB again.
+    private var seasonCache: [Int: [TVSeasonSummary]] = [:]
 
     let listID: UUID
     private let lists: ListsRepository
     private let annotations: AnnotationsRepository
     let tvWatch: TVWatchRepository?
+    /// Season lists for the In Progress rings. Nil leaves rows without a ring.
+    private let shows: TVRepository?
 
     init(
         listID: UUID,
         lists: ListsRepository,
         annotations: AnnotationsRepository,
-        tvWatch: TVWatchRepository? = nil
+        tvWatch: TVWatchRepository? = nil,
+        shows: TVRepository? = nil
     ) {
         self.listID = listID
         self.lists = lists
         self.annotations = annotations
         self.tvWatch = tvWatch
+        self.shows = shows
     }
 
     var displayedEntries: [ListEntry] {
@@ -70,6 +80,7 @@ final class LibraryDetailViewModel {
                 userScores = [:]
                 progressCaptions = [:]
                 progressAnchors = [:]
+                progressRings = [:]
                 return
             }
             let entries = LibraryOrdering.displayed(snapshot.entries, list: list)
@@ -197,12 +208,14 @@ final class LibraryDetailViewModel {
         guard let tvWatch else {
             progressCaptions = [:]
             progressAnchors = [:]
+            progressRings = [:]
             return
         }
         let tvEntries = entries.filter { $0.kind == .tv }
         guard !tvEntries.isEmpty else {
             progressCaptions = [:]
             progressAnchors = [:]
+            progressRings = [:]
             return
         }
         do {
@@ -231,10 +244,47 @@ final class LibraryDetailViewModel {
             }
             progressCaptions = captions
             progressAnchors = anchors
+            if list.system == .inProgress {
+                progressRings = await rings(for: tvEntries, states: states)
+            } else {
+                progressRings = [:]
+            }
         } catch {
             progressCaptions = [:]
             progressAnchors = [:]
+            progressRings = [:]
         }
+    }
+
+    /// Measures the ledger against each show's season list, fetching in parallel only the
+    /// lists not already cached. A show whose list fails to load gets no ring.
+    private func rings(
+        for entries: [ListEntry],
+        states: [Int: TVSeriesWatchState]
+    ) async -> [String: EpisodeProgress] {
+        guard let shows else { return [:] }
+        let missing = Set(entries.compactMap { states[$0.itemID]?.seriesID }).subtracting(seasonCache.keys)
+        let fetched = await withTaskGroup(of: (Int, [TVSeasonSummary])?.self) { group in
+            for seriesID in missing {
+                group.addTask {
+                    guard let seasons = try? await shows.seriesCatalog(id: seriesID).seasons else { return nil }
+                    return (seriesID, seasons)
+                }
+            }
+            var fetched: [Int: [TVSeasonSummary]] = [:]
+            for await result in group {
+                if let (seriesID, seasons) = result { fetched[seriesID] = seasons }
+            }
+            return fetched
+        }
+        seasonCache.merge(fetched) { _, new in new }
+        var rings: [String: EpisodeProgress] = [:]
+        for entry in entries {
+            guard let state = states[entry.itemID], let seasons = seasonCache[state.seriesID] else { continue }
+            let progress = state.episodeProgress(against: seasons)
+            if progress.total > 0 { rings[entry.itemKey] = progress }
+        }
+        return rings
     }
 
     private func fail(with error: AppError) {

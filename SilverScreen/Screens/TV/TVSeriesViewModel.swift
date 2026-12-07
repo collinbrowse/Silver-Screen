@@ -59,6 +59,8 @@ final class TVSeriesViewModel {
     private(set) var nextUpSubtitle: String?
     /// Fully watched regular seasons — drives the seasons-carousel eye badge.
     private(set) var watchedSeasonNumbers: Set<Int> = []
+    /// Episodes watched per regular season, for the carousel's progress ring.
+    private(set) var seasonProgress: [Int: EpisodeProgress] = [:]
     /// True when every regular catalog episode is completed — drives the series toolbar eye.
     private(set) var isSeriesFullyWatched: Bool = false
     /// Personal season scores for the carousel rating badge, keyed by season number.
@@ -198,6 +200,7 @@ final class TVSeriesViewModel {
 
         guard let tvWatch else {
             watchedSeasonNumbers = []
+            seasonProgress = [:]
             isSeriesFullyWatched = false
             return
         }
@@ -216,10 +219,20 @@ final class TVSeriesViewModel {
                     return season.seasonNumber
                 }
             )
+            seasonProgress = Dictionary(
+                TVSeriesWatchState.regularSeasons(seasons).map { season in
+                    (
+                        season.seasonNumber,
+                        watchState.episodeProgress(seasonNumber: season.seasonNumber, episodeCount: season.episodeCount)
+                    )
+                },
+                uniquingKeysWith: { first, _ in first }
+            )
             isSeriesFullyWatched = TVSeriesWatchState.hasRegularCatalog(seasons)
                 && watchState.isSeriesComplete(against: seasons)
         } catch {
             watchedSeasonNumbers = []
+            seasonProgress = [:]
             isSeriesFullyWatched = false
         }
     }

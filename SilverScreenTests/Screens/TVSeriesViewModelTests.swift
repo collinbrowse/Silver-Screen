@@ -221,6 +221,56 @@ final class TVSeriesViewModelTests: XCTestCase {
                 XCTAssertEqual(viewModel.seasonScores[1], "8.5 / 10")
             }
 
+            func test_load_measuresPartlyWatchedSeasonForCarouselRing() async throws {
+                let lists = ListsRepository(store: InMemoryListsStore(), logger: SilentLogger())
+                let tvWatch = TVWatchRepository(
+                    store: InMemoryTVWatchStore(),
+                    lists: lists,
+                    logger: SilentLogger()
+                )
+                let draft = ListItemDraft(
+                    id: 1396,
+                    kind: .tv,
+                    title: "Breaking Bad",
+                    imagePath: nil,
+                    releaseDate: nil,
+                    genreNames: [],
+                    voteAverage: 0,
+                    popularity: 0
+                )
+                let seasons = [
+                    TVSeasonSummary(id: 1, name: "The Beginning", seasonNumber: 1, episodeCount: 7, airDate: nil, posterPath: nil),
+                    TVSeasonSummary(id: 2, name: "Season 2", seasonNumber: 2, episodeCount: 13, airDate: nil, posterPath: nil),
+                ]
+                for episode in [1, 2, 3] {
+                    _ = try await tvWatch.markEpisode(
+                        seriesID: 1396,
+                        seasonNumber: 2,
+                        episodeNumber: episode,
+                        title: nil,
+                        draft: draft,
+                        seasons: seasons
+                    )
+                }
+                let client = RoutingHTTPClient(routes: [
+                    "/tv/1396/reviews": .success(TMDBFixtures.movieReviewsEmpty),
+                    "/tv/1396": .success(TMDBFixtures.tvSeriesBreakingBad),
+                ])
+                let viewModel = TVSeriesViewModel(
+                    seriesID: 1396,
+                    shows: TVRepository.test(client: client),
+                    annotations: AnnotationsRepository.empty(),
+                    lists: lists,
+                    tvWatch: tvWatch
+                )
+
+                await viewModel.load()
+
+                XCTAssertEqual(viewModel.seasonProgress[2], EpisodeProgress(watched: 3, total: 13))
+                XCTAssertEqual(viewModel.seasonProgress[1], EpisodeProgress(watched: 0, total: 7))
+                XCTAssertFalse(viewModel.watchedSeasonNumbers.contains(2))
+            }
+
             func test_reloadNextUp_refreshesSeasonBadgesAfterWatchChange() async throws {
                 let lists = ListsRepository(store: InMemoryListsStore(), logger: SilentLogger())
                 let tvWatch = TVWatchRepository(

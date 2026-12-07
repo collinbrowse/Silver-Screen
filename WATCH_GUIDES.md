@@ -45,6 +45,9 @@ release date or runtime. Tests: `python3 scripts/test_build_watch_guides.py`.
 - A movie counts as watched when it is on the Watched list. A season counts as watched
   when every episode is checked off in the episode ledger. Seasons have no row eye:
   marking a row would mark the whole series, so seasons are checked off on their own screen.
+  In the eye's place, a season row shows `EpisodeProgressRing`: the empty gray ring, with a
+  thicker accent arc around it for the share of episodes watched, then a checkmark when
+  all are.
 - A guide is featured from 120 days before its target's release until 45 days after
   (`WatchGuidesRepository.featureLeadDays` and `featureTrailDays`). Featured guides get
   the Browse card and the Search shelf card; search results find a guide at any time.
@@ -52,14 +55,18 @@ release date or runtime. Tests: `python3 scripts/test_build_watch_guides.py`.
   `WatchGuidePreferencesStore`, which only `WatchGuidesRepository` touches.
 
 - A guide screen always opens in story order. Release order is only a view on that
-  screen's segmented control and is not remembered; links on detail screens always
+  screen's Sort and Filter menu and is not remembered; links on detail screens always
   number titles in story order.
+- The guide's title sits centered between the back button and the toolbar buttons, with
+  what the list shows (order, Essentials, Hide Watched) as a subtitle under it. The
+  subtitle turns accent while a filter hides titles, and the menu offers Clear Filters.
 
 - **Essentials:** a source entry can carry `"essential": true` with an `essentialNote`
-  saying why (the builder rejects one without a note). The guide screen's All / Essentials
-  control lists only those, numbered from 1, with progress counted over them and the note
+  saying why (the builder rejects one without a note). The guide screen's Essentials Only
+  toggle lists only those, numbered from 1, with progress counted over them and the note
   under each row. Essentials is Silver Screen's own pick, written down in the source's
-  `essentialsSource`; like Release order it is not remembered between visits.
+  `essentialsSource`: every title that contributes meaningfully to the story leading
+  into the target, leaving out standalone stories, anthologies, and side series; like Release order it is not remembered between visits.
 
 ## Where people find a guide
 
@@ -75,8 +82,8 @@ release date or runtime. Tests: `python3 scripts/test_build_watch_guides.py`.
   lists store keeps list order, `WatchGuidePreferencesStore.libraryOrder` keeps which
   list each guide follows). It stays, even if that title is unmarked, until the person
   removes it (swipe or context menu). A removed guide does not come back on its own; the
-  Add to Library button at the top right of the guide screen puts it back, and the same
-  button removes a guide that is already in the Library.
+  plus at the top right of the guide screen, where every title's list button sits, puts
+  it back and flips to a checkmark; tapping the checkmark removes the guide.
 - **Detail screens:** a movie, series, or season in a guide shows a card under its rating
   labeled Watch Guide, then the guide's name and
   "No. 3 of 63 in story order", that opens the guide. The target film's card says how

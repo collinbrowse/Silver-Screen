@@ -15,6 +15,10 @@ struct WatchGuideFeatureCard: View {
     var onDismiss: (() -> Void)?
     let open: (Route) -> Void
 
+    /// Half the 44pt target, less how far the corner's 45° point sits in from each edge.
+    /// A continuous corner bows in about 0.32 × its radius there (a circular one, 0.29).
+    private static let badgeOffset: CGFloat = 22 - DesignRadius.card * 0.32
+
     var body: some View {
         openButton
             .overlay(alignment: .topTrailing) {
@@ -30,8 +34,9 @@ struct WatchGuideFeatureCard: View {
                             .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
-                    // The 44pt target is centered on the card's corner, so the badge sits half on, half off.
-                    .offset(x: 22, y: -22)
+                    // Center the 44pt target on the midpoint of the card's rounded corner, not the
+                    // square corner the radius cuts away, so the badge sits half on, half off the curve.
+                    .offset(x: Self.badgeOffset, y: -Self.badgeOffset)
                     .accessibilityLabel("Dismiss \(feature.headline)")
                     .accessibilityHint("Hides this guide on Browse. Search still finds it.")
                 }
