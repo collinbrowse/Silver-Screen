@@ -188,7 +188,7 @@ final class WatchGuideViewModel {
             rows: hidesWatched ? rows.filter { !$0.isWatched } : rows,
             orderFootnote: scope == .essentials
                 ? footnote(for: order) + " " + String(
-                    localized: "Essentials are Silver Screen's pick of the titles that introduce characters or storylines in \(guide.target.title)."
+                    localized: "Essentials are Silver Screen's pick of the titles that move the story into \(guide.target.title)."
                 )
                 : footnote(for: order)
         )

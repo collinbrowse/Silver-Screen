@@ -12,7 +12,7 @@ import Foundation
 enum WatchGuideScope: String, Sendable, Hashable {
     /// Every film and season in the guide.
     case all
-    /// Only the short list that introduces characters or storylines in the target.
+    /// Only the short list of titles that move the story into the target.
     case essentials
 }
 

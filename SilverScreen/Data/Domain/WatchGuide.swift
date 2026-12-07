@@ -120,7 +120,7 @@ struct WatchGuideEntry: Sendable, Identifiable, Hashable {
     /// The series' own poster and premiere, for a season's list snapshot.
     let seriesPosterPath: String?
     let seriesFirstAirDate: Date?
-    /// On the guide's short list: it introduces a character or storyline the target uses.
+    /// On the guide's short list: it moves the story that leads into the target.
     let isEssential: Bool
     /// Why it made the short list ("Introduces Yelena Belova and Red Guardian").
     let essentialNote: String?
