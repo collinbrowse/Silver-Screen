@@ -2,8 +2,8 @@
 //  CarouselRatingBadge.swift
 //  SilverScreen
 //
-//  Top-trailing status on a carousel poster: nothing → watched eye → personal
-//  rating (rating wins when both apply).
+//  Top-trailing status on a carousel poster: nothing → partly watched ring → watched
+//  eye → personal rating (rating wins, then watched, then the ring).
 //
 
 import SwiftUI
@@ -11,6 +11,8 @@ import SwiftUI
 struct CarouselRatingBadge: View {
     let formattedScore: String?
     var isWatched: Bool = false
+    /// Episodes watched, for a season poster. Shows only while partly watched.
+    var progress: EpisodeProgress?
 
     var body: some View {
         if let formattedScore, !formattedScore.isEmpty {
@@ -28,6 +30,8 @@ struct CarouselRatingBadge: View {
                 .frame(width: 28, height: 28)
                 .background(Color.black.opacity(0.55), in: Circle())
                 .accessibilityLabel("Watched")
+        } else if let progress, progress.isPartial {
+            EpisodeProgressRing(progress: progress, style: .badge)
         }
     }
 }

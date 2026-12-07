@@ -313,6 +313,95 @@ final class LibraryViewModelTests: XCTestCase {
         XCTAssertEqual(viewModel.artwork(for: list), .images(["/face.jpg"]))
     }
 
+    func test_detail_inProgressRowMeasuresTheWholeSeries() async throws {
+        let lists = ListsRepository(store: InMemoryListsStore(), logger: SilentLogger())
+        let tvWatch = TVWatchRepository(
+            store: InMemoryTVWatchStore(),
+            lists: lists,
+            logger: SilentLogger()
+        )
+        let draft = ListItemDraft(
+            id: 1396,
+            kind: .tv,
+            title: "Breaking Bad",
+            imagePath: nil,
+            releaseDate: nil,
+            genreNames: [],
+            voteAverage: 0,
+            popularity: 0
+        )
+        let seasons = [
+            TVSeasonSummary(id: 1, name: "The Beginning", seasonNumber: 1, episodeCount: 7, airDate: nil, posterPath: nil),
+            TVSeasonSummary(id: 2, name: "Season 2", seasonNumber: 2, episodeCount: 13, airDate: nil, posterPath: nil),
+        ]
+        _ = try await tvWatch.markSeason(
+            seriesID: 1396,
+            seasonNumber: 1,
+            episodeCount: 7,
+            draft: draft,
+            seasons: seasons
+        )
+        let snapshot = try await lists.snapshot()
+        let inProgress = try XCTUnwrap(snapshot.list(.inProgress))
+        let client = RoutingHTTPClient(routes: ["/tv/1396": .success(TMDBFixtures.tvSeriesBreakingBad)])
+        let viewModel = LibraryDetailViewModel(
+            listID: inProgress.id,
+            lists: lists,
+            annotations: AnnotationsRepository.empty(),
+            tvWatch: tvWatch,
+            shows: TVRepository.test(client: client)
+        )
+
+        await viewModel.load()
+
+        let entry = try XCTUnwrap(viewModel.displayedEntries.first)
+        XCTAssertEqual(viewModel.progressRings[entry.itemKey], EpisodeProgress(watched: 7, total: 20))
+    }
+
+    func test_detail_inProgressRowHasNoRingWhenTheShowFailsToLoad() async throws {
+        let lists = ListsRepository(store: InMemoryListsStore(), logger: SilentLogger())
+        let tvWatch = TVWatchRepository(
+            store: InMemoryTVWatchStore(),
+            lists: lists,
+            logger: SilentLogger()
+        )
+        let draft = ListItemDraft(
+            id: 1396,
+            kind: .tv,
+            title: "Breaking Bad",
+            imagePath: nil,
+            releaseDate: nil,
+            genreNames: [],
+            voteAverage: 0,
+            popularity: 0
+        )
+        let seasons = [
+            TVSeasonSummary(id: 1, name: "The Beginning", seasonNumber: 1, episodeCount: 7, airDate: nil, posterPath: nil),
+        ]
+        _ = try await tvWatch.markEpisode(
+            seriesID: 1396,
+            seasonNumber: 1,
+            episodeNumber: 1,
+            title: nil,
+            draft: draft,
+            seasons: seasons
+        )
+        let snapshot = try await lists.snapshot()
+        let inProgress = try XCTUnwrap(snapshot.list(.inProgress))
+        let viewModel = LibraryDetailViewModel(
+            listID: inProgress.id,
+            lists: lists,
+            annotations: AnnotationsRepository.empty(),
+            tvWatch: tvWatch,
+            shows: TVRepository.test(client: RoutingHTTPClient(routes: [:]))
+        )
+
+        await viewModel.load()
+
+        XCTAssertFalse(viewModel.displayedEntries.isEmpty)
+        XCTAssertTrue(viewModel.progressRings.isEmpty)
+    }
+
     func test_detail_inProgressTVRouteOpensSeasonScrolledOneAboveLastWatched() async throws {
         let lists = ListsRepository(store: InMemoryListsStore(), logger: SilentLogger())
         let tvWatch = TVWatchRepository(

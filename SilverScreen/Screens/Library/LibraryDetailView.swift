@@ -205,7 +205,18 @@ struct LibraryDetailView: View {
         .accessibilityValue(list.sort.title)
     }
 
+    /// The row, with the In Progress ring beside it when the show's progress is known.
     private func entryLink(_ entry: ListEntry) -> some View {
+        CatalogRowLayout {
+            entryButton(entry)
+        } control: {
+            if let progress = viewModel.progressRings[entry.itemKey] {
+                EpisodeProgressRing(progress: progress)
+            }
+        }
+    }
+
+    private func entryButton(_ entry: ListEntry) -> some View {
         Button {
             router?.push(viewModel.route(for: entry))
         } label: {

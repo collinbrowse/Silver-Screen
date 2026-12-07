@@ -375,7 +375,8 @@ struct TVSeriesView: View {
                         .overlay(alignment: .topTrailing) {
                             CarouselRatingBadge(
                                 formattedScore: viewModel.seasonScores[season.seasonNumber],
-                                isWatched: viewModel.watchedSeasonNumbers.contains(season.seasonNumber)
+                                isWatched: viewModel.watchedSeasonNumbers.contains(season.seasonNumber),
+                                progress: viewModel.seasonProgress[season.seasonNumber]
                             )
                             .padding(DesignSpacing.xs)
                         }
@@ -408,6 +409,8 @@ struct TVSeriesView: View {
             parts.append(String(localized: "Your rating \(score)"))
         } else if viewModel.watchedSeasonNumbers.contains(season.seasonNumber) {
             parts.append(String(localized: "Watched"))
+        } else if let progress = viewModel.seasonProgress[season.seasonNumber], progress.isPartial {
+            parts.append(progress.accessibilityLabel)
         }
         return parts.joined(separator: ", ")
     }

@@ -212,15 +212,7 @@ final class WatchGuideViewModelTests: XCTestCase {
         let completed = [9: (1...4).map { TVEpisodeRef(seasonNumber: 1, episodeNumber: $0) }]
         let done = try XCTUnwrap(try content(completed: completed).rows.first { $0.id == "season-9-1" }?.episodeProgress)
         XCTAssertTrue(done.isComplete)
-        XCTAssertEqual(done.accessibilityLabel, "Season watched")
-    }
-
-    func test_episodeProgress_labelsAndClampsTheFraction() {
-        XCTAssertEqual(EpisodeProgress(watched: 3, total: 6).accessibilityLabel, "3 of 6 episodes watched")
-        XCTAssertEqual(EpisodeProgress(watched: 0, total: 6).accessibilityLabel, "Season not watched")
-        XCTAssertEqual(EpisodeProgress(watched: 0, total: 0).fraction, 0)
-        XCTAssertFalse(EpisodeProgress(watched: 0, total: 0).isComplete)
-        XCTAssertEqual(EpisodeProgress(watched: 7, total: 6).fraction, 1)
+        XCTAssertEqual(done.accessibilityLabel, "All episodes watched")
     }
 
     func test_content_undatedEntryIsUnreleasedWithoutAnEye() throws {

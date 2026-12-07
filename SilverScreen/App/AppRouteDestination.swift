@@ -121,6 +121,7 @@ struct AppRouteDestination: View {
                     lists: lists,
                     annotations: annotations,
                     tvWatch: tvWatch,
+                    shows: shows,
                     imageLoader: imageLoader,
                     router: router
                 )

@@ -16,6 +16,7 @@ struct LibraryDetailRouteView: View {
         lists: ListsRepository,
         annotations: AnnotationsRepository,
         tvWatch: TVWatchRepository,
+        shows: TVRepository,
         imageLoader: ImageLoader,
         router: NavigationRouter
     ) {
@@ -24,7 +25,8 @@ struct LibraryDetailRouteView: View {
                 listID: listID,
                 lists: lists,
                 annotations: annotations,
-                tvWatch: tvWatch
+                tvWatch: tvWatch,
+                shows: shows
             )
         )
         self.lists = lists
