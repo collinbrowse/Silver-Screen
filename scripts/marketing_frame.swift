@@ -19,12 +19,14 @@ import SwiftUI
 
 /// One image to write. Sizes are pixels. `kind` is `screenshot` (default, one
 /// `input`), `header` (no input), `search` (one `input`, the phone shown), or
-/// `event` (no input; In-App Event card or details art, by its shape), or
+/// `event` (`inputs`: a full-bleed background, then the posters along the strip;
+/// In-App Event card or details art, by its shape), or
 /// `header-motion`: `frames` PNGs of the header written into the `output` folder,
 /// with the film running `loops` pattern lengths along the strip over the loop.
 struct Job: Decodable {
     let kind: String?
     let input: String?
+    let inputs: [String]?
     let output: String
     let caption: String
     let subcaption: String?
@@ -389,47 +391,91 @@ struct HeaderArt: View {
     }
 }
 
-/// In-App Event media: brand art with no text, since the App Store draws the
-/// event's badge, name, and short description over the lower part. The card is
-/// 16:9 and the details page 9:16; both keep the strips in the upper half and
-/// the bottom third clear, and Apple crops toward the middle, so nothing sits
-/// near an edge that matters.
+/// In-App Event media for a watch guide: the target film's key art full bleed,
+/// with a strip of film whose frames are the guide's essential posters running
+/// across the upper half, leading to the premiere. No text, since the App Store
+/// sets the event's badge, name, and short description over the lower part,
+/// which a gradient darkens. The card is 16:9 and the details page 9:16.
 struct EventArt: View {
     let job: Job
+    /// Full-bleed background (the target's backdrop or poster).
+    let background: NSImage
+    /// Posters for the strip, in order.
+    let posters: [NSImage]
 
     private var isPortrait: Bool { job.height > job.width }
 
     var body: some View {
+        let unit = min(job.width, job.height) / 1080
+        let posterHeight = (isPortrait ? 430 : 400) * unit
         ZStack {
-            BrandBackground(isDark: true, size: CGSize(width: job.width, height: job.height), warmGlow: false)
-            FilmStrip(
-                base: isPortrait ? 0.22 : 0.24,
-                tilt: isPortrait ? 0.10 : 0.12,
-                amplitude: isPortrait ? 0.035 : 0.06,
-                cycles: isPortrait ? 0.9 : 1.2,
-                phase: 0.55,
-                thickness: isPortrait ? 0.085 : 0.15,
-                isDark: true
-            )
-            FilmStrip(
-                base: isPortrait ? 0.50 : 0.60,
-                tilt: isPortrait ? -0.06 : -0.08,
-                amplitude: isPortrait ? 0.03 : 0.05,
-                cycles: isPortrait ? 0.8 : 1.0,
-                phase: 0.1,
-                thickness: isPortrait ? 0.07 : 0.12,
-                isDark: true
-            )
-            .opacity(0.4)
+            // The portrait key art is enlarged from the top so its title block falls
+            // off the bottom instead of under the App Store's text.
+            Image(nsImage: background)
+                .resizable()
+                .interpolation(.high)
+                .scaledToFill()
+                .frame(width: job.width, height: job.height * (isPortrait ? 1.32 : 1))
+                .frame(width: job.width, height: job.height, alignment: .top)
+                .clipped()
+            Palette.tealDeep.opacity(0.35)
+            PosterReel(posters: posters, posterHeight: posterHeight, unit: unit)
+                .rotationEffect(.degrees(-6))
+                .position(x: job.width / 2, y: job.height * (isPortrait ? 0.62 : 0.36))
             // Darkens the bottom, where the App Store sets the event's text.
             LinearGradient(
-                colors: [.clear, Palette.tealDeep.opacity(0.85)],
-                startPoint: .init(x: 0.5, y: 0.55),
+                colors: [.clear, .black.opacity(0.85)],
+                startPoint: .init(x: 0.5, y: isPortrait ? 0.7 : 0.5),
                 endPoint: .bottom
             )
         }
         .frame(width: job.width, height: job.height)
         .clipped()
+    }
+}
+
+/// A straight piece of film with posters for frames and sprocket holes along
+/// both edges, wider than any canvas so it runs off both sides.
+struct PosterReel: View {
+    let posters: [NSImage]
+    let posterHeight: Double
+    let unit: Double
+
+    var body: some View {
+        let gap = 16 * unit
+        let rail = 46 * unit
+        let posterWidth = posterHeight * 2 / 3
+        let holes = Int((Double(posters.count) * (posterWidth + gap)) / (24 * unit)) + 1
+        VStack(spacing: 0) {
+            sprockets(count: holes)
+                .frame(height: rail)
+            HStack(spacing: gap) {
+                ForEach(posters.indices, id: \.self) { index in
+                    Image(nsImage: posters[index])
+                        .resizable()
+                        .interpolation(.high)
+                        .scaledToFill()
+                        .frame(width: posterWidth, height: posterHeight)
+                        .clipShape(RoundedRectangle(cornerRadius: 6 * unit))
+                }
+            }
+            .padding(.horizontal, gap / 2)
+            sprockets(count: holes)
+                .frame(height: rail)
+        }
+        .background(Color(white: 0.06))
+        .fixedSize()
+        .shadow(color: .black.opacity(0.6), radius: 40 * unit, y: 20 * unit)
+    }
+
+    private func sprockets(count: Int) -> some View {
+        HStack(spacing: 10 * unit) {
+            ForEach(0..<count, id: \.self) { _ in
+                RoundedRectangle(cornerRadius: 3 * unit)
+                    .fill(Color(white: 0.82))
+                    .frame(width: 14 * unit, height: 20 * unit)
+            }
+        }
     }
 }
 
@@ -550,7 +596,7 @@ func render(_ job: Job) throws {
         try renderHeaderMotion(job)
         return
     }
-    let images = try [job.input].compactMap { $0 }.map { path in
+    let images = try ([job.input].compactMap { $0 } + (job.inputs ?? [])).map { path in
         guard let image = NSImage(contentsOfFile: path) else {
             throw NSError(domain: "frame", code: 1, userInfo: [NSLocalizedDescriptionKey: "Unreadable \(path)"])
         }
@@ -563,7 +609,7 @@ func render(_ job: Job) throws {
         case "search":
             content = AnyView(SearchArt(job: job, screenshot: images[0]))
         case "event":
-            content = AnyView(EventArt(job: job))
+            content = AnyView(EventArt(job: job, background: images[0], posters: Array(images.dropFirst())))
         default:
             content = AnyView(FramedShot(job: job, screenshot: images[0]))
     }
