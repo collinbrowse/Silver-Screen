@@ -57,12 +57,16 @@ release date or runtime. Tests: `python3 scripts/test_build_watch_guides.py`.
 - A guide screen always opens in story order. Release order is only a view on that
   screen's Sort and Filter menu and is not remembered; links on detail screens always
   number titles in story order.
+- The guide's title sits centered between the back button and the toolbar buttons, with
+  what the list shows (order, Essentials, Hide Watched) as a subtitle under it. The
+  subtitle turns accent while a filter hides titles, and the menu offers Clear Filters.
 
 - **Essentials:** a source entry can carry `"essential": true` with an `essentialNote`
   saying why (the builder rejects one without a note). The guide screen's Essentials Only
   toggle lists only those, numbered from 1, with progress counted over them and the note
   under each row. Essentials is Silver Screen's own pick, written down in the source's
-  `essentialsSource`; like Release order it is not remembered between visits.
+  `essentialsSource`: the core story, the threads the target builds on, and the titles
+  that introduce its announced characters; like Release order it is not remembered between visits.
 
 ## Where people find a guide
 

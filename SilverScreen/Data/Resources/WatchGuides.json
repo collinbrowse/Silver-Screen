@@ -1,9 +1,11 @@
 {
-  "generatedAt": "2026-12-04T17:29:56Z",
+  "generatedAt": "2026-12-07T17:11:00Z",
   "guides": [
     {
       "entries": [
         {
+          "essential": true,
+          "essentialNote": "Steve Rogers and Bucky Barnes, and where the shield comes from.",
           "genres": [
             "Action",
             "Adventure",
@@ -12,7 +14,7 @@
           "key": "movie-1771",
           "kind": "movie",
           "movieID": 1771,
-          "popularity": 13.405,
+          "popularity": 15.062,
           "posterPath": "/vSNxAJTlD0r02V9sPYpOjqDZXUK.jpg",
           "releaseDate": "2011-07-22",
           "runtimeMinutes": 124,
@@ -29,15 +31,17 @@
           "key": "movie-299537",
           "kind": "movie",
           "movieID": 299537,
-          "popularity": 16.548,
+          "popularity": 18.646,
           "posterPath": "/AtsgWhDnHTq68L0lLsUrCnM7TjG.jpg",
           "releaseDate": "2019-03-06",
           "runtimeMinutes": 124,
           "storyPosition": 2,
           "title": "Captain Marvel",
-          "voteAverage": 6.761
+          "voteAverage": 6.76
         },
         {
+          "essential": true,
+          "essentialNote": "Where the story starts. Robert Downey Jr., Iron Man here, returns as Doctor Doom.",
           "genres": [
             "Action",
             "Science Fiction",
@@ -46,13 +50,13 @@
           "key": "movie-1726",
           "kind": "movie",
           "movieID": 1726,
-          "popularity": 70.065,
+          "popularity": 52.996,
           "posterPath": "/78lPtwv72eTNqFW9COBYI0dWDJa.jpg",
           "releaseDate": "2008-04-30",
           "runtimeMinutes": 126,
           "storyPosition": 3,
           "title": "Iron Man",
-          "voteAverage": 7.668
+          "voteAverage": 7.669
         },
         {
           "genres": [
@@ -63,7 +67,7 @@
           "key": "movie-10138",
           "kind": "movie",
           "movieID": 10138,
-          "popularity": 21.061,
+          "popularity": 23.652,
           "posterPath": "/6WBeq4fCfn7AN0o21W9qNcRF2l9.jpg",
           "releaseDate": "2010-04-28",
           "runtimeMinutes": 124,
@@ -80,7 +84,7 @@
           "key": "movie-1724",
           "kind": "movie",
           "movieID": 1724,
-          "popularity": 16.635,
+          "popularity": 18.703,
           "posterPath": "/gKzYx79y0AQTL4UAk1cBQJ3nvrm.jpg",
           "releaseDate": "2008-06-12",
           "runtimeMinutes": 114,
@@ -89,6 +93,8 @@
           "voteAverage": 6.266
         },
         {
+          "essential": true,
+          "essentialNote": "Introduces Thor and Loki.",
           "genres": [
             "Adventure",
             "Fantasy",
@@ -97,15 +103,17 @@
           "key": "movie-10195",
           "kind": "movie",
           "movieID": 10195,
-          "popularity": 17.745,
+          "popularity": 21.103,
           "posterPath": "/prSfAi1xGrhLQNxVSUFh61xQ4Qy.jpg",
           "releaseDate": "2011-04-27",
           "runtimeMinutes": 115,
           "storyPosition": 6,
           "title": "Thor",
-          "voteAverage": 6.771
+          "voteAverage": 6.772
         },
         {
+          "essential": true,
+          "essentialNote": "The Avengers form to stop Loki's invasion.",
           "genres": [
             "Science Fiction",
             "Action",
@@ -114,7 +122,7 @@
           "key": "movie-24428",
           "kind": "movie",
           "movieID": 24428,
-          "popularity": 41.102,
+          "popularity": 50.631,
           "posterPath": "/RYMX2wcKCBAr24UyPD7xwmjaTn.jpg",
           "releaseDate": "2012-04-25",
           "runtimeMinutes": 143,
@@ -131,13 +139,13 @@
           "key": "movie-76338",
           "kind": "movie",
           "movieID": 76338,
-          "popularity": 15.773,
+          "popularity": 18.189,
           "posterPath": "/wp6OxE4poJ4G7c0U2ZIXasTSMR7.jpg",
           "releaseDate": "2013-10-30",
           "runtimeMinutes": 112,
           "storyPosition": 8,
           "title": "Thor: The Dark World",
-          "voteAverage": 6.504
+          "voteAverage": 6.503
         },
         {
           "genres": [
@@ -148,7 +156,7 @@
           "key": "movie-68721",
           "kind": "movie",
           "movieID": 68721,
-          "popularity": 20.926,
+          "popularity": 22.688,
           "posterPath": "/qhPtAc1TKbMPqNvcdXSOn9Bn7hZ.jpg",
           "releaseDate": "2013-04-18",
           "runtimeMinutes": 130,
@@ -157,6 +165,8 @@
           "voteAverage": 6.933
         },
         {
+          "essential": true,
+          "essentialNote": "Bucky returns as the Winter Soldier, and Sam Wilson joins Steve.",
           "genres": [
             "Action",
             "Adventure",
@@ -165,7 +175,7 @@
           "key": "movie-100402",
           "kind": "movie",
           "movieID": 100402,
-          "popularity": 15.484,
+          "popularity": 16.998,
           "posterPath": "/tVFRpFw3xTedgPGqxW0AOI8Qhh0.jpg",
           "releaseDate": "2014-03-20",
           "runtimeMinutes": 136,
@@ -182,7 +192,7 @@
           "key": "movie-118340",
           "kind": "movie",
           "movieID": 118340,
-          "popularity": 13.425,
+          "popularity": 15.525,
           "posterPath": "/r7vmZjiyZw9rpJMQJdXpjgiCOk9.jpg",
           "releaseDate": "2014-07-30",
           "runtimeMinutes": 121,
@@ -199,13 +209,13 @@
           "key": "movie-283995",
           "kind": "movie",
           "movieID": 283995,
-          "popularity": 19.542,
+          "popularity": 23.007,
           "posterPath": "/y4MBh0EjBlMuOzv9axM4qJlmhzz.jpg",
           "releaseDate": "2017-04-25",
           "runtimeMinutes": 137,
           "storyPosition": 12,
           "title": "Guardians of the Galaxy Vol. 2",
-          "voteAverage": 7.607
+          "voteAverage": 7.606
         },
         {
           "episodeCount": 5,
@@ -218,7 +228,7 @@
           ],
           "key": "season-232125-1",
           "kind": "season",
-          "popularity": 13.52,
+          "popularity": 19.01,
           "posterPath": "/oZmqHnWJVQLOKOibDa34W4iGBZU.jpg",
           "releaseDate": "2022-08-10",
           "runtimeMinutes": 29,
@@ -241,7 +251,7 @@
           ],
           "key": "season-232125-2",
           "kind": "season",
-          "popularity": 13.52,
+          "popularity": 19.01,
           "posterPath": "/7b4qBnExIjuANVDKWyVN8gVVOXS.jpg",
           "releaseDate": "2023-09-06",
           "runtimeMinutes": 24,
@@ -254,6 +264,8 @@
           "voteAverage": 7.0
         },
         {
+          "essential": true,
+          "essentialNote": "Introduces Wanda and Vision.",
           "genres": [
             "Action",
             "Adventure",
@@ -262,13 +274,13 @@
           "key": "movie-99861",
           "kind": "movie",
           "movieID": 99861,
-          "popularity": 31.467,
+          "popularity": 36.133,
           "posterPath": "/4ssDuvEDkSArWEdyBl2X5EHvYKU.jpg",
           "releaseDate": "2015-04-22",
           "runtimeMinutes": 141,
           "storyPosition": 15,
           "title": "Avengers: Age of Ultron",
-          "voteAverage": 7.277
+          "voteAverage": 7.278
         },
         {
           "genres": [
@@ -279,7 +291,7 @@
           "key": "movie-102899",
           "kind": "movie",
           "movieID": 102899,
-          "popularity": 15.933,
+          "popularity": 16.075,
           "posterPath": "/rQRnQfUl3kfp78nCWq8Ks04vnq1.jpg",
           "releaseDate": "2015-07-14",
           "runtimeMinutes": 117,
@@ -288,6 +300,8 @@
           "voteAverage": 7.066
         },
         {
+          "essential": true,
+          "essentialNote": "The Avengers split over the Sokovia Accords; introduces Black Panther and Spider-Man.",
           "genres": [
             "Adventure",
             "Action",
@@ -296,7 +310,7 @@
           "key": "movie-271110",
           "kind": "movie",
           "movieID": 271110,
-          "popularity": 27.94,
+          "popularity": 30.054,
           "posterPath": "/rAGiXaUfPzY7CDEyNKUofk3Kw2e.jpg",
           "releaseDate": "2016-04-27",
           "runtimeMinutes": 147,
@@ -315,15 +329,17 @@
           "key": "movie-497698",
           "kind": "movie",
           "movieID": 497698,
-          "popularity": 20.464,
+          "popularity": 23.97,
           "posterPath": "/qAZ0pzat24kLdO3o8ejmbLxyOac.jpg",
           "releaseDate": "2021-07-07",
           "runtimeMinutes": 134,
           "storyPosition": 18,
           "title": "Black Widow",
-          "voteAverage": 7.135
+          "voteAverage": 7.134
         },
         {
+          "essential": true,
+          "essentialNote": "T'Challa, Shuri, and M'Baku, and the Wakanda the Avengers fall back on.",
           "genres": [
             "Action",
             "Adventure",
@@ -332,13 +348,13 @@
           "key": "movie-284054",
           "kind": "movie",
           "movieID": 284054,
-          "popularity": 20.803,
+          "popularity": 25.885,
           "posterPath": "/uxzzxijgPIY7slzFvMotPv8wjKA.jpg",
           "releaseDate": "2018-02-13",
           "runtimeMinutes": 135,
           "storyPosition": 19,
           "title": "Black Panther",
-          "voteAverage": 7.357
+          "voteAverage": 7.356
         },
         {
           "genres": [
@@ -349,7 +365,7 @@
           "key": "movie-315635",
           "kind": "movie",
           "movieID": 315635,
-          "popularity": 29.352,
+          "popularity": 31.292,
           "posterPath": "/c24sv2weTHPsmDa7jEMN0m2P3RT.jpg",
           "releaseDate": "2017-07-05",
           "runtimeMinutes": 133,
@@ -366,7 +382,7 @@
           "key": "movie-284052",
           "kind": "movie",
           "movieID": 284052,
-          "popularity": 19.869,
+          "popularity": 24.415,
           "posterPath": "/uGBVj3bEbCoZbDjjl9wTxcygko1.jpg",
           "releaseDate": "2016-10-25",
           "runtimeMinutes": 115,
@@ -375,6 +391,8 @@
           "voteAverage": 7.425
         },
         {
+          "essential": true,
+          "essentialNote": "Thor loses Asgard and leads straight into Infinity War.",
           "genres": [
             "Action",
             "Adventure",
@@ -384,7 +402,7 @@
           "key": "movie-284053",
           "kind": "movie",
           "movieID": 284053,
-          "popularity": 19.654,
+          "popularity": 22.562,
           "posterPath": "/rzRwTcFvttcN1ZpX2xv4j3tSdJu.jpg",
           "releaseDate": "2017-10-24",
           "runtimeMinutes": 131,
@@ -401,15 +419,17 @@
           "key": "movie-363088",
           "kind": "movie",
           "movieID": 363088,
-          "popularity": 16.947,
+          "popularity": 17.269,
           "posterPath": "/cFQEO687n1K6umXbInzocxcnAQz.jpg",
           "releaseDate": "2018-07-04",
           "runtimeMinutes": 119,
           "storyPosition": 23,
           "title": "Ant-Man and the Wasp",
-          "voteAverage": 6.891
+          "voteAverage": 6.889
         },
         {
+          "essential": true,
+          "essentialNote": "Thanos wipes out half of all life.",
           "genres": [
             "Adventure",
             "Action",
@@ -418,7 +438,7 @@
           "key": "movie-299536",
           "kind": "movie",
           "movieID": 299536,
-          "popularity": 42.947,
+          "popularity": 49.425,
           "posterPath": "/7WsyChQLEftFiDOVTGkv3hFpyyt.jpg",
           "releaseDate": "2018-04-25",
           "runtimeMinutes": 149,
@@ -437,7 +457,7 @@
           "key": "movie-299534",
           "kind": "movie",
           "movieID": 299534,
-          "popularity": 39.501,
+          "popularity": 48.678,
           "posterPath": "/jtDv3lCnST0fZRvdYFwR5CVwK2x.jpg",
           "releaseDate": "2019-04-24",
           "runtimeMinutes": 181,
@@ -455,7 +475,7 @@
           ],
           "key": "season-84958-1",
           "kind": "season",
-          "popularity": 69.975,
+          "popularity": 78.222,
           "posterPath": "/8uVqe9ThcuYVNdh4O0kuijIWMLL.jpg",
           "releaseDate": "2021-06-09",
           "runtimeMinutes": 302,
@@ -465,10 +485,12 @@
           "seriesPosterPath": "/kEl2t3OhXc3Zb9FBh1AuYzRTgZp.jpg",
           "storyPosition": 26,
           "title": "Loki",
-          "voteAverage": 8.2
+          "voteAverage": 8.182
         },
         {
           "episodeCount": 9,
+          "essential": true,
+          "essentialNote": "The Watcher's look at the multiverse through alternate versions of familiar heroes.",
           "genres": [
             "Animation",
             "Action & Adventure",
@@ -476,7 +498,7 @@
           ],
           "key": "season-91363-1",
           "kind": "season",
-          "popularity": 52.149,
+          "popularity": 65.125,
           "posterPath": "/lztz5XBMG1x6Y5ubz7CxfPFsAcW.jpg",
           "releaseDate": "2021-08-11",
           "runtimeMinutes": 323,
@@ -486,10 +508,12 @@
           "seriesPosterPath": "/lztz5XBMG1x6Y5ubz7CxfPFsAcW.jpg",
           "storyPosition": 27,
           "title": "What If...?",
-          "voteAverage": 8.02
+          "voteAverage": 8.019
         },
         {
           "episodeCount": 9,
+          "essential": true,
+          "essentialNote": "Wanda becomes the Scarlet Witch, which leads into Multiverse of Madness.",
           "genres": [
             "Sci-Fi & Fantasy",
             "Mystery",
@@ -497,7 +521,7 @@
           ],
           "key": "season-85271-1",
           "kind": "season",
-          "popularity": 37.319,
+          "popularity": 36.85,
           "posterPath": "/8BSVNGpZwZDScVv8e5S1c8XIjeJ.jpg",
           "releaseDate": "2021-01-14",
           "runtimeMinutes": 363,
@@ -507,7 +531,7 @@
           "seriesPosterPath": "/glKDfE6btIRcVB5zrjspRIs4r52.jpg",
           "storyPosition": 28,
           "title": "WandaVision",
-          "voteAverage": 8.2
+          "voteAverage": 8.178
         },
         {
           "essential": true,
@@ -520,13 +544,13 @@
           "key": "movie-566525",
           "kind": "movie",
           "movieID": 566525,
-          "popularity": 27.174,
+          "popularity": 29.631,
           "posterPath": "/9f2Q0U3IOsLgrI2HkvldwSABZy5.jpg",
           "releaseDate": "2021-09-01",
           "runtimeMinutes": 132,
           "storyPosition": 29,
           "title": "Shang-Chi and the Legend of the Ten Rings",
-          "voteAverage": 7.473
+          "voteAverage": 7.472
         },
         {
           "episodeCount": 6,
@@ -539,7 +563,7 @@
           ],
           "key": "season-88396-1",
           "kind": "season",
-          "popularity": 24.784,
+          "popularity": 25.654,
           "posterPath": "/6kbAMLteGO8yyewYau6bJ683sw7.jpg",
           "releaseDate": "2021-03-19",
           "runtimeMinutes": 330,
@@ -549,7 +573,7 @@
           "seriesPosterPath": "/6kbAMLteGO8yyewYau6bJ683sw7.jpg",
           "storyPosition": 30,
           "title": "The Falcon and the Winter Soldier",
-          "voteAverage": 7.579
+          "voteAverage": 7.6
         },
         {
           "genres": [
@@ -560,13 +584,13 @@
           "key": "movie-524434",
           "kind": "movie",
           "movieID": 524434,
-          "popularity": 16.427,
+          "popularity": 20.178,
           "posterPath": "/lFByFSLV5WDJEv3KabbdAF959F2.jpg",
           "releaseDate": "2021-11-03",
           "runtimeMinutes": 156,
           "storyPosition": 31,
           "title": "Eternals",
-          "voteAverage": 6.734
+          "voteAverage": 6.733
         },
         {
           "genres": [
@@ -577,15 +601,17 @@
           "key": "movie-429617",
           "kind": "movie",
           "movieID": 429617,
-          "popularity": 24.311,
+          "popularity": 26.298,
           "posterPath": "/4q2NNj4S5dG2RLF9CpXsej7yXl.jpg",
           "releaseDate": "2019-06-28",
           "runtimeMinutes": 129,
           "storyPosition": 32,
           "title": "Spider-Man: Far From Home",
-          "voteAverage": 7.385
+          "voteAverage": 7.384
         },
         {
+          "essential": true,
+          "essentialNote": "The multiverse cracks open, and Peter Parker is left alone for Brand New Day.",
           "genres": [
             "Action",
             "Adventure",
@@ -594,13 +620,13 @@
           "key": "movie-634649",
           "kind": "movie",
           "movieID": 634649,
-          "popularity": 44.236,
+          "popularity": 46.867,
           "posterPath": "/1g0dhYtq4irTY1GPXvft6k4YLjm.jpg",
           "releaseDate": "2021-12-15",
           "runtimeMinutes": 148,
           "storyPosition": 33,
           "title": "Spider-Man: No Way Home",
-          "voteAverage": 7.9
+          "voteAverage": 7.943
         },
         {
           "essential": true,
@@ -613,7 +639,7 @@
           "key": "movie-453395",
           "kind": "movie",
           "movieID": 453395,
-          "popularity": 30.78,
+          "popularity": 33.128,
           "posterPath": "/ddJcSKbcp4rKZTmuyWaMhuwcfMz.jpg",
           "releaseDate": "2022-05-04",
           "runtimeMinutes": 126,
@@ -630,7 +656,7 @@
           ],
           "key": "season-88329-1",
           "kind": "season",
-          "popularity": 31.053,
+          "popularity": 34.962,
           "posterPath": "/nGcqeKieycPFvsxOeLJssCTt3mL.jpg",
           "releaseDate": "2021-11-24",
           "runtimeMinutes": 297,
@@ -640,7 +666,7 @@
           "seriesPosterPath": "/ct5pNE5dDHryHLDnxyZPYcqO1sz.jpg",
           "storyPosition": 35,
           "title": "Hawkeye",
-          "voteAverage": 7.764
+          "voteAverage": 7.763
         },
         {
           "episodeCount": 6,
@@ -651,7 +677,7 @@
           ],
           "key": "season-92749-1",
           "kind": "season",
-          "popularity": 35.7,
+          "popularity": 36.5,
           "posterPath": "/zPFm8ZbvdzoViRHnLi8cH7TBS1B.jpg",
           "releaseDate": "2022-03-30",
           "runtimeMinutes": 302,
@@ -661,7 +687,7 @@
           "seriesPosterPath": "/9K3lbMf8TKvL9xGEbzi7TggWCNQ.jpg",
           "storyPosition": 36,
           "title": "Moon Knight",
-          "voteAverage": 7.6
+          "voteAverage": 7.632
         },
         {
           "essential": true,
@@ -674,13 +700,13 @@
           "key": "movie-505642",
           "kind": "movie",
           "movieID": 505642,
-          "popularity": 25.208,
+          "popularity": 25.685,
           "posterPath": "/sv1xJUazXeYqALzczSZ3O6nkH75.jpg",
           "releaseDate": "2022-11-09",
           "runtimeMinutes": 162,
           "storyPosition": 37,
           "title": "Black Panther: Wakanda Forever",
-          "voteAverage": 6.974
+          "voteAverage": 6.973
         },
         {
           "episodeCount": 5,
@@ -691,7 +717,7 @@
           ],
           "key": "season-122226-1",
           "kind": "season",
-          "popularity": 14.021,
+          "popularity": 16.092,
           "posterPath": "/eVqz9zgvGYVqvHOg1QlHWrGTpz3.jpg",
           "releaseDate": "2024-01-09",
           "runtimeMinutes": 213,
@@ -701,7 +727,7 @@
           "seriesPosterPath": "/vFyJH630cF68LohVYjQW49074Sy.jpg",
           "storyPosition": 38,
           "title": "Echo",
-          "voteAverage": 6.032
+          "voteAverage": 6.031
         },
         {
           "episodeCount": 9,
@@ -711,7 +737,7 @@
           ],
           "key": "season-92783-1",
           "kind": "season",
-          "popularity": 17.445,
+          "popularity": 21.404,
           "posterPath": "/41Iekrap0j80u808Z2004t88r6o.jpg",
           "releaseDate": "2022-08-18",
           "runtimeMinutes": 309,
@@ -721,7 +747,7 @@
           "seriesPosterPath": "/5xz2orV8f0usyrfGNshcoXHmiaV.jpg",
           "storyPosition": 39,
           "title": "She-Hulk: Attorney at Law",
-          "voteAverage": 6.0
+          "voteAverage": 6.043
         },
         {
           "episodeCount": 6,
@@ -732,7 +758,7 @@
           ],
           "key": "season-92782-1",
           "kind": "season",
-          "popularity": 14.059,
+          "popularity": 15.271,
           "posterPath": "/4qoFtoPvFGjlIXYfFVNKhOwZ6zD.jpg",
           "releaseDate": "2022-06-08",
           "runtimeMinutes": 289,
@@ -742,7 +768,7 @@
           "seriesPosterPath": "/3HWWh92kZbD7odwJX7nKmXNZsYo.jpg",
           "storyPosition": 40,
           "title": "Ms. Marvel",
-          "voteAverage": 6.2
+          "voteAverage": 6.248
         },
         {
           "essential": true,
@@ -755,13 +781,13 @@
           "key": "movie-616037",
           "kind": "movie",
           "movieID": 616037,
-          "popularity": 17.711,
+          "popularity": 19.784,
           "posterPath": "/pIkRyD18kl4FhoCNQuWxWu5cBLM.jpg",
           "releaseDate": "2022-07-06",
           "runtimeMinutes": 119,
           "storyPosition": 41,
           "title": "Thor: Love and Thunder",
-          "voteAverage": 6.342
+          "voteAverage": 6.341
         },
         {
           "genres": [
@@ -772,13 +798,13 @@
           "key": "movie-894205",
           "kind": "movie",
           "movieID": 894205,
-          "popularity": 5.455,
+          "popularity": 6.828,
           "posterPath": "/mvIvNKRIJPPS7WSFarFhOAGIVnU.jpg",
           "releaseDate": "2022-09-25",
           "runtimeMinutes": 55,
           "storyPosition": 42,
           "title": "Werewolf by Night",
-          "voteAverage": 7.0
+          "voteAverage": 6.964
         },
         {
           "genres": [
@@ -789,13 +815,13 @@
           "key": "movie-774752",
           "kind": "movie",
           "movieID": 774752,
-          "popularity": 7.801,
+          "popularity": 9.499,
           "posterPath": "/8dqXyslZ2hv49Oiob9UjlGSHSTR.jpg",
           "releaseDate": "2022-11-24",
           "runtimeMinutes": 45,
           "storyPosition": 43,
           "title": "The Guardians of the Galaxy Holiday Special",
-          "voteAverage": 7.071
+          "voteAverage": 7.068
         },
         {
           "essential": true,
@@ -808,13 +834,13 @@
           "key": "movie-640146",
           "kind": "movie",
           "movieID": 640146,
-          "popularity": 16.808,
-          "posterPath": "/qnqGbB22YJ7dSs4o6M7exTpNxPz.jpg",
+          "popularity": 16.848,
+          "posterPath": "/14SLpyaZRyld83ERrxbjvD73D6Q.jpg",
           "releaseDate": "2023-02-15",
           "runtimeMinutes": 125,
           "storyPosition": 44,
           "title": "Ant-Man and the Wasp: Quantumania",
-          "voteAverage": 6.192
+          "voteAverage": 6.19
         },
         {
           "genres": [
@@ -825,13 +851,13 @@
           "key": "movie-447365",
           "kind": "movie",
           "movieID": 447365,
-          "popularity": 25.018,
+          "popularity": 27.264,
           "posterPath": "/r2J02Z2OpNTctfOSN1Ydgii51I3.jpg",
           "releaseDate": "2023-05-03",
           "runtimeMinutes": 150,
           "storyPosition": 45,
           "title": "Guardians of the Galaxy Vol. 3",
-          "voteAverage": 7.931
+          "voteAverage": 7.93
         },
         {
           "episodeCount": 6,
@@ -842,7 +868,7 @@
           ],
           "key": "season-114472-1",
           "kind": "season",
-          "popularity": 16.161,
+          "popularity": 16.724,
           "posterPath": "/8fQckSuTR8NEN3mXeledSQCISZJ.jpg",
           "releaseDate": "2023-06-21",
           "runtimeMinutes": 262,
@@ -852,9 +878,11 @@
           "seriesPosterPath": "/3rINdUPSy9AklJg74jWHOyUXuZd.jpg",
           "storyPosition": 46,
           "title": "Secret Invasion",
-          "voteAverage": 6.406
+          "voteAverage": 6.4
         },
         {
+          "essential": true,
+          "essentialNote": "Ends on the first glimpse of the X-Men in the MCU.",
           "genres": [
             "Science Fiction",
             "Adventure",
@@ -863,13 +891,13 @@
           "key": "movie-609681",
           "kind": "movie",
           "movieID": 609681,
-          "popularity": 14.467,
+          "popularity": 16.036,
           "posterPath": "/9GBhzXMFjgcZ3FdR9w3bUMMTps5.jpg",
           "releaseDate": "2023-11-08",
           "runtimeMinutes": 105,
           "storyPosition": 47,
           "title": "The Marvels",
-          "voteAverage": 5.893
+          "voteAverage": 5.9
         },
         {
           "episodeCount": 6,
@@ -881,7 +909,7 @@
           ],
           "key": "season-84958-2",
           "kind": "season",
-          "popularity": 69.975,
+          "popularity": 78.222,
           "posterPath": "/oJdVHUYrjdS2IqiNztVIP4GPB1p.jpg",
           "releaseDate": "2023-10-05",
           "runtimeMinutes": 313,
@@ -891,7 +919,7 @@
           "seriesPosterPath": "/kEl2t3OhXc3Zb9FBh1AuYzRTgZp.jpg",
           "storyPosition": 48,
           "title": "Loki",
-          "voteAverage": 8.2
+          "voteAverage": 8.182
         },
         {
           "episodeCount": 9,
@@ -902,7 +930,7 @@
           ],
           "key": "season-91363-2",
           "kind": "season",
-          "popularity": 52.149,
+          "popularity": 65.125,
           "posterPath": "/3yhoq5LVMgKy9rEriH6ytq9BoJV.jpg",
           "releaseDate": "2023-12-22",
           "runtimeMinutes": 289,
@@ -912,7 +940,7 @@
           "seriesPosterPath": "/lztz5XBMG1x6Y5ubz7CxfPFsAcW.jpg",
           "storyPosition": 49,
           "title": "What If...?",
-          "voteAverage": 8.02
+          "voteAverage": 8.019
         },
         {
           "episodeCount": 8,
@@ -923,7 +951,7 @@
           ],
           "key": "season-91363-3",
           "kind": "season",
-          "popularity": 52.149,
+          "popularity": 65.125,
           "posterPath": "/bbGeKXKoualYRYqvFYiv8fPZK0d.jpg",
           "releaseDate": "2024-12-22",
           "runtimeMinutes": 253,
@@ -933,7 +961,7 @@
           "seriesPosterPath": "/lztz5XBMG1x6Y5ubz7CxfPFsAcW.jpg",
           "storyPosition": 50,
           "title": "What If...?",
-          "voteAverage": 8.02
+          "voteAverage": 8.019
         },
         {
           "essential": true,
@@ -946,13 +974,13 @@
           "key": "movie-533535",
           "kind": "movie",
           "movieID": 533535,
-          "popularity": 33.013,
+          "popularity": 36.577,
           "posterPath": "/8cdWjvZQUExUUTzyp4t6EDMubfO.jpg",
           "releaseDate": "2024-07-24",
           "runtimeMinutes": 128,
           "storyPosition": 51,
           "title": "Deadpool & Wolverine",
-          "voteAverage": 7.584
+          "voteAverage": 7.583
         },
         {
           "episodeCount": 9,
@@ -962,7 +990,7 @@
           ],
           "key": "season-138501-1",
           "kind": "season",
-          "popularity": 22.978,
+          "popularity": 26.115,
           "posterPath": "/cXEE6EsLJNwEwOCedX04Uixfq5O.jpg",
           "releaseDate": "2024-09-18",
           "runtimeMinutes": 379,
@@ -972,7 +1000,7 @@
           "seriesPosterPath": "/mGsxKwXUjojitRv2E9qMTbxbBRd.jpg",
           "storyPosition": 52,
           "title": "Agatha All Along",
-          "voteAverage": 7.421
+          "voteAverage": 7.4
         },
         {
           "episodeCount": 4,
@@ -983,7 +1011,7 @@
           ],
           "key": "season-241388-1",
           "kind": "season",
-          "popularity": 10.686,
+          "popularity": 12.897,
           "posterPath": "/64RsvJMVUfhs5CDV7xXRjiLK4w6.jpg",
           "releaseDate": "2025-08-01",
           "runtimeMinutes": 125,
@@ -1004,7 +1032,7 @@
           ],
           "key": "season-202555-1",
           "kind": "season",
-          "popularity": 43.561,
+          "popularity": 44.295,
           "posterPath": "/9lLuhV703HGCbnz6FxnqCwIwzAZ.jpg",
           "releaseDate": "2025-03-04",
           "runtimeMinutes": 455,
@@ -1014,7 +1042,7 @@
           "seriesPosterPath": "/xDUoAsU8lQHOOoRkFiBuarmACDN.jpg",
           "storyPosition": 54,
           "title": "Daredevil: Born Again",
-          "voteAverage": 8.143
+          "voteAverage": 8.1
         },
         {
           "essential": true,
@@ -1027,13 +1055,13 @@
           "key": "movie-822119",
           "kind": "movie",
           "movieID": 822119,
-          "popularity": 20.523,
+          "popularity": 22.047,
           "posterPath": "/pzIddUEMWhWzfvLI3TwxUG2wGoi.jpg",
           "releaseDate": "2025-02-12",
           "runtimeMinutes": 119,
           "storyPosition": 55,
           "title": "Captain America: Brave New World",
-          "voteAverage": 5.941
+          "voteAverage": 5.943
         },
         {
           "essential": true,
@@ -1046,13 +1074,13 @@
           "key": "movie-986056",
           "kind": "movie",
           "movieID": 986056,
-          "popularity": 31.014,
+          "popularity": 36.993,
           "posterPath": "/hqcexYHbiTBfDIdDWxrxPtVndBX.jpg",
           "releaseDate": "2025-04-30",
           "runtimeMinutes": 127,
           "storyPosition": 56,
           "title": "Thunderbolts*",
-          "voteAverage": 7.291
+          "voteAverage": 7.287
         },
         {
           "episodeCount": 6,
@@ -1063,7 +1091,7 @@
           ],
           "key": "season-114471-1",
           "kind": "season",
-          "popularity": 15.771,
+          "popularity": 15.701,
           "posterPath": "/1V4rcxP9Dk0TKHkVAc2sigcdDXc.jpg",
           "releaseDate": "2025-06-24",
           "runtimeMinutes": 305,
@@ -1073,7 +1101,7 @@
           "seriesPosterPath": "/dOh6MJpdlQhYpLBhzhNQeYGKTZ5.jpg",
           "storyPosition": 57,
           "title": "Ironheart",
-          "voteAverage": 5.268
+          "voteAverage": 5.3
         },
         {
           "episodeCount": 4,
@@ -1084,7 +1112,7 @@
           ],
           "key": "season-138505-1",
           "kind": "season",
-          "popularity": 17.001,
+          "popularity": 17.904,
           "posterPath": "/wofiHMsXxmp0lTafcBrgciSxBVx.jpg",
           "releaseDate": "2025-09-24",
           "runtimeMinutes": 137,
@@ -1094,7 +1122,7 @@
           "seriesPosterPath": "/mwKj9ERGFXsWot0nXgQ5yMQf9I7.jpg",
           "storyPosition": 58,
           "title": "Marvel Zombies",
-          "voteAverage": 7.3
+          "voteAverage": 7.287
         },
         {
           "episodeCount": 8,
@@ -1104,7 +1132,7 @@
           ],
           "key": "season-198178-1",
           "kind": "season",
-          "popularity": 15.967,
+          "popularity": 18.218,
           "posterPath": "/z5xlxga7oc2eGVpS9vw38ULA9nr.jpg",
           "releaseDate": "2026-01-26",
           "runtimeMinutes": 267,
@@ -1114,7 +1142,7 @@
           "seriesPosterPath": "/6yy9nQlFt2l6UVWzrfhszFCaZ5C.jpg",
           "storyPosition": 59,
           "title": "Wonder Man",
-          "voteAverage": 7.077
+          "voteAverage": 7.1
         },
         {
           "episodeCount": 8,
@@ -1125,7 +1153,7 @@
           ],
           "key": "season-202555-2",
           "kind": "season",
-          "popularity": 43.561,
+          "popularity": 44.295,
           "posterPath": "/timvsedxh5ce795tsv6EDTZmmXW.jpg",
           "releaseDate": "2026-03-24",
           "runtimeMinutes": 413,
@@ -1135,7 +1163,7 @@
           "seriesPosterPath": "/xDUoAsU8lQHOOoRkFiBuarmACDN.jpg",
           "storyPosition": 60,
           "title": "Daredevil: Born Again",
-          "voteAverage": 8.143
+          "voteAverage": 8.1
         },
         {
           "genres": [
@@ -1146,13 +1174,13 @@
           "key": "movie-969681",
           "kind": "movie",
           "movieID": 969681,
-          "popularity": 237.624,
+          "popularity": 237.88,
           "posterPath": "/bjiS5ipwxb9JFy3XRRN4OAilSeX.jpg",
           "releaseDate": "2026-07-29",
           "runtimeMinutes": 145,
           "storyPosition": 61,
           "title": "Spider-Man: Brand New Day",
-          "voteAverage": 8.443
+          "voteAverage": 8.436
         },
         {
           "episodeCount": 8,
@@ -1162,7 +1190,7 @@
           ],
           "key": "season-213375-1",
           "kind": "season",
-          "popularity": 56.303,
+          "popularity": 50.726,
           "posterPath": "/xK27l5uwaVyZSlENWnmLlWwDQNS.jpg",
           "releaseDate": "2026-10-13",
           "runtimeMinutes": 451,
@@ -1185,13 +1213,13 @@
           "key": "movie-617126",
           "kind": "movie",
           "movieID": 617126,
-          "popularity": 38.136,
+          "popularity": 40.409,
           "posterPath": "/nf5qaSEvyYSNeFH0YhSs5EsBLX9.jpg",
           "releaseDate": "2025-07-23",
           "runtimeMinutes": 115,
           "storyPosition": 63,
           "title": "The Fantastic 4: First Steps",
-          "voteAverage": 6.9
+          "voteAverage": 6.919
         }
       ],
       "franchise": "Marvel Cinematic Universe",
@@ -1207,9 +1235,9 @@
       ],
       "tagline": "Every Marvel Studios film and series that leads into Avengers: Doomsday.",
       "target": {
-        "backdropPath": "/rObL4of4eFA8yWaN9pRFo9aOVNi.jpg",
+        "backdropPath": "/4NxnrRmI7goXMsRASwSegf50MC8.jpg",
         "movieID": 1003596,
-        "posterPath": "/sLYCyO58UvBuBtbHTQjPCCgJ4dG.jpg",
+        "posterPath": "/jzPwsojjFStf5lR5Nm07w2hH56G.jpg",
         "releaseDate": "2026-12-16",
         "title": "Avengers: Doomsday"
       },
