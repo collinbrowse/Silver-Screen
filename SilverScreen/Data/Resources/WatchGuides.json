@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T17:11:00Z",
+  "generatedAt": "2026-12-07T17:31:05Z",
   "guides": [
     {
       "entries": [
@@ -23,6 +23,8 @@
           "voteAverage": 7.013
         },
         {
+          "essential": true,
+          "essentialNote": "Nick Fury's backstory, Carol Danvers, and the Skrulls.",
           "genres": [
             "Action",
             "Adventure",
@@ -59,6 +61,8 @@
           "voteAverage": 7.669
         },
         {
+          "essential": true,
+          "essentialNote": "Tony goes public as Iron Man; Rhodey becomes War Machine.",
           "genres": [
             "Adventure",
             "Action",
@@ -76,6 +80,8 @@
           "voteAverage": 6.857
         },
         {
+          "essential": true,
+          "essentialNote": "Bruce Banner becomes the Hulk; introduces Thaddeus Ross.",
           "genres": [
             "Science Fiction",
             "Action",
@@ -131,6 +137,8 @@
           "voteAverage": 8.087
         },
         {
+          "essential": true,
+          "essentialNote": "Introduces the Reality Stone and leaves Loki on Asgard's throne.",
           "genres": [
             "Action",
             "Adventure",
@@ -148,6 +156,8 @@
           "voteAverage": 6.503
         },
         {
+          "essential": true,
+          "essentialNote": "Tony's life after New York, and the armor he can't put down.",
           "genres": [
             "Action",
             "Adventure",
@@ -184,6 +194,8 @@
           "voteAverage": 7.651
         },
         {
+          "essential": true,
+          "essentialNote": "Introduces the Guardians, Thanos's daughters, and the Power Stone.",
           "genres": [
             "Action",
             "Science Fiction",
@@ -201,6 +213,8 @@
           "voteAverage": 7.907
         },
         {
+          "essential": true,
+          "essentialNote": "Peter Quill's father and the family the Guardians become.",
           "genres": [
             "Science Fiction",
             "Adventure",
@@ -283,6 +297,8 @@
           "voteAverage": 7.278
         },
         {
+          "essential": true,
+          "essentialNote": "Introduces Scott Lang and the Quantum Realm.",
           "genres": [
             "Science Fiction",
             "Adventure",
@@ -357,6 +373,8 @@
           "voteAverage": 7.356
         },
         {
+          "essential": true,
+          "essentialNote": "Peter Parker joins the MCU as Tony's protégé.",
           "genres": [
             "Action",
             "Adventure",
@@ -374,6 +392,8 @@
           "voteAverage": 7.332
         },
         {
+          "essential": true,
+          "essentialNote": "Introduces Stephen Strange, the Time Stone, and the multiverse's first hints.",
           "genres": [
             "Fantasy",
             "Adventure",
@@ -411,6 +431,8 @@
           "voteAverage": 7.577
         },
         {
+          "essential": true,
+          "essentialNote": "The Quantum Realm work that makes the Endgame time heist possible.",
           "genres": [
             "Action",
             "Adventure",
@@ -593,6 +615,8 @@
           "voteAverage": 6.733
         },
         {
+          "essential": true,
+          "essentialNote": "Mysterio reveals Peter's identity, which leads into No Way Home.",
           "genres": [
             "Action",
             "Adventure",
@@ -649,6 +673,8 @@
         },
         {
           "episodeCount": 6,
+          "essential": true,
+          "essentialNote": "Clint passes the bow to Kate Bishop and Yelena hunts for answers after Natasha.",
           "genres": [
             "Drama",
             "Comedy",
@@ -751,6 +777,8 @@
         },
         {
           "episodeCount": 6,
+          "essential": true,
+          "essentialNote": "Introduces Kamala Khan, who leads into The Marvels.",
           "genres": [
             "Sci-Fi & Fantasy",
             "Action & Adventure",
@@ -787,7 +815,7 @@
           "runtimeMinutes": 119,
           "storyPosition": 41,
           "title": "Thor: Love and Thunder",
-          "voteAverage": 6.341
+          "voteAverage": 6.3
         },
         {
           "genres": [
@@ -843,6 +871,8 @@
           "voteAverage": 6.19
         },
         {
+          "essential": true,
+          "essentialNote": "Closes the Guardians' story and sets where Rocket's team stands.",
           "genres": [
             "Science Fiction",
             "Adventure",
@@ -897,7 +927,7 @@
           "runtimeMinutes": 105,
           "storyPosition": 47,
           "title": "The Marvels",
-          "voteAverage": 5.9
+          "voteAverage": 5.891
         },
         {
           "episodeCount": 6,
@@ -1166,6 +1196,8 @@
           "voteAverage": 8.1
         },
         {
+          "essential": true,
+          "essentialNote": "Peter's life after No Way Home, alone and unknown.",
           "genres": [
             "Science Fiction",
             "Action",

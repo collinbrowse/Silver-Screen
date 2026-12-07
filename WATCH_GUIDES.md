@@ -65,8 +65,8 @@ release date or runtime. Tests: `python3 scripts/test_build_watch_guides.py`.
   saying why (the builder rejects one without a note). The guide screen's Essentials Only
   toggle lists only those, numbered from 1, with progress counted over them and the note
   under each row. Essentials is Silver Screen's own pick, written down in the source's
-  `essentialsSource`: the core story, the threads the target builds on, and the titles
-  that introduce its announced characters; like Release order it is not remembered between visits.
+  `essentialsSource`: every title that contributes meaningfully to the story leading
+  into the target, leaving out standalone stories, anthologies, and side series; like Release order it is not remembered between visits.
 
 ## Where people find a guide
 
