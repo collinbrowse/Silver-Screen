@@ -55,6 +55,9 @@ struct WatchGuideView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             if case .loaded(let content, _) = viewModel.state {
+                ToolbarItem(placement: .principal) {
+                    titleStack(content)
+                }
                 ToolbarItemGroup(placement: .topBarTrailing) {
                     viewMenu(content)
                     libraryButton
@@ -102,13 +105,6 @@ struct WatchGuideView: View {
         }
         .listStyle(.plain)
         .listSectionSpacing(0)
-        // A safe-area bar, not a sticky section header: the list scrolls under it with the
-        // same soft edge as the navigation bar, so the title and this line read as one area.
-        .safeAreaBar(edge: .top) {
-            controls(content)
-        }
-        // Hard edge: the soft fade left the line unreadable over posters.
-        .scrollEdgeEffectStyle(.hard, for: .top)
         .overlay(alignment: .top) {
             LoadActivityBanner(activity: activity)
         }
@@ -155,6 +151,13 @@ struct WatchGuideView: View {
                     set: { viewModel.setHidesWatched($0) }
                 ))
             }
+            if content.isFiltered {
+                Section {
+                    Button("Clear Filters", systemImage: "xmark.circle") {
+                        viewModel.clearFilters()
+                    }
+                }
+            }
         } label: {
             Label(
                 "Sort and Filter",
@@ -166,25 +169,24 @@ struct WatchGuideView: View {
         .accessibilityValue(content.viewLine)
     }
 
-    /// What the list shows, so a filtered list never looks like the whole guide.
-    private func controls(_ content: WatchGuideContent) -> some View {
-        HStack(spacing: DesignSpacing.sm) {
+    /// The guide's title centered in the bar, with what the list shows as its subtitle,
+    /// so a filtered list never looks like the whole guide.
+    private func titleStack(_ content: WatchGuideContent) -> some View {
+        VStack(spacing: 0) {
+            Text(viewModel.navigationTitle)
+                .font(.headline)
+                .foregroundStyle(DesignTheme.textPrimary)
             Text(content.viewLine)
-                .font(DesignTypography.metadata)
+                .font(.caption)
                 .foregroundStyle(content.isFiltered ? DesignTheme.accent : DesignTheme.textSecondary)
-            Spacer(minLength: 0)
-            if content.isFiltered {
-                Button("Clear") {
-                    viewModel.clearFilters()
-                }
-                .font(DesignTypography.metadata.weight(.semibold))
-                .foregroundStyle(DesignTheme.accent)
-                .frame(minHeight: 44)
-                .accessibilityLabel("Clear filters")
-            }
         }
-        .padding(.horizontal, 16)
-        .padding(.vertical, DesignSpacing.xs)
+        .lineLimit(1)
+        // iOS centers the title on the screen, which crowds the two-button group on the right.
+        // Shift it by half the width difference so it centers between the back button (44pt)
+        // and the Sort and Filter plus Library group (about 102pt).
+        .offset(x: -29)
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isHeader)
     }
 
     private func rowCell(_ row: WatchGuideRow) -> some View {
