@@ -93,8 +93,6 @@ struct WatchGuideView: View {
                         .foregroundStyle(DesignTheme.textSecondary)
                         .listRowSeparator(.hidden)
                 }
-            } header: {
-                controls(content)
             } footer: {
                 Text(content.orderFootnote)
                     .font(.footnote)
@@ -104,6 +102,13 @@ struct WatchGuideView: View {
         }
         .listStyle(.plain)
         .listSectionSpacing(0)
+        // A safe-area bar, not a sticky section header: the list scrolls under it with the
+        // same soft edge as the navigation bar, so the title and this line read as one area.
+        .safeAreaBar(edge: .top) {
+            controls(content)
+        }
+        // Hard edge: the soft fade left the line unreadable over posters.
+        .scrollEdgeEffectStyle(.hard, for: .top)
         .overlay(alignment: .top) {
             LoadActivityBanner(activity: activity)
         }
@@ -178,10 +183,8 @@ struct WatchGuideView: View {
                 .accessibilityLabel("Clear filters")
             }
         }
-        .padding(.top, DesignSpacing.sm)
-        .listRowInsets(EdgeInsets(top: 0, leading: 16, bottom: 0, trailing: 16))
-        .textCase(nil)
-        .background(DesignTheme.canvas)
+        .padding(.horizontal, 16)
+        .padding(.vertical, DesignSpacing.xs)
     }
 
     private func rowCell(_ row: WatchGuideRow) -> some View {
