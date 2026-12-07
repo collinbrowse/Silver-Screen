@@ -200,6 +200,27 @@ final class WatchGuideViewModelTests: XCTestCase {
         XCTAssertEqual(row.statusLine, "1 of 4 episodes watched")
         XCTAssertEqual(row.detailLine, "Season 1 · 4 episodes")
         XCTAssertFalse(row.isWatched)
+        XCTAssertEqual(row.episodeProgress, EpisodeProgress(watched: 1, total: 4))
+        XCTAssertEqual(row.episodeProgress?.fraction, 0.25)
+    }
+
+    func test_content_seasonProgressCircleIsEmptyThenComplete_andMoviesHaveNone() throws {
+        let untouched = try content().rows
+        XCTAssertEqual(untouched.first { $0.id == "season-9-1" }?.episodeProgress, EpisodeProgress(watched: 0, total: 4))
+        XCTAssertNil(untouched.first { $0.id == "movie-1" }?.episodeProgress)
+
+        let completed = [9: (1...4).map { TVEpisodeRef(seasonNumber: 1, episodeNumber: $0) }]
+        let done = try XCTUnwrap(try content(completed: completed).rows.first { $0.id == "season-9-1" }?.episodeProgress)
+        XCTAssertTrue(done.isComplete)
+        XCTAssertEqual(done.accessibilityLabel, "Season watched")
+    }
+
+    func test_episodeProgress_labelsAndClampsTheFraction() {
+        XCTAssertEqual(EpisodeProgress(watched: 3, total: 6).accessibilityLabel, "3 of 6 episodes watched")
+        XCTAssertEqual(EpisodeProgress(watched: 0, total: 6).accessibilityLabel, "Season not watched")
+        XCTAssertEqual(EpisodeProgress(watched: 0, total: 0).fraction, 0)
+        XCTAssertFalse(EpisodeProgress(watched: 0, total: 0).isComplete)
+        XCTAssertEqual(EpisodeProgress(watched: 7, total: 6).fraction, 1)
     }
 
     func test_content_undatedEntryIsUnreleasedWithoutAnEye() throws {

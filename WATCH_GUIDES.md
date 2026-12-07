@@ -45,6 +45,9 @@ release date or runtime. Tests: `python3 scripts/test_build_watch_guides.py`.
 - A movie counts as watched when it is on the Watched list. A season counts as watched
   when every episode is checked off in the episode ledger. Seasons have no row eye:
   marking a row would mark the whole series, so seasons are checked off on their own screen.
+  In the eye's place, a season row shows `EpisodeProgressRing`: the empty gray ring, with a
+  thicker accent arc around it for the share of episodes watched, then a checkmark when
+  all are.
 - A guide is featured from 120 days before its target's release until 45 days after
   (`WatchGuidesRepository.featureLeadDays` and `featureTrailDays`). Featured guides get
   the Browse card and the Search shelf card; search results find a guide at any time.

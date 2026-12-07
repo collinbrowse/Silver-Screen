@@ -275,6 +275,7 @@
 		L1B0000D2788B823003D8011 /* ListsIndex.swift in Sources */ = {isa = PBXBuildFile; fileRef = L1B0000E2788B823003D8011 /* ListsIndex.swift */; };
 		L1B0000F2788B823003D8011 /* ListMembershipButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = L1B000102788B823003D8011 /* ListMembershipButton.swift */; };
 		L1B000112788B823003D8011 /* ListChangeNotice.swift in Sources */ = {isa = PBXBuildFile; fileRef = L1B000122788B823003D8011 /* ListChangeNotice.swift */; };
+		200B448FAB684661887B553C /* EpisodeProgressRing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E00FFA736674F74A90309FF /* EpisodeProgressRing.swift */; };
 		L1B000132788B823003D8011 /* LibraryHomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = L1B000142788B823003D8011 /* LibraryHomeView.swift */; };
 		L1B000152788B823003D8011 /* LibraryHomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = L1B000162788B823003D8011 /* LibraryHomeViewModel.swift */; };
 		60210ECFB2FB4A09ACFE75BB /* LibraryGuideRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84C90D95B470423A9F90B155 /* LibraryGuideRow.swift */; };
@@ -668,6 +669,7 @@
 		L1B0000E2788B823003D8011 /* ListsIndex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListsIndex.swift; sourceTree = "<group>"; };
 		L1B000102788B823003D8011 /* ListMembershipButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListMembershipButton.swift; sourceTree = "<group>"; };
 		L1B000122788B823003D8011 /* ListChangeNotice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListChangeNotice.swift; sourceTree = "<group>"; };
+		3E00FFA736674F74A90309FF /* EpisodeProgressRing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EpisodeProgressRing.swift; sourceTree = "<group>"; };
 		L1B000142788B823003D8011 /* LibraryHomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryHomeView.swift; sourceTree = "<group>"; };
 		L1B000162788B823003D8011 /* LibraryHomeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryHomeViewModel.swift; sourceTree = "<group>"; };
 		84C90D95B470423A9F90B155 /* LibraryGuideRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryGuideRow.swift; sourceTree = "<group>"; };
@@ -949,6 +951,7 @@
 				WT0000052788B823003D8011 /* TVWatchConfirm.swift */,
 				TW00000B2788B823003D8011 /* EpisodeWatchButton.swift */,
 				L1B000122788B823003D8011 /* ListChangeNotice.swift */,
+				3E00FFA736674F74A90309FF /* EpisodeProgressRing.swift */,
 				AD3229ED9E6BA5C5569A2A85 /* ShareCardContent.swift */,
 				84710FD0371E9C6B3BAFBB5F /* ShareCardView.swift */,
 				B7AD90D3C3A9AB3E7F646C4C /* ShareCardSheet.swift */,
@@ -1836,6 +1839,7 @@
 				WT0000062788B823003D8011 /* TVWatchConfirm.swift in Sources */,
 				TW00000C2788B823003D8011 /* EpisodeWatchButton.swift in Sources */,
 				L1B000112788B823003D8011 /* ListChangeNotice.swift in Sources */,
+				200B448FAB684661887B553C /* EpisodeProgressRing.swift in Sources */,
 				L1B000132788B823003D8011 /* LibraryHomeView.swift in Sources */,
 				4EFD75E34456B145E06AE26F /* DiaryContext.swift in Sources */,
 				954F58F25CA2FDF4A6A1004B /* DiaryLayout.swift in Sources */,

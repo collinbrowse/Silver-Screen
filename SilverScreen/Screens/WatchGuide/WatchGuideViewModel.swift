@@ -204,6 +204,7 @@ final class WatchGuideViewModel {
         let isReleased = entry.releaseDate.map { WatchGuide.hasArrived($0, now: now) } ?? false
         var detail: [String] = []
         var statusLine: String?
+        var episodeProgress: EpisodeProgress?
         switch entry.work {
             case .movie:
                 if let year = DisplayDate.year(entry.releaseDate) { detail.append(year) }
@@ -215,8 +216,14 @@ final class WatchGuideViewModel {
                         episodeCount == 1 ? String(localized: "1 episode") : String(localized: "\(episodeCount) episodes")
                     )
                 }
-                if case .partial(let watched, let total) = status {
-                    statusLine = String(localized: "\(watched) of \(total) episodes watched")
+                switch status {
+                    case .partial(let watched, let total):
+                        statusLine = String(localized: "\(watched) of \(total) episodes watched")
+                        episodeProgress = EpisodeProgress(watched: watched, total: total)
+                    case .watched:
+                        episodeProgress = EpisodeProgress(watched: episodeCount, total: episodeCount)
+                    case .unwatched:
+                        episodeProgress = EpisodeProgress(watched: 0, total: episodeCount)
                 }
         }
         if !isReleased {
@@ -234,7 +241,8 @@ final class WatchGuideViewModel {
             isReleased: isReleased,
             imagePath: entry.posterPath,
             route: entry.route,
-            movieDraft: entry.movieListDraft
+            movieDraft: entry.movieListDraft,
+            episodeProgress: episodeProgress
         )
     }
 

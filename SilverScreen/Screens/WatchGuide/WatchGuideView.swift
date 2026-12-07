@@ -4,7 +4,8 @@
 //
 //  A watch guide: header with progress, a toolbar menu for order and filters, and one
 //  numbered row per film or season. Movie rows carry the watched eye; seasons are
-//  checked off on their own screen and show a read-only status mark here.
+//  checked off on their own screen and show a read-only circle that fills with the
+//  share of episodes watched.
 //
 
 import SwiftUI
@@ -211,12 +212,8 @@ struct WatchGuideView: View {
                     onToggleComplete: { viewModel.watchedListChanged() },
                     onFailure: { viewModel.noteListSaveFailed() }
                 )
-            } else if row.movieDraft == nil {
-                Image(systemName: row.isWatched ? "checkmark.circle.fill" : "circle")
-                    .font(.title3)
-                    .foregroundStyle(row.isWatched ? DesignTheme.accent : DesignTheme.textMuted)
-                    .frame(width: 44, height: 44)
-                    .accessibilityLabel(row.isWatched ? "Season watched" : "Season not watched")
+            } else if let progress = row.episodeProgress {
+                EpisodeProgressRing(progress: progress)
             }
         }
     }

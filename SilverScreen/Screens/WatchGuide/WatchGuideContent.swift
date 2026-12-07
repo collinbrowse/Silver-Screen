@@ -82,6 +82,8 @@ struct WatchGuideRow: Identifiable, Sendable, Equatable {
     let route: Route
     /// The row eye's snapshot. Nil for seasons, which are checked off on their own screen.
     let movieDraft: ListItemDraft?
+    /// Episodes watched for a season's progress circle. Nil for movies.
+    let episodeProgress: EpisodeProgress?
 
     var kindLabel: String {
         movieDraft == nil ? String(localized: "TV") : String(localized: "Movie")
