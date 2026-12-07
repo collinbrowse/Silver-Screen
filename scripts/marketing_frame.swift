@@ -403,11 +403,27 @@ struct EventArt: View {
     /// Posters for the strip, in order.
     let posters: [NSImage]
 
+    /// Apple publishes no exact safe area, so these follow observed App Store
+    /// layouts: the event's text and buttons can cover the bottom 40% and the top
+    /// 8%. The strip stays between them, tilt included.
+    static let coveredTop = 0.08
+    static let coveredBottom = 0.40
+
     private var isPortrait: Bool { job.height > job.width }
+    /// Gentler on the wide card, where a steep tilt across 16:9 spans more height.
+    private var tilt: Double { isPortrait ? -6 : -4 }
 
     var body: some View {
         let unit = min(job.width, job.height) / 1080
-        let posterHeight = (isPortrait ? 430 : 400) * unit
+        let posterHeight = (isPortrait ? 340 : 300) * unit
+        let clearTop = job.height * Self.coveredTop
+        let clearBottom = job.height * (1 - Self.coveredBottom)
+        // Height the tilted strip covers across the canvas.
+        let radians = abs(tilt) * .pi / 180
+        let reach = (posterHeight + 92 * unit) / cos(radians) + job.width * tan(radians)
+        // The card centers the strip in the clear band; the details page rests it on
+        // the band's bottom so the key art's face shows above it.
+        let reelY = isPortrait ? clearBottom - reach / 2 : (clearTop + clearBottom) / 2
         ZStack {
             // The portrait key art is enlarged from the top so its title block falls
             // off the bottom instead of under the App Store's text.
@@ -420,12 +436,12 @@ struct EventArt: View {
                 .clipped()
             Palette.tealDeep.opacity(0.35)
             PosterReel(posters: posters, posterHeight: posterHeight, unit: unit)
-                .rotationEffect(.degrees(-6))
-                .position(x: job.width / 2, y: job.height * (isPortrait ? 0.62 : 0.36))
+                .rotationEffect(.degrees(tilt))
+                .position(x: job.width / 2, y: reelY)
             // Darkens the bottom, where the App Store sets the event's text.
             LinearGradient(
                 colors: [.clear, .black.opacity(0.85)],
-                startPoint: .init(x: 0.5, y: isPortrait ? 0.7 : 0.5),
+                startPoint: .init(x: 0.5, y: 1 - Self.coveredBottom),
                 endPoint: .bottom
             )
         }
