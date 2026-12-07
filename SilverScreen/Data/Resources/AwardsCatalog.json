@@ -3564,7 +3564,7 @@
           "wikidataID": "Q137855674"
         }
       ],
-      "title": "Q117085614",
+      "title": "One Battle After Another",
       "wikidataID": "Q117085614",
       "won": true,
       "work": {
@@ -3621,7 +3621,7 @@
       "family": "academy",
       "imdbID": "tt30144839",
       "key": "academy|Q103916|2026|nominated|Q117085614",
-      "title": "Q117085614",
+      "title": "One Battle After Another",
       "wikidataID": "Q117085614",
       "won": false,
       "work": {
@@ -4222,6 +4222,16 @@
       "category": "Best Actor",
       "categoryID": "Q103916",
       "family": "academy",
+      "key": "academy|Q103916|2022|nominated|Q23891",
+      "title": "Andrew Garfield",
+      "wikidataID": "Q23891",
+      "won": false,
+      "year": 2022
+    },
+    {
+      "category": "Best Actor",
+      "categoryID": "Q103916",
+      "family": "academy",
       "imdbID": "tt4995540",
       "key": "academy|Q103916|2022|nominated|Q105907125",
       "recipients": [
@@ -4308,16 +4318,6 @@
       "category": "Best Actor",
       "categoryID": "Q103916",
       "family": "academy",
-      "key": "academy|Q103916|2022|nominated|Q23891",
-      "title": "Q23891",
-      "wikidataID": "Q23891",
-      "won": false,
-      "year": 2022
-    },
-    {
-      "category": "Best Actor",
-      "categoryID": "Q103916",
-      "family": "academy",
       "key": "academy|Q103916|2022|nominated|Q42101",
       "title": "Q42101",
       "wikidataID": "Q42101",
@@ -4345,6 +4345,13 @@
       "family": "academy",
       "imdbID": "tt8721424",
       "key": "academy|Q103916|2022|nominated|Q85323361",
+      "recipients": [
+        {
+          "imdbID": "nm1940449",
+          "name": "Andrew Garfield",
+          "wikidataID": "Q23891"
+        }
+      ],
       "title": "Q85323361",
       "wikidataID": "Q85323361",
       "won": false,
@@ -5161,6 +5168,16 @@
       "category": "Best Actor",
       "categoryID": "Q103916",
       "family": "academy",
+      "key": "academy|Q103916|2017|nominated|Q23891",
+      "title": "Andrew Garfield",
+      "wikidataID": "Q23891",
+      "won": false,
+      "year": 2017
+    },
+    {
+      "category": "Best Actor",
+      "categoryID": "Q103916",
+      "family": "academy",
       "imdbID": "tt3553976",
       "key": "academy|Q103916|2017|nominated|Q18703094",
       "recipients": [
@@ -5220,6 +5237,13 @@
       "family": "academy",
       "imdbID": "tt2119532",
       "key": "academy|Q103916|2017|nominated|Q21010856",
+      "recipients": [
+        {
+          "imdbID": "nm1940449",
+          "name": "Andrew Garfield",
+          "wikidataID": "Q23891"
+        }
+      ],
       "title": "Hacksaw Ridge",
       "wikidataID": "Q21010856",
       "won": false,
@@ -5293,16 +5317,6 @@
         "kind": "movie",
         "movieID": 313369
       },
-      "year": 2017
-    },
-    {
-      "category": "Best Actor",
-      "categoryID": "Q103916",
-      "family": "academy",
-      "key": "academy|Q103916|2017|nominated|Q23891",
-      "title": "Q23891",
-      "wikidataID": "Q23891",
-      "won": false,
       "year": 2017
     },
     {
@@ -5960,6 +5974,16 @@
       "category": "Best Actor",
       "categoryID": "Q103916",
       "family": "academy",
+      "key": "academy|Q103916|2013|nominated|Q129591",
+      "title": "Hugh Jackman",
+      "wikidataID": "Q129591",
+      "won": false,
+      "year": 2013
+    },
+    {
+      "category": "Best Actor",
+      "categoryID": "Q103916",
+      "family": "academy",
       "key": "academy|Q103916|2013|nominated|Q185140",
       "title": "Joaquin Phoenix",
       "wikidataID": "Q185140",
@@ -5972,6 +5996,13 @@
       "family": "academy",
       "imdbID": "tt1707386",
       "key": "academy|Q103916|2013|nominated|Q28234",
+      "recipients": [
+        {
+          "imdbID": "nm0413168",
+          "name": "Hugh Jackman",
+          "wikidataID": "Q129591"
+        }
+      ],
       "title": "Les Mis\u00e9rables",
       "wikidataID": "Q28234",
       "won": false,
@@ -6001,16 +6032,6 @@
         "kind": "movie",
         "movieID": 82693
       },
-      "year": 2013
-    },
-    {
-      "category": "Best Actor",
-      "categoryID": "Q103916",
-      "family": "academy",
-      "key": "academy|Q103916|2013|nominated|Q129591",
-      "title": "Q129591",
-      "wikidataID": "Q129591",
-      "won": false,
       "year": 2013
     },
     {
@@ -7898,9 +7919,9 @@
       "category": "Best Actor",
       "categoryID": "Q103916",
       "family": "academy",
-      "key": "academy|Q103916|2003|nominated|Q123351",
-      "title": "Michael Caine",
-      "wikidataID": "Q123351",
+      "key": "academy|Q103916|2003|nominated|Q42869",
+      "title": "Nicolas Cage",
+      "wikidataID": "Q42869",
       "won": false,
       "year": 2003
     },
@@ -7908,9 +7929,9 @@
       "category": "Best Actor",
       "categoryID": "Q103916",
       "family": "academy",
-      "key": "academy|Q103916|2003|nominated|Q42869",
-      "title": "Nicolas Cage",
-      "wikidataID": "Q42869",
+      "key": "academy|Q103916|2003|nominated|Q123351",
+      "title": "Q123351",
+      "wikidataID": "Q123351",
       "won": false,
       "year": 2003
     },
@@ -7986,13 +8007,6 @@
       "family": "academy",
       "imdbID": "tt0258068",
       "key": "academy|Q103916|2003|nominated|Q464653",
-      "recipients": [
-        {
-          "imdbID": "nm0000323",
-          "name": "Michael Caine",
-          "wikidataID": "Q123351"
-        }
-      ],
       "title": "The Quiet American",
       "wikidataID": "Q464653",
       "won": false,
@@ -8797,6 +8811,16 @@
       "category": "Best Actor",
       "categoryID": "Q103916",
       "family": "academy",
+      "key": "academy|Q103916|1998|nominated|Q42930",
+      "title": "Dustin Hoffman",
+      "wikidataID": "Q42930",
+      "won": false,
+      "year": 1998
+    },
+    {
+      "category": "Best Actor",
+      "categoryID": "Q103916",
+      "family": "academy",
       "key": "academy|Q103916|1998|nominated|Q39792",
       "title": "Jack Nicholson",
       "wikidataID": "Q39792",
@@ -8859,18 +8883,15 @@
       "category": "Best Actor",
       "categoryID": "Q103916",
       "family": "academy",
-      "key": "academy|Q103916|1998|nominated|Q42930",
-      "title": "Q42930",
-      "wikidataID": "Q42930",
-      "won": false,
-      "year": 1998
-    },
-    {
-      "category": "Best Actor",
-      "categoryID": "Q103916",
-      "family": "academy",
       "imdbID": "tt0120885",
       "key": "academy|Q103916|1998|nominated|Q623443",
+      "recipients": [
+        {
+          "imdbID": "nm0000163",
+          "name": "Dustin Hoffman",
+          "wikidataID": "Q42930"
+        }
+      ],
       "title": "Q623443",
       "wikidataID": "Q623443",
       "won": false,
@@ -10460,6 +10481,26 @@
       "category": "Best Actor",
       "categoryID": "Q103916",
       "family": "academy",
+      "key": "academy|Q103916|1989|nominated|Q42930",
+      "title": "Dustin Hoffman",
+      "wikidataID": "Q42930",
+      "won": false,
+      "year": 1989
+    },
+    {
+      "category": "Best Actor",
+      "categoryID": "Q103916",
+      "family": "academy",
+      "key": "academy|Q103916|1989|won|Q42930",
+      "title": "Dustin Hoffman",
+      "wikidataID": "Q42930",
+      "won": true,
+      "year": 1989
+    },
+    {
+      "category": "Best Actor",
+      "categoryID": "Q103916",
+      "family": "academy",
       "key": "academy|Q103916|1989|nominated|Q211415",
       "title": "Edward James Olmos",
       "wikidataID": "Q211415",
@@ -10514,6 +10555,13 @@
       "family": "academy",
       "imdbID": "tt0095953",
       "key": "academy|Q103916|1989|nominated|Q188845",
+      "recipients": [
+        {
+          "imdbID": "nm0000163",
+          "name": "Dustin Hoffman",
+          "wikidataID": "Q42930"
+        }
+      ],
       "title": "Q188845",
       "wikidataID": "Q188845",
       "won": false,
@@ -10529,6 +10577,13 @@
       "family": "academy",
       "imdbID": "tt0095953",
       "key": "academy|Q103916|1989|won|Q188845",
+      "recipients": [
+        {
+          "imdbID": "nm0000163",
+          "name": "Dustin Hoffman",
+          "wikidataID": "Q42930"
+        }
+      ],
       "title": "Q188845",
       "wikidataID": "Q188845",
       "won": true,
@@ -10536,26 +10591,6 @@
         "kind": "movie",
         "movieID": 380
       },
-      "year": 1989
-    },
-    {
-      "category": "Best Actor",
-      "categoryID": "Q103916",
-      "family": "academy",
-      "key": "academy|Q103916|1989|nominated|Q42930",
-      "title": "Q42930",
-      "wikidataID": "Q42930",
-      "won": false,
-      "year": 1989
-    },
-    {
-      "category": "Best Actor",
-      "categoryID": "Q103916",
-      "family": "academy",
-      "key": "academy|Q103916|1989|won|Q42930",
-      "title": "Q42930",
-      "wikidataID": "Q42930",
-      "won": true,
       "year": 1989
     },
     {
@@ -11407,13 +11442,6 @@
       "family": "academy",
       "imdbID": "tt0085478",
       "key": "academy|Q103916|1984|nominated|Q1753575",
-      "recipients": [
-        {
-          "imdbID": "nm0000323",
-          "name": "Michael Caine",
-          "wikidataID": "Q123351"
-        }
-      ],
       "title": "Educating Rita",
       "wikidataID": "Q1753575",
       "won": false,
@@ -11428,7 +11456,7 @@
       "categoryID": "Q103916",
       "family": "academy",
       "key": "academy|Q103916|1984|nominated|Q123351",
-      "title": "Michael Caine",
+      "title": "Q123351",
       "wikidataID": "Q123351",
       "won": false,
       "year": 1984
@@ -11590,6 +11618,16 @@
       "category": "Best Actor",
       "categoryID": "Q103916",
       "family": "academy",
+      "key": "academy|Q103916|1983|nominated|Q42930",
+      "title": "Dustin Hoffman",
+      "wikidataID": "Q42930",
+      "won": false,
+      "year": 1983
+    },
+    {
+      "category": "Best Actor",
+      "categoryID": "Q103916",
+      "family": "academy",
       "key": "academy|Q103916|1983|nominated|Q94123",
       "title": "Jack Lemmon",
       "wikidataID": "Q94123",
@@ -11710,6 +11748,13 @@
       "family": "academy",
       "imdbID": "tt0084805",
       "key": "academy|Q103916|1983|nominated|Q221249",
+      "recipients": [
+        {
+          "imdbID": "nm0000163",
+          "name": "Dustin Hoffman",
+          "wikidataID": "Q42930"
+        }
+      ],
       "title": "Q221249",
       "wikidataID": "Q221249",
       "won": false,
@@ -11717,16 +11762,6 @@
         "kind": "movie",
         "movieID": 9576
       },
-      "year": 1983
-    },
-    {
-      "category": "Best Actor",
-      "categoryID": "Q103916",
-      "family": "academy",
-      "key": "academy|Q103916|1983|nominated|Q42930",
-      "title": "Q42930",
-      "wikidataID": "Q42930",
-      "won": false,
       "year": 1983
     },
     {
@@ -12215,6 +12250,26 @@
       "category": "Best Actor",
       "categoryID": "Q103916",
       "family": "academy",
+      "key": "academy|Q103916|1980|nominated|Q42930",
+      "title": "Dustin Hoffman",
+      "wikidataID": "Q42930",
+      "won": false,
+      "year": 1980
+    },
+    {
+      "category": "Best Actor",
+      "categoryID": "Q103916",
+      "family": "academy",
+      "key": "academy|Q103916|1980|won|Q42930",
+      "title": "Dustin Hoffman",
+      "wikidataID": "Q42930",
+      "won": true,
+      "year": 1980
+    },
+    {
+      "category": "Best Actor",
+      "categoryID": "Q103916",
+      "family": "academy",
       "key": "academy|Q103916|1980|nominated|Q94123",
       "title": "Jack Lemmon",
       "wikidataID": "Q94123",
@@ -12227,6 +12282,13 @@
       "family": "academy",
       "imdbID": "tt0079417",
       "key": "academy|Q103916|1980|nominated|Q193577",
+      "recipients": [
+        {
+          "imdbID": "nm0000163",
+          "name": "Dustin Hoffman",
+          "wikidataID": "Q42930"
+        }
+      ],
       "title": "Kramer vs. Kramer",
       "wikidataID": "Q193577",
       "won": false,
@@ -12242,6 +12304,13 @@
       "family": "academy",
       "imdbID": "tt0079417",
       "key": "academy|Q103916|1980|won|Q193577",
+      "recipients": [
+        {
+          "imdbID": "nm0000163",
+          "name": "Dustin Hoffman",
+          "wikidataID": "Q42930"
+        }
+      ],
       "title": "Kramer vs. Kramer",
       "wikidataID": "Q193577",
       "won": true,
@@ -12259,26 +12328,6 @@
       "title": "Peter Sellers",
       "wikidataID": "Q177984",
       "won": false,
-      "year": 1980
-    },
-    {
-      "category": "Best Actor",
-      "categoryID": "Q103916",
-      "family": "academy",
-      "key": "academy|Q103916|1980|nominated|Q42930",
-      "title": "Q42930",
-      "wikidataID": "Q42930",
-      "won": false,
-      "year": 1980
-    },
-    {
-      "category": "Best Actor",
-      "categoryID": "Q103916",
-      "family": "academy",
-      "key": "academy|Q103916|1980|won|Q42930",
-      "title": "Q42930",
-      "wikidataID": "Q42930",
-      "won": true,
       "year": 1980
     },
     {
@@ -13130,6 +13179,16 @@
       "category": "Best Actor",
       "categoryID": "Q103916",
       "family": "academy",
+      "key": "academy|Q103916|1975|nominated|Q42930",
+      "title": "Dustin Hoffman",
+      "wikidataID": "Q42930",
+      "won": false,
+      "year": 1975
+    },
+    {
+      "category": "Best Actor",
+      "categoryID": "Q103916",
+      "family": "academy",
       "imdbID": "tt0071598",
       "key": "academy|Q103916|1975|nominated|Q1191093",
       "recipients": [
@@ -13186,6 +13245,13 @@
       "family": "academy",
       "imdbID": "tt0071746",
       "key": "academy|Q103916|1975|nominated|Q1623002",
+      "recipients": [
+        {
+          "imdbID": "nm0000163",
+          "name": "Dustin Hoffman",
+          "wikidataID": "Q42930"
+        }
+      ],
       "title": "Lenny",
       "wikidataID": "Q1623002",
       "won": false,
@@ -13237,16 +13303,6 @@
         "kind": "movie",
         "movieID": 240
       },
-      "year": 1975
-    },
-    {
-      "category": "Best Actor",
-      "categoryID": "Q103916",
-      "family": "academy",
-      "key": "academy|Q103916|1975|nominated|Q42930",
-      "title": "Q42930",
-      "wikidataID": "Q42930",
-      "won": false,
       "year": 1975
     },
     {
@@ -13475,16 +13531,6 @@
       "category": "Best Actor",
       "categoryID": "Q103916",
       "family": "academy",
-      "key": "academy|Q103916|1973|nominated|Q123351",
-      "title": "Michael Caine",
-      "wikidataID": "Q123351",
-      "won": false,
-      "year": 1973
-    },
-    {
-      "category": "Best Actor",
-      "categoryID": "Q103916",
-      "family": "academy",
       "key": "academy|Q103916|1973|nominated|Q344576",
       "title": "Paul Winfield",
       "wikidataID": "Q344576",
@@ -13498,6 +13544,16 @@
       "key": "academy|Q103916|1973|nominated|Q103876",
       "title": "Peter O'Toole",
       "wikidataID": "Q103876",
+      "won": false,
+      "year": 1973
+    },
+    {
+      "category": "Best Actor",
+      "categoryID": "Q103916",
+      "family": "academy",
+      "key": "academy|Q103916|1973|nominated|Q123351",
+      "title": "Q123351",
+      "wikidataID": "Q123351",
       "won": false,
       "year": 1973
     },
@@ -13556,11 +13612,6 @@
           "imdbID": "nm0000059",
           "name": "Laurence Olivier",
           "wikidataID": "Q55245"
-        },
-        {
-          "imdbID": "nm0000323",
-          "name": "Michael Caine",
-          "wikidataID": "Q123351"
         }
       ],
       "title": "Sleuth",
@@ -14026,6 +14077,16 @@
       "category": "Best Actor",
       "categoryID": "Q103916",
       "family": "academy",
+      "key": "academy|Q103916|1970|nominated|Q42930",
+      "title": "Dustin Hoffman",
+      "wikidataID": "Q42930",
+      "won": false,
+      "year": 1970
+    },
+    {
+      "category": "Best Actor",
+      "categoryID": "Q103916",
+      "family": "academy",
       "imdbID": "tt0064382",
       "key": "academy|Q103916|1970|nominated|Q2698384",
       "recipients": [
@@ -14082,6 +14143,11 @@
       "key": "academy|Q103916|1970|nominated|Q61696",
       "recipients": [
         {
+          "imdbID": "nm0000163",
+          "name": "Dustin Hoffman",
+          "wikidataID": "Q42930"
+        },
+        {
           "imdbID": "nm0000685",
           "name": "Jon Voight",
           "wikidataID": "Q167520"
@@ -14103,16 +14169,6 @@
       "key": "academy|Q103916|1970|nominated|Q103876",
       "title": "Peter O'Toole",
       "wikidataID": "Q103876",
-      "won": false,
-      "year": 1970
-    },
-    {
-      "category": "Best Actor",
-      "categoryID": "Q103916",
-      "family": "academy",
-      "key": "academy|Q103916|1970|nominated|Q42930",
-      "title": "Q42930",
-      "wikidataID": "Q42930",
       "won": false,
       "year": 1970
     },
@@ -14410,6 +14466,16 @@
       "category": "Best Actor",
       "categoryID": "Q103916",
       "family": "academy",
+      "key": "academy|Q103916|1968|nominated|Q42930",
+      "title": "Dustin Hoffman",
+      "wikidataID": "Q42930",
+      "won": false,
+      "year": 1968
+    },
+    {
+      "category": "Best Actor",
+      "categoryID": "Q103916",
+      "family": "academy",
       "imdbID": "tt0061735",
       "key": "academy|Q103916|1968|nominated|Q736969",
       "recipients": [
@@ -14486,16 +14552,6 @@
       "category": "Best Actor",
       "categoryID": "Q103916",
       "family": "academy",
-      "key": "academy|Q103916|1968|nominated|Q42930",
-      "title": "Q42930",
-      "wikidataID": "Q42930",
-      "won": false,
-      "year": 1968
-    },
-    {
-      "category": "Best Actor",
-      "categoryID": "Q103916",
-      "family": "academy",
       "key": "academy|Q103916|1968|nominated|Q273215",
       "title": "Rod Steiger",
       "wikidataID": "Q273215",
@@ -14528,6 +14584,13 @@
       "family": "academy",
       "imdbID": "tt0061722",
       "key": "academy|Q103916|1968|nominated|Q217627",
+      "recipients": [
+        {
+          "imdbID": "nm0000163",
+          "name": "Dustin Hoffman",
+          "wikidataID": "Q42930"
+        }
+      ],
       "title": "The Graduate",
       "wikidataID": "Q217627",
       "won": false,
@@ -14607,13 +14670,6 @@
       "family": "academy",
       "imdbID": "tt0060086",
       "key": "academy|Q103916|1967|nominated|Q402645",
-      "recipients": [
-        {
-          "imdbID": "nm0000323",
-          "name": "Michael Caine",
-          "wikidataID": "Q123351"
-        }
-      ],
       "title": "Alfie",
       "wikidataID": "Q402645",
       "won": false,
@@ -14621,16 +14677,6 @@
         "kind": "movie",
         "movieID": 15598
       },
-      "year": 1967
-    },
-    {
-      "category": "Best Actor",
-      "categoryID": "Q103916",
-      "family": "academy",
-      "key": "academy|Q103916|1967|nominated|Q123351",
-      "title": "Michael Caine",
-      "wikidataID": "Q123351",
-      "won": false,
       "year": 1967
     },
     {
@@ -14651,6 +14697,16 @@
       "title": "Paul Scofield",
       "wikidataID": "Q223988",
       "won": true,
+      "year": 1967
+    },
+    {
+      "category": "Best Actor",
+      "categoryID": "Q103916",
+      "family": "academy",
+      "key": "academy|Q103916|1967|nominated|Q123351",
+      "title": "Q123351",
+      "wikidataID": "Q123351",
+      "won": false,
       "year": 1967
     },
     {
@@ -29916,6 +29972,16 @@
       "category": "Best Actress",
       "categoryID": "Q103618",
       "family": "academy",
+      "key": "academy|Q103618|1981|nominated|Q188459",
+      "title": "Goldie Hawn",
+      "wikidataID": "Q188459",
+      "won": false,
+      "year": 1981
+    },
+    {
+      "category": "Best Actress",
+      "categoryID": "Q103618",
+      "family": "academy",
       "key": "academy|Q103618|1981|nominated|Q41342",
       "title": "Mary Tyler Moore",
       "wikidataID": "Q41342",
@@ -29928,6 +29994,13 @@
       "family": "academy",
       "imdbID": "tt0081375",
       "key": "academy|Q103618|1981|nominated|Q83649",
+      "recipients": [
+        {
+          "imdbID": "nm0000443",
+          "name": "Goldie Hawn",
+          "wikidataID": "Q188459"
+        }
+      ],
       "title": "Private Benjamin",
       "wikidataID": "Q83649",
       "won": false,
@@ -29935,16 +30008,6 @@
         "kind": "movie",
         "movieID": 10765
       },
-      "year": 1981
-    },
-    {
-      "category": "Best Actress",
-      "categoryID": "Q103618",
-      "family": "academy",
-      "key": "academy|Q103618|1981|nominated|Q188459",
-      "title": "Q188459",
-      "wikidataID": "Q188459",
-      "won": false,
       "year": 1981
     },
     {
@@ -39985,6 +40048,33 @@
       "category": "Best Animated Feature",
       "categoryID": "Q106800",
       "family": "academy",
+      "imdbID": "tt22022452",
+      "key": "academy|Q106800|2025|nominated|Q113877606",
+      "recipients": [
+        {
+          "imdbID": "nm1626375",
+          "name": "Kelsey Mann",
+          "wikidataID": "Q58640889"
+        },
+        {
+          "imdbID": "nm0630923",
+          "name": "Mark Nielsen",
+          "wikidataID": "Q84754223"
+        }
+      ],
+      "title": "Inside Out 2",
+      "wikidataID": "Q113877606",
+      "won": false,
+      "work": {
+        "kind": "movie",
+        "movieID": 1022789
+      },
+      "year": 2025
+    },
+    {
+      "category": "Best Animated Feature",
+      "categoryID": "Q106800",
+      "family": "academy",
       "key": "academy|Q106800|2025|nominated|Q58640889",
       "title": "Kelsey Mann",
       "wikidataID": "Q58640889",
@@ -40076,33 +40166,6 @@
       "title": "Nick Park",
       "wikidataID": "Q336206",
       "won": false,
-      "year": 2025
-    },
-    {
-      "category": "Best Animated Feature",
-      "categoryID": "Q106800",
-      "family": "academy",
-      "imdbID": "tt22022452",
-      "key": "academy|Q106800|2025|nominated|Q113877606",
-      "recipients": [
-        {
-          "imdbID": "nm1626375",
-          "name": "Kelsey Mann",
-          "wikidataID": "Q58640889"
-        },
-        {
-          "imdbID": "nm0630923",
-          "name": "Mark Nielsen",
-          "wikidataID": "Q84754223"
-        }
-      ],
-      "title": "Q113877606",
-      "wikidataID": "Q113877606",
-      "won": false,
-      "work": {
-        "kind": "movie",
-        "movieID": 1022789
-      },
       "year": 2025
     },
     {
@@ -40313,6 +40376,21 @@
       "category": "Best Animated Feature",
       "categoryID": "Q106800",
       "family": "academy",
+      "imdbID": "tt22022452",
+      "key": "academy|Q106800|2024|nominated|Q113877606",
+      "title": "Inside Out 2",
+      "wikidataID": "Q113877606",
+      "won": false,
+      "work": {
+        "kind": "movie",
+        "movieID": 1022789
+      },
+      "year": 2024
+    },
+    {
+      "category": "Best Animated Feature",
+      "categoryID": "Q106800",
+      "family": "academy",
       "key": "academy|Q106800|2024|nominated|Q124815780",
       "title": "Julie Zackary",
       "wikidataID": "Q124815780",
@@ -40465,21 +40543,6 @@
       "work": {
         "kind": "movie",
         "movieID": 976573
-      },
-      "year": 2024
-    },
-    {
-      "category": "Best Animated Feature",
-      "categoryID": "Q106800",
-      "family": "academy",
-      "imdbID": "tt22022452",
-      "key": "academy|Q106800|2024|nominated|Q113877606",
-      "title": "Q113877606",
-      "wikidataID": "Q113877606",
-      "won": false,
-      "work": {
-        "kind": "movie",
-        "movieID": 1022789
       },
       "year": 2024
     },
@@ -41745,55 +41808,6 @@
       "category": "Best Animated Feature",
       "categoryID": "Q106800",
       "family": "academy",
-      "imdbID": "tt2948372",
-      "key": "academy|Q106800|2021|nominated|Q64744044",
-      "recipients": [
-        {
-          "imdbID": "nm1733918",
-          "name": "Dana Murray",
-          "wikidataID": "Q49440371"
-        },
-        {
-          "imdbID": "nm0230032",
-          "name": "Pete Docter",
-          "wikidataID": "Q357627"
-        }
-      ],
-      "title": "Q64744044",
-      "wikidataID": "Q64744044",
-      "won": false,
-      "work": {
-        "kind": "movie",
-        "movieID": 508442
-      },
-      "year": 2021
-    },
-    {
-      "category": "Best Animated Feature",
-      "categoryID": "Q106800",
-      "family": "academy",
-      "imdbID": "tt2948372",
-      "key": "academy|Q106800|2021|won|Q64744044",
-      "recipients": [
-        {
-          "imdbID": "nm1733918",
-          "name": "Dana Murray",
-          "wikidataID": "Q49440371"
-        }
-      ],
-      "title": "Q64744044",
-      "wikidataID": "Q64744044",
-      "won": true,
-      "work": {
-        "kind": "movie",
-        "movieID": 508442
-      },
-      "year": 2021
-    },
-    {
-      "category": "Best Animated Feature",
-      "categoryID": "Q106800",
-      "family": "academy",
       "imdbID": "tt12801262",
       "key": "academy|Q106800|2021|nominated|Q97925311",
       "title": "Q97925311",
@@ -41838,6 +41852,55 @@
       "title": "Ross Stewart",
       "wikidataID": "Q105887811",
       "won": false,
+      "year": 2021
+    },
+    {
+      "category": "Best Animated Feature",
+      "categoryID": "Q106800",
+      "family": "academy",
+      "imdbID": "tt2948372",
+      "key": "academy|Q106800|2021|nominated|Q64744044",
+      "recipients": [
+        {
+          "imdbID": "nm1733918",
+          "name": "Dana Murray",
+          "wikidataID": "Q49440371"
+        },
+        {
+          "imdbID": "nm0230032",
+          "name": "Pete Docter",
+          "wikidataID": "Q357627"
+        }
+      ],
+      "title": "Soul",
+      "wikidataID": "Q64744044",
+      "won": false,
+      "work": {
+        "kind": "movie",
+        "movieID": 508442
+      },
+      "year": 2021
+    },
+    {
+      "category": "Best Animated Feature",
+      "categoryID": "Q106800",
+      "family": "academy",
+      "imdbID": "tt2948372",
+      "key": "academy|Q106800|2021|won|Q64744044",
+      "recipients": [
+        {
+          "imdbID": "nm1733918",
+          "name": "Dana Murray",
+          "wikidataID": "Q49440371"
+        }
+      ],
+      "title": "Soul",
+      "wikidataID": "Q64744044",
+      "won": true,
+      "work": {
+        "kind": "movie",
+        "movieID": 508442
+      },
       "year": 2021
     },
     {
@@ -45394,16 +45457,6 @@
       "category": "Best Animated Feature",
       "categoryID": "Q106800",
       "family": "academy",
-      "key": "academy|Q106800|2007|nominated|Q269214",
-      "title": "John Lasseter",
-      "wikidataID": "Q269214",
-      "won": false,
-      "year": 2007
-    },
-    {
-      "category": "Best Animated Feature",
-      "categoryID": "Q106800",
-      "family": "academy",
       "imdbID": "tt0366548",
       "key": "academy|Q106800|2007|nominated|Q126800",
       "recipients": [
@@ -45413,7 +45466,7 @@
           "wikidataID": "Q446960"
         }
       ],
-      "title": "Q126800",
+      "title": "Happy Feet",
       "wikidataID": "Q126800",
       "won": false,
       "work": {
@@ -45435,13 +45488,23 @@
           "wikidataID": "Q446960"
         }
       ],
-      "title": "Q126800",
+      "title": "Happy Feet",
       "wikidataID": "Q126800",
       "won": true,
       "work": {
         "kind": "movie",
         "movieID": 9836
       },
+      "year": 2007
+    },
+    {
+      "category": "Best Animated Feature",
+      "categoryID": "Q106800",
+      "family": "academy",
+      "key": "academy|Q106800|2007|nominated|Q269214",
+      "title": "John Lasseter",
+      "wikidataID": "Q269214",
+      "won": false,
       "year": 2007
     },
     {
@@ -82381,7 +82444,7 @@
       "family": "academy",
       "imdbID": "tt30144839",
       "key": "academy|Q131520|2026|nominated|Q117085614",
-      "title": "Q117085614",
+      "title": "One Battle After Another",
       "wikidataID": "Q117085614",
       "won": false,
       "work": {
@@ -89131,28 +89194,6 @@
       "category": "Best Cinematography",
       "categoryID": "Q131520",
       "family": "academy",
-      "imdbID": "tt0096438",
-      "key": "academy|Q131520|1989|nominated|Q379873",
-      "recipients": [
-        {
-          "imdbID": "nm0005678",
-          "name": "Dean Cundey",
-          "wikidataID": "Q497036"
-        }
-      ],
-      "title": "Q379873",
-      "wikidataID": "Q379873",
-      "won": false,
-      "work": {
-        "kind": "movie",
-        "movieID": 856
-      },
-      "year": 1989
-    },
-    {
-      "category": "Best Cinematography",
-      "categoryID": "Q131520",
-      "family": "academy",
       "key": "academy|Q131520|1989|nominated|Q706993",
       "title": "Q706993",
       "wikidataID": "Q706993",
@@ -89247,6 +89288,28 @@
       "work": {
         "kind": "movie",
         "movieID": 10644
+      },
+      "year": 1989
+    },
+    {
+      "category": "Best Cinematography",
+      "categoryID": "Q131520",
+      "family": "academy",
+      "imdbID": "tt0096438",
+      "key": "academy|Q131520|1989|nominated|Q379873",
+      "recipients": [
+        {
+          "imdbID": "nm0005678",
+          "name": "Dean Cundey",
+          "wikidataID": "Q497036"
+        }
+      ],
+      "title": "Who Framed Roger Rabbit",
+      "wikidataID": "Q379873",
+      "won": false,
+      "work": {
+        "kind": "movie",
+        "movieID": 856
       },
       "year": 1989
     },
@@ -90880,6 +90943,28 @@
       "category": "Best Cinematography",
       "categoryID": "Q131520",
       "family": "academy",
+      "imdbID": "tt0078723",
+      "key": "academy|Q131520|1980|nominated|Q207482",
+      "recipients": [
+        {
+          "imdbID": "nm0005710",
+          "name": "William A. Fraker",
+          "wikidataID": "Q489559"
+        }
+      ],
+      "title": "1941",
+      "wikidataID": "Q207482",
+      "won": false,
+      "work": {
+        "kind": "movie",
+        "movieID": 11519
+      },
+      "year": 1980
+    },
+    {
+      "category": "Best Cinematography",
+      "categoryID": "Q131520",
+      "family": "academy",
       "imdbID": "tt0078754",
       "key": "academy|Q131520|1980|nominated|Q1353441",
       "recipients": [
@@ -90991,28 +91076,6 @@
       "work": {
         "kind": "movie",
         "movieID": 28
-      },
-      "year": 1980
-    },
-    {
-      "category": "Best Cinematography",
-      "categoryID": "Q131520",
-      "family": "academy",
-      "imdbID": "tt0078723",
-      "key": "academy|Q131520|1980|nominated|Q207482",
-      "recipients": [
-        {
-          "imdbID": "nm0005710",
-          "name": "William A. Fraker",
-          "wikidataID": "Q489559"
-        }
-      ],
-      "title": "Q207482",
-      "wikidataID": "Q207482",
-      "won": false,
-      "work": {
-        "kind": "movie",
-        "movieID": 11519
       },
       "year": 1980
     },
@@ -127182,16 +127245,6 @@
       "category": "Best Director",
       "categoryID": "Q103360",
       "family": "academy",
-      "key": "academy|Q103360|2026|won|Q25132",
-      "title": "Paul Thomas Anderson",
-      "wikidataID": "Q25132",
-      "won": true,
-      "year": 2026
-    },
-    {
-      "category": "Best Director",
-      "categoryID": "Q103360",
-      "family": "academy",
       "imdbID": "tt30144839",
       "key": "academy|Q103360|2026|won|Q117085614",
       "recipients": [
@@ -127201,13 +127254,23 @@
           "wikidataID": "Q25132"
         }
       ],
-      "title": "Q117085614",
+      "title": "One Battle After Another",
       "wikidataID": "Q117085614",
       "won": true,
       "work": {
         "kind": "movie",
         "movieID": 1054867
       },
+      "year": 2026
+    },
+    {
+      "category": "Best Director",
+      "categoryID": "Q103360",
+      "family": "academy",
+      "key": "academy|Q103360|2026|won|Q25132",
+      "title": "Paul Thomas Anderson",
+      "wikidataID": "Q25132",
+      "won": true,
       "year": 2026
     },
     {
@@ -137898,6 +137961,28 @@
       "category": "Best Director",
       "categoryID": "Q103360",
       "family": "academy",
+      "imdbID": "tt0062622",
+      "key": "academy|Q103360|1969|nominated|Q103474",
+      "recipients": [
+        {
+          "imdbID": "nm0000040",
+          "name": "Stanley Kubrick",
+          "wikidataID": "Q2001"
+        }
+      ],
+      "title": "2001: A Space Odyssey",
+      "wikidataID": "Q103474",
+      "won": false,
+      "work": {
+        "kind": "movie",
+        "movieID": 62
+      },
+      "year": 1969
+    },
+    {
+      "category": "Best Director",
+      "categoryID": "Q103360",
+      "family": "academy",
       "key": "academy|Q103360|1969|nominated|Q543124",
       "title": "Anthony Harvey",
       "wikidataID": "Q543124",
@@ -137985,28 +138070,6 @@
       "work": {
         "kind": "movie",
         "movieID": 17917
-      },
-      "year": 1969
-    },
-    {
-      "category": "Best Director",
-      "categoryID": "Q103360",
-      "family": "academy",
-      "imdbID": "tt0062622",
-      "key": "academy|Q103360|1969|nominated|Q103474",
-      "recipients": [
-        {
-          "imdbID": "nm0000040",
-          "name": "Stanley Kubrick",
-          "wikidataID": "Q2001"
-        }
-      ],
-      "title": "Q103474",
-      "wikidataID": "Q103474",
-      "won": false,
-      "work": {
-        "kind": "movie",
-        "movieID": 62
       },
       "year": 1969
     },
@@ -145543,6 +145606,7 @@
       "key": "academy|Q1425151|2025|nominated|Q131740035",
       "recipients": [
         {
+          "imdbID": "nm0811502",
           "name": "Kim A. Snyder",
           "wikidataID": "Q24640447"
         }
@@ -174109,11 +174173,15 @@
       "category": "Best Documentary Feature Film",
       "categoryID": "Q111332",
       "family": "academy",
-      "imdbID": "tt6089280",
+      "imdbID": "tt0857321",
       "key": "academy|Q111332|1966|nominated|Q6532938",
       "title": "Let My People Go: The Story of Israel",
       "wikidataID": "Q6532938",
       "won": false,
+      "work": {
+        "kind": "movie",
+        "movieID": 149295
+      },
       "year": 1966
     },
     {
@@ -175737,13 +175805,6 @@
       "family": "academy",
       "imdbID": "tt0042650",
       "key": "academy|Q111332|1952|nominated|Q1758118",
-      "recipients": [
-        {
-          "imdbID": "nm0634989",
-          "name": "Olle Nordemar",
-          "wikidataID": "Q6014455"
-        }
-      ],
       "title": "Kon-Tiki",
       "wikidataID": "Q1758118",
       "won": false,
@@ -175759,13 +175820,6 @@
       "family": "academy",
       "imdbID": "tt0042650",
       "key": "academy|Q111332|1952|won|Q1758118",
-      "recipients": [
-        {
-          "imdbID": "nm0634989",
-          "name": "Olle Nordemar",
-          "wikidataID": "Q6014455"
-        }
-      ],
       "title": "Kon-Tiki",
       "wikidataID": "Q1758118",
       "won": true,
@@ -175780,7 +175834,7 @@
       "categoryID": "Q111332",
       "family": "academy",
       "key": "academy|Q111332|1952|nominated|Q6014455",
-      "title": "Olle Nordemar",
+      "title": "Q6014455",
       "wikidataID": "Q6014455",
       "won": false,
       "year": 1952
@@ -175790,7 +175844,7 @@
       "categoryID": "Q111332",
       "family": "academy",
       "key": "academy|Q111332|1952|won|Q6014455",
-      "title": "Olle Nordemar",
+      "title": "Q6014455",
       "wikidataID": "Q6014455",
       "won": true,
       "year": 1952
@@ -177151,7 +177205,7 @@
           "wikidataID": "Q109942993"
         }
       ],
-      "title": "Q117085614",
+      "title": "One Battle After Another",
       "wikidataID": "Q117085614",
       "won": true,
       "work": {
@@ -185026,50 +185080,6 @@
       "category": "Best Film Editing",
       "categoryID": "Q281939",
       "family": "academy",
-      "imdbID": "tt0096438",
-      "key": "academy|Q281939|1989|nominated|Q379873",
-      "recipients": [
-        {
-          "imdbID": "nm0772831",
-          "name": "Arthur Schmidt",
-          "wikidataID": "Q711370"
-        }
-      ],
-      "title": "Q379873",
-      "wikidataID": "Q379873",
-      "won": false,
-      "work": {
-        "kind": "movie",
-        "movieID": 856
-      },
-      "year": 1989
-    },
-    {
-      "category": "Best Film Editing",
-      "categoryID": "Q281939",
-      "family": "academy",
-      "imdbID": "tt0096438",
-      "key": "academy|Q281939|1989|won|Q379873",
-      "recipients": [
-        {
-          "imdbID": "nm0772831",
-          "name": "Arthur Schmidt",
-          "wikidataID": "Q711370"
-        }
-      ],
-      "title": "Q379873",
-      "wikidataID": "Q379873",
-      "won": true,
-      "work": {
-        "kind": "movie",
-        "movieID": 856
-      },
-      "year": 1989
-    },
-    {
-      "category": "Best Film Editing",
-      "categoryID": "Q281939",
-      "family": "academy",
       "imdbID": "tt0095647",
       "key": "academy|Q281939|1989|nominated|Q918367",
       "recipients": [
@@ -185106,6 +185116,50 @@
       "title": "Stuart Baird",
       "wikidataID": "Q1715774",
       "won": false,
+      "year": 1989
+    },
+    {
+      "category": "Best Film Editing",
+      "categoryID": "Q281939",
+      "family": "academy",
+      "imdbID": "tt0096438",
+      "key": "academy|Q281939|1989|nominated|Q379873",
+      "recipients": [
+        {
+          "imdbID": "nm0772831",
+          "name": "Arthur Schmidt",
+          "wikidataID": "Q711370"
+        }
+      ],
+      "title": "Who Framed Roger Rabbit",
+      "wikidataID": "Q379873",
+      "won": false,
+      "work": {
+        "kind": "movie",
+        "movieID": 856
+      },
+      "year": 1989
+    },
+    {
+      "category": "Best Film Editing",
+      "categoryID": "Q281939",
+      "family": "academy",
+      "imdbID": "tt0096438",
+      "key": "academy|Q281939|1989|won|Q379873",
+      "recipients": [
+        {
+          "imdbID": "nm0772831",
+          "name": "Arthur Schmidt",
+          "wikidataID": "Q711370"
+        }
+      ],
+      "title": "Who Framed Roger Rabbit",
+      "wikidataID": "Q379873",
+      "won": true,
+      "work": {
+        "kind": "movie",
+        "movieID": 856
+      },
       "year": 1989
     },
     {
@@ -229491,11 +229545,6 @@
           "imdbID": "nm0206015",
           "name": "Jeff Dawn",
           "wikidataID": "Q16207438"
-        },
-        {
-          "imdbID": "nm0935644",
-          "name": "Stan Winston",
-          "wikidataID": "Q320211"
         }
       ],
       "title": "Q170564",
@@ -229541,16 +229590,6 @@
       "key": "academy|Q487136|1992|nominated|Q16736208",
       "title": "Richard Snell",
       "wikidataID": "Q16736208",
-      "won": false,
-      "year": 1992
-    },
-    {
-      "category": "Best Makeup and Hairstyling",
-      "categoryID": "Q487136",
-      "family": "academy",
-      "key": "academy|Q487136|1992|nominated|Q320211",
-      "title": "Stan Winston",
-      "wikidataID": "Q320211",
       "won": false,
       "year": 1992
     },
@@ -246033,7 +246072,7 @@
       "family": "academy",
       "imdbID": "tt30144839",
       "key": "academy|Q488651|2026|nominated|Q117085614",
-      "title": "Q117085614",
+      "title": "One Battle After Another",
       "wikidataID": "Q117085614",
       "won": false,
       "work": {
@@ -246840,6 +246879,16 @@
       "category": "Best Original Score",
       "categoryID": "Q488651",
       "family": "academy",
+      "key": "academy|Q488651|2021|won|Q520346",
+      "title": "Atticus Ross",
+      "wikidataID": "Q520346",
+      "won": true,
+      "year": 2021
+    },
+    {
+      "category": "Best Original Score",
+      "categoryID": "Q488651",
+      "family": "academy",
       "imdbID": "tt9777644",
       "key": "academy|Q488651|2021|nominated|Q62277203",
       "recipients": [
@@ -246977,7 +247026,7 @@
           "wikidataID": "Q282722"
         }
       ],
-      "title": "Q64744044",
+      "title": "Soul",
       "wikidataID": "Q64744044",
       "won": false,
       "work": {
@@ -246994,12 +247043,22 @@
       "key": "academy|Q488651|2021|won|Q64744044",
       "recipients": [
         {
+          "imdbID": "nm1589604",
+          "name": "Atticus Ross",
+          "wikidataID": "Q520346"
+        },
+        {
           "imdbID": "nm4456022",
           "name": "Jon Batiste",
           "wikidataID": "Q6272528"
+        },
+        {
+          "imdbID": "nm0722153",
+          "name": "Trent Reznor",
+          "wikidataID": "Q282722"
         }
       ],
-      "title": "Q64744044",
+      "title": "Soul",
       "wikidataID": "Q64744044",
       "won": true,
       "work": {
@@ -247026,6 +247085,16 @@
       "title": "Trent Reznor",
       "wikidataID": "Q282722",
       "won": false,
+      "year": 2021
+    },
+    {
+      "category": "Best Original Score",
+      "categoryID": "Q488651",
+      "family": "academy",
+      "key": "academy|Q488651|2021|won|Q282722",
+      "title": "Trent Reznor",
+      "wikidataID": "Q282722",
+      "won": true,
       "year": 2021
     },
     {
@@ -249544,6 +249613,26 @@
       "category": "Best Original Score",
       "categoryID": "Q488651",
       "family": "academy",
+      "key": "academy|Q488651|2007|nominated|Q312434",
+      "title": "Gustavo Santaolalla",
+      "wikidataID": "Q312434",
+      "won": false,
+      "year": 2007
+    },
+    {
+      "category": "Best Original Score",
+      "categoryID": "Q488651",
+      "family": "academy",
+      "key": "academy|Q488651|2007|won|Q312434",
+      "title": "Gustavo Santaolalla",
+      "wikidataID": "Q312434",
+      "won": true,
+      "year": 2007
+    },
+    {
+      "category": "Best Original Score",
+      "categoryID": "Q488651",
+      "family": "academy",
       "key": "academy|Q488651|2007|nominated|Q982952",
       "title": "Javier Navarrete",
       "wikidataID": "Q982952",
@@ -249610,6 +249699,13 @@
       "family": "academy",
       "imdbID": "tt0449467",
       "key": "academy|Q488651|2007|nominated|Q191074",
+      "recipients": [
+        {
+          "imdbID": "nm0763395",
+          "name": "Gustavo Santaolalla",
+          "wikidataID": "Q312434"
+        }
+      ],
       "title": "Q191074",
       "wikidataID": "Q191074",
       "won": false,
@@ -249625,6 +249721,13 @@
       "family": "academy",
       "imdbID": "tt0449467",
       "key": "academy|Q488651|2007|won|Q191074",
+      "recipients": [
+        {
+          "imdbID": "nm0763395",
+          "name": "Gustavo Santaolalla",
+          "wikidataID": "Q312434"
+        }
+      ],
       "title": "Q191074",
       "wikidataID": "Q191074",
       "won": true,
@@ -249632,26 +249735,6 @@
         "kind": "movie",
         "movieID": 1164
       },
-      "year": 2007
-    },
-    {
-      "category": "Best Original Score",
-      "categoryID": "Q488651",
-      "family": "academy",
-      "key": "academy|Q488651|2007|nominated|Q312434",
-      "title": "Q312434",
-      "wikidataID": "Q312434",
-      "won": false,
-      "year": 2007
-    },
-    {
-      "category": "Best Original Score",
-      "categoryID": "Q488651",
-      "family": "academy",
-      "key": "academy|Q488651|2007|won|Q312434",
-      "title": "Q312434",
-      "wikidataID": "Q312434",
-      "won": true,
       "year": 2007
     },
     {
@@ -249724,6 +249807,13 @@
       "family": "academy",
       "imdbID": "tt0388795",
       "key": "academy|Q488651|2006|nominated|Q160618",
+      "recipients": [
+        {
+          "imdbID": "nm0763395",
+          "name": "Gustavo Santaolalla",
+          "wikidataID": "Q312434"
+        }
+      ],
       "title": "Brokeback Mountain",
       "wikidataID": "Q160618",
       "won": false,
@@ -249739,6 +249829,13 @@
       "family": "academy",
       "imdbID": "tt0388795",
       "key": "academy|Q488651|2006|won|Q160618",
+      "recipients": [
+        {
+          "imdbID": "nm0763395",
+          "name": "Gustavo Santaolalla",
+          "wikidataID": "Q312434"
+        }
+      ],
       "title": "Brokeback Mountain",
       "wikidataID": "Q160618",
       "won": true,
@@ -249756,6 +249853,26 @@
       "title": "Dario Marianelli",
       "wikidataID": "Q360399",
       "won": false,
+      "year": 2006
+    },
+    {
+      "category": "Best Original Score",
+      "categoryID": "Q488651",
+      "family": "academy",
+      "key": "academy|Q488651|2006|nominated|Q312434",
+      "title": "Gustavo Santaolalla",
+      "wikidataID": "Q312434",
+      "won": false,
+      "year": 2006
+    },
+    {
+      "category": "Best Original Score",
+      "categoryID": "Q488651",
+      "family": "academy",
+      "key": "academy|Q488651|2006|won|Q312434",
+      "title": "Gustavo Santaolalla",
+      "wikidataID": "Q312434",
+      "won": true,
       "year": 2006
     },
     {
@@ -249810,26 +249927,6 @@
         "kind": "movie",
         "movieID": 612
       },
-      "year": 2006
-    },
-    {
-      "category": "Best Original Score",
-      "categoryID": "Q488651",
-      "family": "academy",
-      "key": "academy|Q488651|2006|nominated|Q312434",
-      "title": "Q312434",
-      "wikidataID": "Q312434",
-      "won": false,
-      "year": 2006
-    },
-    {
-      "category": "Best Original Score",
-      "categoryID": "Q488651",
-      "family": "academy",
-      "key": "academy|Q488651|2006|won|Q312434",
-      "title": "Q312434",
-      "wikidataID": "Q312434",
-      "won": true,
       "year": 2006
     },
     {
@@ -251638,6 +251735,50 @@
       "category": "Best Original Score",
       "categoryID": "Q488651",
       "family": "academy",
+      "imdbID": "tt0101414",
+      "key": "academy|Q488651|1992|nominated|Q179673",
+      "recipients": [
+        {
+          "imdbID": "nm0579678",
+          "name": "Alan Menken",
+          "wikidataID": "Q317272"
+        }
+      ],
+      "title": "Beauty and the Beast",
+      "wikidataID": "Q179673",
+      "won": false,
+      "work": {
+        "kind": "movie",
+        "movieID": 10020
+      },
+      "year": 1992
+    },
+    {
+      "category": "Best Original Score",
+      "categoryID": "Q488651",
+      "family": "academy",
+      "imdbID": "tt0101414",
+      "key": "academy|Q488651|1992|won|Q179673",
+      "recipients": [
+        {
+          "imdbID": "nm0579678",
+          "name": "Alan Menken",
+          "wikidataID": "Q317272"
+        }
+      ],
+      "title": "Beauty and the Beast",
+      "wikidataID": "Q179673",
+      "won": true,
+      "work": {
+        "kind": "movie",
+        "movieID": 10020
+      },
+      "year": 1992
+    },
+    {
+      "category": "Best Original Score",
+      "categoryID": "Q488651",
+      "family": "academy",
       "key": "academy|Q488651|1992|nominated|Q23848",
       "title": "Ennio Morricone",
       "wikidataID": "Q23848",
@@ -251672,50 +251813,6 @@
       "title": "John Williams",
       "wikidataID": "Q131285",
       "won": false,
-      "year": 1992
-    },
-    {
-      "category": "Best Original Score",
-      "categoryID": "Q488651",
-      "family": "academy",
-      "imdbID": "tt0101414",
-      "key": "academy|Q488651|1992|nominated|Q179673",
-      "recipients": [
-        {
-          "imdbID": "nm0579678",
-          "name": "Alan Menken",
-          "wikidataID": "Q317272"
-        }
-      ],
-      "title": "Q179673",
-      "wikidataID": "Q179673",
-      "won": false,
-      "work": {
-        "kind": "movie",
-        "movieID": 10020
-      },
-      "year": 1992
-    },
-    {
-      "category": "Best Original Score",
-      "categoryID": "Q488651",
-      "family": "academy",
-      "imdbID": "tt0101414",
-      "key": "academy|Q488651|1992|won|Q179673",
-      "recipients": [
-        {
-          "imdbID": "nm0579678",
-          "name": "Alan Menken",
-          "wikidataID": "Q317272"
-        }
-      ],
-      "title": "Q179673",
-      "wikidataID": "Q179673",
-      "won": true,
-      "work": {
-        "kind": "movie",
-        "movieID": 10020
-      },
       "year": 1992
     },
     {
@@ -258937,6 +259034,16 @@
       "category": "Best Original Song",
       "categoryID": "Q112243",
       "family": "academy",
+      "key": "academy|Q112243|2024|won|Q29564107",
+      "title": "Billie Eillish",
+      "wikidataID": "Q29564107",
+      "won": true,
+      "year": 2024
+    },
+    {
+      "category": "Best Original Song",
+      "categoryID": "Q112243",
+      "family": "academy",
       "key": "academy|Q112243|2024|nominated|Q3013247",
       "title": "Dan Wilson",
       "wikidataID": "Q3013247",
@@ -259033,16 +259140,6 @@
       "category": "Best Original Song",
       "categoryID": "Q112243",
       "family": "academy",
-      "key": "academy|Q112243|2024|won|Q29564107",
-      "title": "Q29564107",
-      "wikidataID": "Q29564107",
-      "won": true,
-      "year": 2024
-    },
-    {
-      "category": "Best Original Song",
-      "categoryID": "Q112243",
-      "family": "academy",
       "key": "academy|Q112243|2024|nominated|Q425821",
       "title": "Q425821",
       "wikidataID": "Q425821",
@@ -259082,6 +259179,11 @@
       "family": "academy",
       "key": "academy|Q112243|2024|won|Q120638205",
       "recipients": [
+        {
+          "imdbID": "nm8483808",
+          "name": "Billie Eillish",
+          "wikidataID": "Q29564107"
+        },
         {
           "imdbID": "nm3906552",
           "name": "Finneas O'Connell",
@@ -259379,6 +259481,16 @@
       "category": "Best Original Song",
       "categoryID": "Q112243",
       "family": "academy",
+      "key": "academy|Q112243|2022|won|Q29564107",
+      "title": "Billie Eillish",
+      "wikidataID": "Q29564107",
+      "won": true,
+      "year": 2022
+    },
+    {
+      "category": "Best Original Song",
+      "categoryID": "Q112243",
+      "family": "academy",
       "key": "academy|Q112243|2022|nominated|Q237354",
       "title": "Diane Warren",
       "wikidataID": "Q237354",
@@ -259456,6 +259568,11 @@
       "key": "academy|Q112243|2022|won|Q84761142",
       "recipients": [
         {
+          "imdbID": "nm8483808",
+          "name": "Billie Eillish",
+          "wikidataID": "Q29564107"
+        },
+        {
           "imdbID": "nm3906552",
           "name": "Finneas O'Connell",
           "wikidataID": "Q20029978"
@@ -259463,16 +259580,6 @@
       ],
       "title": "No Time to Die",
       "wikidataID": "Q84761142",
-      "won": true,
-      "year": 2022
-    },
-    {
-      "category": "Best Original Song",
-      "categoryID": "Q112243",
-      "family": "academy",
-      "key": "academy|Q112243|2022|won|Q29564107",
-      "title": "Q29564107",
-      "wikidataID": "Q29564107",
       "won": true,
       "year": 2022
     },
@@ -260117,6 +260224,11 @@
           "wikidataID": "Q61830903"
         },
         {
+          "imdbID": "nm5302509",
+          "name": "Kendrick Lamar",
+          "wikidataID": "Q130798"
+        },
+        {
           "imdbID": "nm6263328",
           "name": "Sounwave",
           "wikidataID": "Q61953712"
@@ -260238,9 +260350,9 @@
       "category": "Best Original Song",
       "categoryID": "Q112243",
       "family": "academy",
-      "key": "academy|Q112243|2019|nominated|Q979312",
-      "title": "Marc Shaiman",
-      "wikidataID": "Q979312",
+      "key": "academy|Q112243|2019|nominated|Q130798",
+      "title": "Kendrick Lamar",
+      "wikidataID": "Q130798",
       "won": false,
       "year": 2019
     },
@@ -260248,9 +260360,9 @@
       "category": "Best Original Song",
       "categoryID": "Q112243",
       "family": "academy",
-      "key": "academy|Q112243|2019|nominated|Q130798",
-      "title": "Q130798",
-      "wikidataID": "Q130798",
+      "key": "academy|Q112243|2019|nominated|Q979312",
+      "title": "Marc Shaiman",
+      "wikidataID": "Q979312",
       "won": false,
       "year": 2019
     },
@@ -265507,6 +265619,21 @@
       "category": "Best Original Song",
       "categoryID": "Q112243",
       "family": "academy",
+      "imdbID": "tt0108160",
+      "key": "academy|Q112243|1994|nominated|Q107167",
+      "title": "Q107167",
+      "wikidataID": "Q107167",
+      "won": false,
+      "work": {
+        "kind": "movie",
+        "movieID": 858
+      },
+      "year": 1994
+    },
+    {
+      "category": "Best Original Song",
+      "categoryID": "Q112243",
+      "family": "academy",
       "key": "academy|Q112243|1994|nominated|Q22112992",
       "title": "Ramsey McLean",
       "wikidataID": "Q22112992",
@@ -265797,6 +265924,28 @@
       "category": "Best Original Song",
       "categoryID": "Q112243",
       "family": "academy",
+      "imdbID": "tt0101414",
+      "key": "academy|Q112243|1992|won|Q179673",
+      "recipients": [
+        {
+          "imdbID": "nm0579678",
+          "name": "Alan Menken",
+          "wikidataID": "Q317272"
+        }
+      ],
+      "title": "Beauty and the Beast",
+      "wikidataID": "Q179673",
+      "won": true,
+      "work": {
+        "kind": "movie",
+        "movieID": 10020
+      },
+      "year": 1992
+    },
+    {
+      "category": "Best Original Song",
+      "categoryID": "Q112243",
+      "family": "academy",
       "key": "academy|Q112243|1992|won|Q2454384",
       "recipients": [
         {
@@ -265895,28 +266044,6 @@
       "title": "Mutt Lange",
       "wikidataID": "Q547660",
       "won": false,
-      "year": 1992
-    },
-    {
-      "category": "Best Original Song",
-      "categoryID": "Q112243",
-      "family": "academy",
-      "imdbID": "tt0101414",
-      "key": "academy|Q112243|1992|won|Q179673",
-      "recipients": [
-        {
-          "imdbID": "nm0579678",
-          "name": "Alan Menken",
-          "wikidataID": "Q317272"
-        }
-      ],
-      "title": "Q179673",
-      "wikidataID": "Q179673",
-      "won": true,
-      "work": {
-        "kind": "movie",
-        "movieID": 10020
-      },
       "year": 1992
     },
     {
@@ -266033,6 +266160,21 @@
       "title": "Leslie Bricusse",
       "wikidataID": "Q1305608",
       "won": false,
+      "year": 1991
+    },
+    {
+      "category": "Best Original Song",
+      "categoryID": "Q112243",
+      "family": "academy",
+      "imdbID": "tt0100395",
+      "key": "academy|Q112243|1991|nominated|Q1427222",
+      "title": "Postcards from the Edge",
+      "wikidataID": "Q1427222",
+      "won": false,
+      "work": {
+        "kind": "movie",
+        "movieID": 22414
+      },
       "year": 1991
     },
     {
@@ -281191,6 +281333,36 @@
       "category": "Best Picture",
       "categoryID": "Q102427",
       "family": "academy",
+      "imdbID": "tt30144839",
+      "key": "academy|Q102427|2026|nominated|Q117085614",
+      "title": "One Battle After Another",
+      "wikidataID": "Q117085614",
+      "won": false,
+      "work": {
+        "kind": "movie",
+        "movieID": 1054867
+      },
+      "year": 2026
+    },
+    {
+      "category": "Best Picture",
+      "categoryID": "Q102427",
+      "family": "academy",
+      "imdbID": "tt30144839",
+      "key": "academy|Q102427|2026|won|Q117085614",
+      "title": "One Battle After Another",
+      "wikidataID": "Q117085614",
+      "won": true,
+      "work": {
+        "kind": "movie",
+        "movieID": 1054867
+      },
+      "year": 2026
+    },
+    {
+      "category": "Best Picture",
+      "categoryID": "Q102427",
+      "family": "academy",
       "imdbID": "tt16311594",
       "key": "academy|Q102427|2026|nominated|Q114246242",
       "recipients": [
@@ -281206,36 +281378,6 @@
       "work": {
         "kind": "movie",
         "movieID": 911430
-      },
-      "year": 2026
-    },
-    {
-      "category": "Best Picture",
-      "categoryID": "Q102427",
-      "family": "academy",
-      "imdbID": "tt30144839",
-      "key": "academy|Q102427|2026|nominated|Q117085614",
-      "title": "Q117085614",
-      "wikidataID": "Q117085614",
-      "won": false,
-      "work": {
-        "kind": "movie",
-        "movieID": 1054867
-      },
-      "year": 2026
-    },
-    {
-      "category": "Best Picture",
-      "categoryID": "Q102427",
-      "family": "academy",
-      "imdbID": "tt30144839",
-      "key": "academy|Q102427|2026|won|Q117085614",
-      "title": "Q117085614",
-      "wikidataID": "Q117085614",
-      "won": true,
-      "work": {
-        "kind": "movie",
-        "movieID": 1054867
       },
       "year": 2026
     },
@@ -283340,11 +283482,6 @@
           "imdbID": "nm0582111",
           "name": "Kevin J. Messick",
           "wikidataID": "Q20753149"
-        },
-        {
-          "imdbID": "nm11768843",
-          "name": "Luan Gallagher",
-          "wikidataID": "Q115445421"
         }
       ],
       "title": "Don't Look Up",
@@ -283557,16 +283694,6 @@
         "kind": "movie",
         "movieID": 718032
       },
-      "year": 2022
-    },
-    {
-      "category": "Best Picture",
-      "categoryID": "Q102427",
-      "family": "academy",
-      "key": "academy|Q102427|2022|nominated|Q115445421",
-      "title": "Luan Gallagher",
-      "wikidataID": "Q115445421",
-      "won": false,
       "year": 2022
     },
     {
@@ -296024,6 +296151,28 @@
       "category": "Best Picture",
       "categoryID": "Q102427",
       "family": "academy",
+      "imdbID": "tt0101414",
+      "key": "academy|Q102427|1992|nominated|Q179673",
+      "recipients": [
+        {
+          "imdbID": "nm0353893",
+          "name": "Don Hahn",
+          "wikidataID": "Q1072843"
+        }
+      ],
+      "title": "Beauty and the Beast",
+      "wikidataID": "Q179673",
+      "won": false,
+      "work": {
+        "kind": "movie",
+        "movieID": 10020
+      },
+      "year": 1992
+    },
+    {
+      "category": "Best Picture",
+      "categoryID": "Q102427",
+      "family": "academy",
       "key": "academy|Q102427|1992|nominated|Q1072843",
       "title": "Don Hahn",
       "wikidataID": "Q1072843",
@@ -296088,28 +296237,6 @@
       "title": "Oliver Stone",
       "wikidataID": "Q179497",
       "won": false,
-      "year": 1992
-    },
-    {
-      "category": "Best Picture",
-      "categoryID": "Q102427",
-      "family": "academy",
-      "imdbID": "tt0101414",
-      "key": "academy|Q102427|1992|nominated|Q179673",
-      "recipients": [
-        {
-          "imdbID": "nm0353893",
-          "name": "Don Hahn",
-          "wikidataID": "Q1072843"
-        }
-      ],
-      "title": "Q179673",
-      "wikidataID": "Q179673",
-      "won": false,
-      "work": {
-        "kind": "movie",
-        "movieID": 10020
-      },
       "year": 1992
     },
     {
@@ -307252,7 +307379,7 @@
       "family": "academy",
       "imdbID": "tt30144839",
       "key": "academy|Q277751|2026|nominated|Q117085614",
-      "title": "Q117085614",
+      "title": "One Battle After Another",
       "wikidataID": "Q117085614",
       "won": false,
       "work": {
@@ -317490,28 +317617,6 @@
       "category": "Best Production Design",
       "categoryID": "Q277751",
       "family": "academy",
-      "imdbID": "tt0096438",
-      "key": "academy|Q277751|1989|nominated|Q379873",
-      "recipients": [
-        {
-          "imdbID": "nm0398184",
-          "name": "Peter Howitt",
-          "wikidataID": "Q7174758"
-        }
-      ],
-      "title": "Q379873",
-      "wikidataID": "Q379873",
-      "won": false,
-      "work": {
-        "kind": "movie",
-        "movieID": 856
-      },
-      "year": 1989
-    },
-    {
-      "category": "Best Production Design",
-      "categoryID": "Q277751",
-      "family": "academy",
       "key": "academy|Q277751|1989|nominated|Q979511",
       "title": "Stuart Craig",
       "wikidataID": "Q979511",
@@ -317552,6 +317657,28 @@
       "work": {
         "kind": "movie",
         "movieID": 28176
+      },
+      "year": 1989
+    },
+    {
+      "category": "Best Production Design",
+      "categoryID": "Q277751",
+      "family": "academy",
+      "imdbID": "tt0096438",
+      "key": "academy|Q277751|1989|nominated|Q379873",
+      "recipients": [
+        {
+          "imdbID": "nm0398184",
+          "name": "Peter Howitt",
+          "wikidataID": "Q7174758"
+        }
+      ],
+      "title": "Who Framed Roger Rabbit",
+      "wikidataID": "Q379873",
+      "won": false,
+      "work": {
+        "kind": "movie",
+        "movieID": 856
       },
       "year": 1989
     },
@@ -324455,6 +324582,38 @@
       "category": "Best Production Design",
       "categoryID": "Q277751",
       "family": "academy",
+      "imdbID": "tt0062622",
+      "key": "academy|Q277751|1969|nominated|Q103474",
+      "recipients": [
+        {
+          "imdbID": "nm0557650",
+          "name": "Anthony Masters",
+          "wikidataID": "Q2856360"
+        },
+        {
+          "imdbID": "nm0033658",
+          "name": "Ernest Archer",
+          "wikidataID": "Q1356204"
+        },
+        {
+          "imdbID": "nm0486127",
+          "name": "Harry Lange",
+          "wikidataID": "Q2712912"
+        }
+      ],
+      "title": "2001: A Space Odyssey",
+      "wikidataID": "Q103474",
+      "won": false,
+      "work": {
+        "kind": "movie",
+        "movieID": 62
+      },
+      "year": 1969
+    },
+    {
+      "category": "Best Production Design",
+      "categoryID": "Q277751",
+      "family": "academy",
       "key": "academy|Q277751|1969|nominated|Q2856360",
       "title": "Anthony Masters",
       "wikidataID": "Q2856360",
@@ -324662,38 +324821,6 @@
       "work": {
         "kind": "movie",
         "movieID": 17917
-      },
-      "year": 1969
-    },
-    {
-      "category": "Best Production Design",
-      "categoryID": "Q277751",
-      "family": "academy",
-      "imdbID": "tt0062622",
-      "key": "academy|Q277751|1969|nominated|Q103474",
-      "recipients": [
-        {
-          "imdbID": "nm0557650",
-          "name": "Anthony Masters",
-          "wikidataID": "Q2856360"
-        },
-        {
-          "imdbID": "nm0033658",
-          "name": "Ernest Archer",
-          "wikidataID": "Q1356204"
-        },
-        {
-          "imdbID": "nm0486127",
-          "name": "Harry Lange",
-          "wikidataID": "Q2712912"
-        }
-      ],
-      "title": "Q103474",
-      "wikidataID": "Q103474",
-      "won": false,
-      "work": {
-        "kind": "movie",
-        "movieID": 62
       },
       "year": 1969
     },
@@ -335932,6 +336059,21 @@
       "category": "Best Sound",
       "categoryID": "Q830079",
       "family": "academy",
+      "imdbID": "tt30144839",
+      "key": "academy|Q830079|2026|nominated|Q117085614",
+      "title": "One Battle After Another",
+      "wikidataID": "Q117085614",
+      "won": false,
+      "work": {
+        "kind": "movie",
+        "movieID": 1054867
+      },
+      "year": 2026
+    },
+    {
+      "category": "Best Sound",
+      "categoryID": "Q830079",
+      "family": "academy",
       "imdbID": "tt16311594",
       "key": "academy|Q830079|2026|won|Q114246242",
       "recipients": [
@@ -335946,21 +336088,6 @@
       "work": {
         "kind": "movie",
         "movieID": 911430
-      },
-      "year": 2026
-    },
-    {
-      "category": "Best Sound",
-      "categoryID": "Q830079",
-      "family": "academy",
-      "imdbID": "tt30144839",
-      "key": "academy|Q830079|2026|nominated|Q117085614",
-      "title": "Q117085614",
-      "wikidataID": "Q117085614",
-      "won": false,
-      "work": {
-        "kind": "movie",
-        "movieID": 1054867
       },
       "year": 2026
     },
@@ -338116,6 +338243,16 @@
       "category": "Best Sound",
       "categoryID": "Q830079",
       "family": "academy",
+      "key": "academy|Q830079|2021|nominated|Q1297272",
+      "title": "Ren Klyce",
+      "wikidataID": "Q1297272",
+      "won": false,
+      "year": 2021
+    },
+    {
+      "category": "Best Sound",
+      "categoryID": "Q830079",
+      "family": "academy",
       "imdbID": "tt2948372",
       "key": "academy|Q830079|2021|nominated|Q64744044",
       "recipients": [
@@ -338135,23 +338272,13 @@
           "wikidataID": "Q1297272"
         }
       ],
-      "title": "Q64744044",
+      "title": "Soul",
       "wikidataID": "Q64744044",
       "won": false,
       "work": {
         "kind": "movie",
         "movieID": 508442
       },
-      "year": 2021
-    },
-    {
-      "category": "Best Sound",
-      "categoryID": "Q830079",
-      "family": "academy",
-      "key": "academy|Q830079|2021|nominated|Q1297272",
-      "title": "Ren Klyce",
-      "wikidataID": "Q1297272",
-      "won": false,
       "year": 2021
     },
     {
@@ -342074,38 +342201,6 @@
       "category": "Best Sound",
       "categoryID": "Q830079",
       "family": "academy",
-      "imdbID": "tt1055369",
-      "key": "academy|Q830079|2010|nominated|Q191100",
-      "recipients": [
-        {
-          "imdbID": "nm0838707",
-          "name": "Gary Summers",
-          "wikidataID": "Q1494959"
-        },
-        {
-          "imdbID": "nm0666215",
-          "name": "Geoffrey Patterson",
-          "wikidataID": "Q5534817"
-        },
-        {
-          "imdbID": "nm0751169",
-          "name": "Greg P. Russell",
-          "wikidataID": "Q1305465"
-        }
-      ],
-      "title": "Q191100",
-      "wikidataID": "Q191100",
-      "won": false,
-      "work": {
-        "kind": "movie",
-        "movieID": 8373
-      },
-      "year": 2010
-    },
-    {
-      "category": "Best Sound",
-      "categoryID": "Q830079",
-      "family": "academy",
       "imdbID": "tt0499549",
       "key": "academy|Q830079|2010|nominated|Q24871",
       "recipients": [
@@ -342199,6 +342294,38 @@
       "title": "Tony Lamberti",
       "wikidataID": "Q7822754",
       "won": false,
+      "year": 2010
+    },
+    {
+      "category": "Best Sound",
+      "categoryID": "Q830079",
+      "family": "academy",
+      "imdbID": "tt1055369",
+      "key": "academy|Q830079|2010|nominated|Q191100",
+      "recipients": [
+        {
+          "imdbID": "nm0838707",
+          "name": "Gary Summers",
+          "wikidataID": "Q1494959"
+        },
+        {
+          "imdbID": "nm0666215",
+          "name": "Geoffrey Patterson",
+          "wikidataID": "Q5534817"
+        },
+        {
+          "imdbID": "nm0751169",
+          "name": "Greg P. Russell",
+          "wikidataID": "Q1305465"
+        }
+      ],
+      "title": "Transformers: Revenge of the Fallen",
+      "wikidataID": "Q191100",
+      "won": false,
+      "work": {
+        "kind": "movie",
+        "movieID": 8373
+      },
       "year": 2010
     },
     {
@@ -349209,6 +349336,43 @@
       "category": "Best Sound",
       "categoryID": "Q830079",
       "family": "academy",
+      "imdbID": "tt0101414",
+      "key": "academy|Q830079|1992|nominated|Q179673",
+      "recipients": [
+        {
+          "imdbID": "nm0399812",
+          "name": "David J. Hudson",
+          "wikidataID": "Q5235439"
+        },
+        {
+          "imdbID": "nm0437301",
+          "name": "Doc Kane",
+          "wikidataID": "Q5287071"
+        },
+        {
+          "imdbID": "nm0582467",
+          "name": "Mel Metcalfe",
+          "wikidataID": "Q1918900"
+        },
+        {
+          "imdbID": "nm0692310",
+          "name": "Terry Porter",
+          "wikidataID": "Q7704924"
+        }
+      ],
+      "title": "Beauty and the Beast",
+      "wikidataID": "Q179673",
+      "won": false,
+      "work": {
+        "kind": "movie",
+        "movieID": 10020
+      },
+      "year": 1992
+    },
+    {
+      "category": "Best Sound",
+      "categoryID": "Q830079",
+      "family": "academy",
       "key": "academy|Q830079|1992|nominated|Q1086864",
       "title": "Chris Newman",
       "wikidataID": "Q1086864",
@@ -349406,43 +349570,6 @@
       "work": {
         "kind": "movie",
         "movieID": 280
-      },
-      "year": 1992
-    },
-    {
-      "category": "Best Sound",
-      "categoryID": "Q830079",
-      "family": "academy",
-      "imdbID": "tt0101414",
-      "key": "academy|Q830079|1992|nominated|Q179673",
-      "recipients": [
-        {
-          "imdbID": "nm0399812",
-          "name": "David J. Hudson",
-          "wikidataID": "Q5235439"
-        },
-        {
-          "imdbID": "nm0437301",
-          "name": "Doc Kane",
-          "wikidataID": "Q5287071"
-        },
-        {
-          "imdbID": "nm0582467",
-          "name": "Mel Metcalfe",
-          "wikidataID": "Q1918900"
-        },
-        {
-          "imdbID": "nm0692310",
-          "name": "Terry Porter",
-          "wikidataID": "Q7704924"
-        }
-      ],
-      "title": "Q179673",
-      "wikidataID": "Q179673",
-      "won": false,
-      "work": {
-        "kind": "movie",
-        "movieID": 10020
       },
       "year": 1992
     },
@@ -350803,43 +350930,6 @@
       "category": "Best Sound",
       "categoryID": "Q830079",
       "family": "academy",
-      "imdbID": "tt0096438",
-      "key": "academy|Q830079|1989|nominated|Q379873",
-      "recipients": [
-        {
-          "imdbID": "nm0226564",
-          "name": "Don Digirolamo",
-          "wikidataID": "Q5292521"
-        },
-        {
-          "imdbID": "nm0101815",
-          "name": "John Boyd",
-          "wikidataID": "Q16200124"
-        },
-        {
-          "imdbID": "nm0461702",
-          "name": "Robert Knudson",
-          "wikidataID": "Q1418234"
-        },
-        {
-          "imdbID": "nm0003360",
-          "name": "Tony Dawe",
-          "wikidataID": "Q7822183"
-        }
-      ],
-      "title": "Q379873",
-      "wikidataID": "Q379873",
-      "won": false,
-      "work": {
-        "kind": "movie",
-        "movieID": 856
-      },
-      "year": 1989
-    },
-    {
-      "category": "Best Sound",
-      "categoryID": "Q830079",
-      "family": "academy",
       "imdbID": "tt0095647",
       "key": "academy|Q830079|1989|nominated|Q918367",
       "recipients": [
@@ -350941,6 +351031,43 @@
       "title": "Vern Poore",
       "wikidataID": "Q7921878",
       "won": true,
+      "year": 1989
+    },
+    {
+      "category": "Best Sound",
+      "categoryID": "Q830079",
+      "family": "academy",
+      "imdbID": "tt0096438",
+      "key": "academy|Q830079|1989|nominated|Q379873",
+      "recipients": [
+        {
+          "imdbID": "nm0226564",
+          "name": "Don Digirolamo",
+          "wikidataID": "Q5292521"
+        },
+        {
+          "imdbID": "nm0101815",
+          "name": "John Boyd",
+          "wikidataID": "Q16200124"
+        },
+        {
+          "imdbID": "nm0461702",
+          "name": "Robert Knudson",
+          "wikidataID": "Q1418234"
+        },
+        {
+          "imdbID": "nm0003360",
+          "name": "Tony Dawe",
+          "wikidataID": "Q7822183"
+        }
+      ],
+      "title": "Who Framed Roger Rabbit",
+      "wikidataID": "Q379873",
+      "won": false,
+      "work": {
+        "kind": "movie",
+        "movieID": 856
+      },
       "year": 1989
     },
     {
@@ -354498,6 +354625,43 @@
       "category": "Best Sound",
       "categoryID": "Q830079",
       "family": "academy",
+      "imdbID": "tt0078723",
+      "key": "academy|Q830079|1980|nominated|Q207482",
+      "recipients": [
+        {
+          "imdbID": "nm0532013",
+          "name": "Don MacDougall",
+          "wikidataID": "Q5293041"
+        },
+        {
+          "imdbID": "nm0134481",
+          "name": "Gene Cantamessa",
+          "wikidataID": "Q957361"
+        },
+        {
+          "imdbID": "nm0321915",
+          "name": "Robert Glass",
+          "wikidataID": "Q7344802"
+        },
+        {
+          "imdbID": "nm0461702",
+          "name": "Robert Knudson",
+          "wikidataID": "Q1418234"
+        }
+      ],
+      "title": "1941",
+      "wikidataID": "Q207482",
+      "won": false,
+      "work": {
+        "kind": "movie",
+        "movieID": 11519
+      },
+      "year": 1980
+    },
+    {
+      "category": "Best Sound",
+      "categoryID": "Q830079",
+      "family": "academy",
       "key": "academy|Q830079|1980|nominated|Q302535",
       "title": "Aaron Rochin",
       "wikidataID": "Q302535",
@@ -354762,43 +354926,6 @@
       "work": {
         "kind": "movie",
         "movieID": 28
-      },
-      "year": 1980
-    },
-    {
-      "category": "Best Sound",
-      "categoryID": "Q830079",
-      "family": "academy",
-      "imdbID": "tt0078723",
-      "key": "academy|Q830079|1980|nominated|Q207482",
-      "recipients": [
-        {
-          "imdbID": "nm0532013",
-          "name": "Don MacDougall",
-          "wikidataID": "Q5293041"
-        },
-        {
-          "imdbID": "nm0134481",
-          "name": "Gene Cantamessa",
-          "wikidataID": "Q957361"
-        },
-        {
-          "imdbID": "nm0321915",
-          "name": "Robert Glass",
-          "wikidataID": "Q7344802"
-        },
-        {
-          "imdbID": "nm0461702",
-          "name": "Robert Knudson",
-          "wikidataID": "Q1418234"
-        }
-      ],
-      "title": "Q207482",
-      "wikidataID": "Q207482",
-      "won": false,
-      "work": {
-        "kind": "movie",
-        "movieID": 11519
       },
       "year": 1980
     },
@@ -369432,33 +369559,6 @@
       "category": "Best Sound Editing",
       "categoryID": "Q488645",
       "family": "academy",
-      "imdbID": "tt0371746",
-      "key": "academy|Q488645|2009|nominated|Q192724",
-      "recipients": [
-        {
-          "imdbID": "nm0102110",
-          "name": "Christopher Boyes",
-          "wikidataID": "Q541621"
-        },
-        {
-          "imdbID": "nm0262361",
-          "name": "Frank E. Eulner",
-          "wikidataID": "Q16195051"
-        }
-      ],
-      "title": "Iron Man",
-      "wikidataID": "Q192724",
-      "won": false,
-      "work": {
-        "kind": "movie",
-        "movieID": 1726
-      },
-      "year": 2009
-    },
-    {
-      "category": "Best Sound Editing",
-      "categoryID": "Q488645",
-      "family": "academy",
       "key": "academy|Q488645|2009|nominated|Q459532",
       "title": "Matthew Wood",
       "wikidataID": "Q459532",
@@ -369560,6 +369660,33 @@
       "work": {
         "kind": "movie",
         "movieID": 155
+      },
+      "year": 2009
+    },
+    {
+      "category": "Best Sound Editing",
+      "categoryID": "Q488645",
+      "family": "academy",
+      "imdbID": "tt0371746",
+      "key": "academy|Q488645|2009|nominated|Q192724",
+      "recipients": [
+        {
+          "imdbID": "nm0102110",
+          "name": "Christopher Boyes",
+          "wikidataID": "Q541621"
+        },
+        {
+          "imdbID": "nm0262361",
+          "name": "Frank E. Eulner",
+          "wikidataID": "Q16195051"
+        }
+      ],
+      "title": "Q192724",
+      "wikidataID": "Q192724",
+      "won": false,
+      "work": {
+        "kind": "movie",
+        "movieID": 1726
       },
       "year": 2009
     },
@@ -372558,60 +372685,6 @@
       "category": "Best Sound Editing",
       "categoryID": "Q488645",
       "family": "academy",
-      "imdbID": "tt0096438",
-      "key": "academy|Q488645|1989|nominated|Q379873",
-      "recipients": [
-        {
-          "imdbID": "nm0132287",
-          "name": "Charles L. Campbell",
-          "wikidataID": "Q1065205"
-        },
-        {
-          "imdbID": "nm0249068",
-          "name": "Louis Edemann",
-          "wikidataID": "Q1687065"
-        }
-      ],
-      "title": "Q379873",
-      "wikidataID": "Q379873",
-      "won": false,
-      "work": {
-        "kind": "movie",
-        "movieID": 856
-      },
-      "year": 1989
-    },
-    {
-      "category": "Best Sound Editing",
-      "categoryID": "Q488645",
-      "family": "academy",
-      "imdbID": "tt0096438",
-      "key": "academy|Q488645|1989|won|Q379873",
-      "recipients": [
-        {
-          "imdbID": "nm0132287",
-          "name": "Charles L. Campbell",
-          "wikidataID": "Q1065205"
-        },
-        {
-          "imdbID": "nm0249068",
-          "name": "Louis Edemann",
-          "wikidataID": "Q1687065"
-        }
-      ],
-      "title": "Q379873",
-      "wikidataID": "Q379873",
-      "won": true,
-      "work": {
-        "kind": "movie",
-        "movieID": 856
-      },
-      "year": 1989
-    },
-    {
-      "category": "Best Sound Editing",
-      "categoryID": "Q488645",
-      "family": "academy",
       "imdbID": "tt0096446",
       "key": "academy|Q488645|1989|nominated|Q515931",
       "recipients": [
@@ -372663,6 +372736,60 @@
       "title": "Stephen Hunter Flick",
       "wikidataID": "Q16198562",
       "won": false,
+      "year": 1989
+    },
+    {
+      "category": "Best Sound Editing",
+      "categoryID": "Q488645",
+      "family": "academy",
+      "imdbID": "tt0096438",
+      "key": "academy|Q488645|1989|nominated|Q379873",
+      "recipients": [
+        {
+          "imdbID": "nm0132287",
+          "name": "Charles L. Campbell",
+          "wikidataID": "Q1065205"
+        },
+        {
+          "imdbID": "nm0249068",
+          "name": "Louis Edemann",
+          "wikidataID": "Q1687065"
+        }
+      ],
+      "title": "Who Framed Roger Rabbit",
+      "wikidataID": "Q379873",
+      "won": false,
+      "work": {
+        "kind": "movie",
+        "movieID": 856
+      },
+      "year": 1989
+    },
+    {
+      "category": "Best Sound Editing",
+      "categoryID": "Q488645",
+      "family": "academy",
+      "imdbID": "tt0096438",
+      "key": "academy|Q488645|1989|won|Q379873",
+      "recipients": [
+        {
+          "imdbID": "nm0132287",
+          "name": "Charles L. Campbell",
+          "wikidataID": "Q1065205"
+        },
+        {
+          "imdbID": "nm0249068",
+          "name": "Louis Edemann",
+          "wikidataID": "Q1687065"
+        }
+      ],
+      "title": "Who Framed Roger Rabbit",
+      "wikidataID": "Q379873",
+      "won": true,
+      "work": {
+        "kind": "movie",
+        "movieID": 856
+      },
       "year": 1989
     },
     {
@@ -384778,7 +384905,7 @@
       "family": "academy",
       "imdbID": "tt30144839",
       "key": "academy|Q106291|2026|nominated|Q117085614",
-      "title": "Q117085614",
+      "title": "One Battle After Another",
       "wikidataID": "Q117085614",
       "won": false,
       "work": {
@@ -384800,7 +384927,7 @@
           "wikidataID": "Q44221"
         }
       ],
-      "title": "Q117085614",
+      "title": "One Battle After Another",
       "wikidataID": "Q117085614",
       "won": true,
       "work": {
@@ -389580,8 +389707,18 @@
       "category": "Best Supporting Actor",
       "categoryID": "Q106291",
       "family": "academy",
+      "key": "academy|Q106291|2000|nominated|Q483148",
+      "title": "Michael Clarke Duncan",
+      "wikidataID": "Q483148",
+      "won": false,
+      "year": 2000
+    },
+    {
+      "category": "Best Supporting Actor",
+      "categoryID": "Q106291",
+      "family": "academy",
       "key": "academy|Q106291|2000|nominated|Q123351",
-      "title": "Michael Caine",
+      "title": "Q123351",
       "wikidataID": "Q123351",
       "won": false,
       "year": 2000
@@ -389591,19 +389728,9 @@
       "categoryID": "Q106291",
       "family": "academy",
       "key": "academy|Q106291|2000|won|Q123351",
-      "title": "Michael Caine",
+      "title": "Q123351",
       "wikidataID": "Q123351",
       "won": true,
-      "year": 2000
-    },
-    {
-      "category": "Best Supporting Actor",
-      "categoryID": "Q106291",
-      "family": "academy",
-      "key": "academy|Q106291|2000|nominated|Q483148",
-      "title": "Michael Clarke Duncan",
-      "wikidataID": "Q483148",
-      "won": false,
       "year": 2000
     },
     {
@@ -389656,13 +389783,6 @@
       "family": "academy",
       "imdbID": "tt0124315",
       "key": "academy|Q106291|2000|nominated|Q648977",
-      "recipients": [
-        {
-          "imdbID": "nm0000323",
-          "name": "Michael Caine",
-          "wikidataID": "Q123351"
-        }
-      ],
       "title": "The Cider House Rules",
       "wikidataID": "Q648977",
       "won": false,
@@ -389678,13 +389798,6 @@
       "family": "academy",
       "imdbID": "tt0124315",
       "key": "academy|Q106291|2000|won|Q648977",
-      "recipients": [
-        {
-          "imdbID": "nm0000323",
-          "name": "Michael Caine",
-          "wikidataID": "Q123351"
-        }
-      ],
       "title": "The Cider House Rules",
       "wikidataID": "Q648977",
       "won": true,
@@ -392039,7 +392152,7 @@
       "categoryID": "Q106291",
       "family": "academy",
       "key": "academy|Q106291|1987|nominated|Q123351",
-      "title": "Michael Caine",
+      "title": "Q123351",
       "wikidataID": "Q123351",
       "won": false,
       "year": 1987
@@ -392049,7 +392162,7 @@
       "categoryID": "Q106291",
       "family": "academy",
       "key": "academy|Q106291|1987|won|Q123351",
-      "title": "Michael Caine",
+      "title": "Q123351",
       "wikidataID": "Q123351",
       "won": true,
       "year": 1987
@@ -392109,13 +392222,6 @@
       "family": "academy",
       "imdbID": "tt0091167",
       "key": "academy|Q106291|1987|nominated|Q845057",
-      "recipients": [
-        {
-          "imdbID": "nm0000323",
-          "name": "Michael Caine",
-          "wikidataID": "Q123351"
-        }
-      ],
       "title": "Q845057",
       "wikidataID": "Q845057",
       "won": false,
@@ -392131,13 +392237,6 @@
       "family": "academy",
       "imdbID": "tt0091167",
       "key": "academy|Q106291|1987|won|Q845057",
-      "recipients": [
-        {
-          "imdbID": "nm0000323",
-          "name": "Michael Caine",
-          "wikidataID": "Q123351"
-        }
-      ],
       "title": "Q845057",
       "wikidataID": "Q845057",
       "won": true,
@@ -401470,7 +401569,7 @@
       "family": "academy",
       "imdbID": "tt30144839",
       "key": "academy|Q106301|2026|nominated|Q117085614",
-      "title": "Q117085614",
+      "title": "One Battle After Another",
       "wikidataID": "Q117085614",
       "won": false,
       "work": {
@@ -411679,6 +411778,13 @@
       "family": "academy",
       "imdbID": "tt0064117",
       "key": "academy|Q106301|1970|nominated|Q467262",
+      "recipients": [
+        {
+          "imdbID": "nm0000443",
+          "name": "Goldie Hawn",
+          "wikidataID": "Q188459"
+        }
+      ],
       "title": "Cactus Flower",
       "wikidataID": "Q467262",
       "won": false,
@@ -411694,6 +411800,13 @@
       "family": "academy",
       "imdbID": "tt0064117",
       "key": "academy|Q106301|1970|won|Q467262",
+      "recipients": [
+        {
+          "imdbID": "nm0000443",
+          "name": "Goldie Hawn",
+          "wikidataID": "Q188459"
+        }
+      ],
       "title": "Cactus Flower",
       "wikidataID": "Q467262",
       "won": true,
@@ -411721,6 +411834,26 @@
       "title": "Dyan Cannon",
       "wikidataID": "Q236688",
       "won": false,
+      "year": 1970
+    },
+    {
+      "category": "Best Supporting Actress",
+      "categoryID": "Q106301",
+      "family": "academy",
+      "key": "academy|Q106301|1970|nominated|Q188459",
+      "title": "Goldie Hawn",
+      "wikidataID": "Q188459",
+      "won": false,
+      "year": 1970
+    },
+    {
+      "category": "Best Supporting Actress",
+      "categoryID": "Q106301",
+      "family": "academy",
+      "key": "academy|Q106301|1970|won|Q188459",
+      "title": "Goldie Hawn",
+      "wikidataID": "Q188459",
+      "won": true,
       "year": 1970
     },
     {
@@ -411765,26 +411898,6 @@
         "kind": "movie",
         "movieID": 3116
       },
-      "year": 1970
-    },
-    {
-      "category": "Best Supporting Actress",
-      "categoryID": "Q106301",
-      "family": "academy",
-      "key": "academy|Q106301|1970|nominated|Q188459",
-      "title": "Q188459",
-      "wikidataID": "Q188459",
-      "won": false,
-      "year": 1970
-    },
-    {
-      "category": "Best Supporting Actress",
-      "categoryID": "Q106301",
-      "family": "academy",
-      "key": "academy|Q106301|1970|won|Q188459",
-      "title": "Q188459",
-      "wikidataID": "Q188459",
-      "won": true,
       "year": 1970
     },
     {
@@ -418185,10 +418298,6 @@
           "imdbID": "nm2133637",
           "name": "Stephen James",
           "wikidataID": "Q132200509"
-        },
-        {
-          "name": "Stephen James",
-          "wikidataID": "Q7609461"
         }
       ],
       "title": "Q109228991",
@@ -418274,16 +418383,6 @@
       "key": "academy|Q393686|2025|won|Q132200509",
       "title": "Stephen James",
       "wikidataID": "Q132200509",
-      "won": true,
-      "year": 2025
-    },
-    {
-      "category": "Best Visual Effects",
-      "categoryID": "Q393686",
-      "family": "academy",
-      "key": "academy|Q393686|2025|won|Q7609461",
-      "title": "Stephen James",
-      "wikidataID": "Q7609461",
       "won": true,
       "year": 2025
     },
@@ -424792,43 +424891,6 @@
       "category": "Best Visual Effects",
       "categoryID": "Q393686",
       "family": "academy",
-      "imdbID": "tt0371746",
-      "key": "academy|Q393686|2009|nominated|Q192724",
-      "recipients": [
-        {
-          "imdbID": "nm0811240",
-          "name": "Ben Snow",
-          "wikidataID": "Q816595"
-        },
-        {
-          "imdbID": "nm0837203",
-          "name": "Dan Sudick",
-          "wikidataID": "Q2673310"
-        },
-        {
-          "imdbID": "nm0625471",
-          "name": "John Nelson",
-          "wikidataID": "Q1444685"
-        },
-        {
-          "imdbID": "nm0536752",
-          "name": "Shane Mahan",
-          "wikidataID": "Q3915713"
-        }
-      ],
-      "title": "Iron Man",
-      "wikidataID": "Q192724",
-      "won": false,
-      "work": {
-        "kind": "movie",
-        "movieID": 1726
-      },
-      "year": 2009
-    },
-    {
-      "category": "Best Visual Effects",
-      "categoryID": "Q393686",
-      "family": "academy",
       "key": "academy|Q393686|2009|nominated|Q1444685",
       "title": "John Nelson",
       "wikidataID": "Q1444685",
@@ -424963,6 +425025,43 @@
       "work": {
         "kind": "movie",
         "movieID": 4922
+      },
+      "year": 2009
+    },
+    {
+      "category": "Best Visual Effects",
+      "categoryID": "Q393686",
+      "family": "academy",
+      "imdbID": "tt0371746",
+      "key": "academy|Q393686|2009|nominated|Q192724",
+      "recipients": [
+        {
+          "imdbID": "nm0811240",
+          "name": "Ben Snow",
+          "wikidataID": "Q816595"
+        },
+        {
+          "imdbID": "nm0837203",
+          "name": "Dan Sudick",
+          "wikidataID": "Q2673310"
+        },
+        {
+          "imdbID": "nm0625471",
+          "name": "John Nelson",
+          "wikidataID": "Q1444685"
+        },
+        {
+          "imdbID": "nm0536752",
+          "name": "Shane Mahan",
+          "wikidataID": "Q3915713"
+        }
+      ],
+      "title": "Q192724",
+      "wikidataID": "Q192724",
+      "won": false,
+      "work": {
+        "kind": "movie",
+        "movieID": 1726
       },
       "year": 2009
     },
@@ -429389,11 +429488,6 @@
           "imdbID": "nm0864138",
           "name": "Phil Tippett",
           "wikidataID": "Q1935109"
-        },
-        {
-          "imdbID": "nm0935644",
-          "name": "Stan Winston",
-          "wikidataID": "Q320211"
         }
       ],
       "title": "Q167726",
@@ -429477,16 +429571,6 @@
         "kind": "movie",
         "movieID": 9479
       },
-      "year": 1994
-    },
-    {
-      "category": "Best Visual Effects",
-      "categoryID": "Q393686",
-      "family": "academy",
-      "key": "academy|Q393686|1994|nominated|Q320211",
-      "title": "Stan Winston",
-      "wikidataID": "Q320211",
-      "won": false,
       "year": 1994
     },
     {
@@ -430529,80 +430613,6 @@
       "category": "Best Visual Effects",
       "categoryID": "Q393686",
       "family": "academy",
-      "imdbID": "tt0096438",
-      "key": "academy|Q393686|1989|nominated|Q379873",
-      "recipients": [
-        {
-          "imdbID": "nm0428000",
-          "name": "Edward Jones",
-          "wikidataID": "Q17292449"
-        },
-        {
-          "imdbID": "nm0316672",
-          "name": "George Gibbs",
-          "wikidataID": "Q15811832"
-        },
-        {
-          "imdbID": "nm0707822",
-          "name": "Ken Ralston",
-          "wikidataID": "Q8728"
-        },
-        {
-          "imdbID": "nm0931530",
-          "name": "Richard Williams",
-          "wikidataID": "Q1999598"
-        }
-      ],
-      "title": "Q379873",
-      "wikidataID": "Q379873",
-      "won": false,
-      "work": {
-        "kind": "movie",
-        "movieID": 856
-      },
-      "year": 1989
-    },
-    {
-      "category": "Best Visual Effects",
-      "categoryID": "Q393686",
-      "family": "academy",
-      "imdbID": "tt0096438",
-      "key": "academy|Q393686|1989|won|Q379873",
-      "recipients": [
-        {
-          "imdbID": "nm0428000",
-          "name": "Edward Jones",
-          "wikidataID": "Q17292449"
-        },
-        {
-          "imdbID": "nm0316672",
-          "name": "George Gibbs",
-          "wikidataID": "Q15811832"
-        },
-        {
-          "imdbID": "nm0707822",
-          "name": "Ken Ralston",
-          "wikidataID": "Q8728"
-        },
-        {
-          "imdbID": "nm0931530",
-          "name": "Richard Williams",
-          "wikidataID": "Q1999598"
-        }
-      ],
-      "title": "Q379873",
-      "wikidataID": "Q379873",
-      "won": true,
-      "work": {
-        "kind": "movie",
-        "movieID": 856
-      },
-      "year": 1989
-    },
-    {
-      "category": "Best Visual Effects",
-      "categoryID": "Q393686",
-      "family": "academy",
       "imdbID": "tt0096446",
       "key": "academy|Q393686|1989|nominated|Q515931",
       "recipients": [
@@ -430674,6 +430684,80 @@
       "title": "Thaine Morris",
       "wikidataID": "Q22109579",
       "won": false,
+      "year": 1989
+    },
+    {
+      "category": "Best Visual Effects",
+      "categoryID": "Q393686",
+      "family": "academy",
+      "imdbID": "tt0096438",
+      "key": "academy|Q393686|1989|nominated|Q379873",
+      "recipients": [
+        {
+          "imdbID": "nm0428000",
+          "name": "Edward Jones",
+          "wikidataID": "Q17292449"
+        },
+        {
+          "imdbID": "nm0316672",
+          "name": "George Gibbs",
+          "wikidataID": "Q15811832"
+        },
+        {
+          "imdbID": "nm0707822",
+          "name": "Ken Ralston",
+          "wikidataID": "Q8728"
+        },
+        {
+          "imdbID": "nm0931530",
+          "name": "Richard Williams",
+          "wikidataID": "Q1999598"
+        }
+      ],
+      "title": "Who Framed Roger Rabbit",
+      "wikidataID": "Q379873",
+      "won": false,
+      "work": {
+        "kind": "movie",
+        "movieID": 856
+      },
+      "year": 1989
+    },
+    {
+      "category": "Best Visual Effects",
+      "categoryID": "Q393686",
+      "family": "academy",
+      "imdbID": "tt0096438",
+      "key": "academy|Q393686|1989|won|Q379873",
+      "recipients": [
+        {
+          "imdbID": "nm0428000",
+          "name": "Edward Jones",
+          "wikidataID": "Q17292449"
+        },
+        {
+          "imdbID": "nm0316672",
+          "name": "George Gibbs",
+          "wikidataID": "Q15811832"
+        },
+        {
+          "imdbID": "nm0707822",
+          "name": "Ken Ralston",
+          "wikidataID": "Q8728"
+        },
+        {
+          "imdbID": "nm0931530",
+          "name": "Richard Williams",
+          "wikidataID": "Q1999598"
+        }
+      ],
+      "title": "Who Framed Roger Rabbit",
+      "wikidataID": "Q379873",
+      "won": true,
+      "work": {
+        "kind": "movie",
+        "movieID": 856
+      },
       "year": 1989
     },
     {
@@ -431074,11 +431158,6 @@
           "wikidataID": "Q17292271"
         },
         {
-          "imdbID": "nm0935644",
-          "name": "Stan Winston",
-          "wikidataID": "Q320211"
-        },
-        {
           "imdbID": "nm0072659",
           "name": "Suzanne M. Benson",
           "wikidataID": "Q17292257"
@@ -431158,16 +431237,6 @@
       "title": "Robert Skotak",
       "wikidataID": "Q17292271",
       "won": true,
-      "year": 1987
-    },
-    {
-      "category": "Best Visual Effects",
-      "categoryID": "Q393686",
-      "family": "academy",
-      "key": "academy|Q393686|1987|nominated|Q320211",
-      "title": "Stan Winston",
-      "wikidataID": "Q320211",
-      "won": false,
       "year": 1987
     },
     {
@@ -432299,6 +432368,38 @@
       "category": "Best Visual Effects",
       "categoryID": "Q393686",
       "family": "academy",
+      "imdbID": "tt0078723",
+      "key": "academy|Q393686|1980|nominated|Q207482",
+      "recipients": [
+        {
+          "imdbID": "nm0283166",
+          "name": "A. D. Flowers",
+          "wikidataID": "Q278612"
+        },
+        {
+          "imdbID": "nm0420474",
+          "name": "Greg Jein",
+          "wikidataID": "Q5605776"
+        },
+        {
+          "imdbID": "nm0005710",
+          "name": "William A. Fraker",
+          "wikidataID": "Q489559"
+        }
+      ],
+      "title": "1941",
+      "wikidataID": "Q207482",
+      "won": false,
+      "work": {
+        "kind": "movie",
+        "movieID": 11519
+      },
+      "year": 1980
+    },
+    {
+      "category": "Best Visual Effects",
+      "categoryID": "Q393686",
+      "family": "academy",
       "key": "academy|Q393686|1980|nominated|Q278612",
       "title": "A. D. Flowers",
       "wikidataID": "Q278612",
@@ -432616,38 +432717,6 @@
       "work": {
         "kind": "movie",
         "movieID": 348
-      },
-      "year": 1980
-    },
-    {
-      "category": "Best Visual Effects",
-      "categoryID": "Q393686",
-      "family": "academy",
-      "imdbID": "tt0078723",
-      "key": "academy|Q393686|1980|nominated|Q207482",
-      "recipients": [
-        {
-          "imdbID": "nm0283166",
-          "name": "A. D. Flowers",
-          "wikidataID": "Q278612"
-        },
-        {
-          "imdbID": "nm0420474",
-          "name": "Greg Jein",
-          "wikidataID": "Q5605776"
-        },
-        {
-          "imdbID": "nm0005710",
-          "name": "William A. Fraker",
-          "wikidataID": "Q489559"
-        }
-      ],
-      "title": "Q207482",
-      "wikidataID": "Q207482",
-      "won": false,
-      "work": {
-        "kind": "movie",
-        "movieID": 11519
       },
       "year": 1980
     },
@@ -433490,6 +433559,28 @@
       "category": "Best Visual Effects",
       "categoryID": "Q393686",
       "family": "academy",
+      "imdbID": "tt0062622",
+      "key": "academy|Q393686|1969|won|Q103474",
+      "recipients": [
+        {
+          "imdbID": "nm0000040",
+          "name": "Stanley Kubrick",
+          "wikidataID": "Q2001"
+        }
+      ],
+      "title": "2001: A Space Odyssey",
+      "wikidataID": "Q103474",
+      "won": true,
+      "work": {
+        "kind": "movie",
+        "movieID": 62
+      },
+      "year": 1969
+    },
+    {
+      "category": "Best Visual Effects",
+      "categoryID": "Q393686",
+      "family": "academy",
       "key": "academy|Q393686|1969|nominated|Q22101697",
       "title": "Hal Millar",
       "wikidataID": "Q22101697",
@@ -433531,28 +433622,6 @@
       "title": "Joseph McMillan Johnson",
       "wikidataID": "Q951368",
       "won": false,
-      "year": 1969
-    },
-    {
-      "category": "Best Visual Effects",
-      "categoryID": "Q393686",
-      "family": "academy",
-      "imdbID": "tt0062622",
-      "key": "academy|Q393686|1969|won|Q103474",
-      "recipients": [
-        {
-          "imdbID": "nm0000040",
-          "name": "Stanley Kubrick",
-          "wikidataID": "Q2001"
-        }
-      ],
-      "title": "Q103474",
-      "wikidataID": "Q103474",
-      "won": true,
-      "work": {
-        "kind": "movie",
-        "movieID": 62
-      },
       "year": 1969
     },
     {
@@ -434520,16 +434589,6 @@
       "category": "Best Writing, Adapted Screenplay",
       "categoryID": "Q107258",
       "family": "academy",
-      "key": "academy|Q107258|2026|won|Q25132",
-      "title": "Paul Thomas Anderson",
-      "wikidataID": "Q25132",
-      "won": true,
-      "year": 2026
-    },
-    {
-      "category": "Best Writing, Adapted Screenplay",
-      "categoryID": "Q107258",
-      "family": "academy",
       "imdbID": "tt30144839",
       "key": "academy|Q107258|2026|won|Q117085614",
       "recipients": [
@@ -434539,13 +434598,23 @@
           "wikidataID": "Q25132"
         }
       ],
-      "title": "Q117085614",
+      "title": "One Battle After Another",
       "wikidataID": "Q117085614",
       "won": true,
       "work": {
         "kind": "movie",
         "movieID": 1054867
       },
+      "year": 2026
+    },
+    {
+      "category": "Best Writing, Adapted Screenplay",
+      "categoryID": "Q107258",
+      "family": "academy",
+      "key": "academy|Q107258|2026|won|Q25132",
+      "title": "Paul Thomas Anderson",
+      "wikidataID": "Q25132",
+      "won": true,
       "year": 2026
     },
     {
@@ -469791,6 +469860,33 @@
       "category": "Best Writing, Original Screenplay",
       "categoryID": "Q41417",
       "family": "academy",
+      "imdbID": "tt0062622",
+      "key": "academy|Q41417|1969|nominated|Q103474",
+      "recipients": [
+        {
+          "imdbID": "nm0002009",
+          "name": "Arthur C. Clarke",
+          "wikidataID": "Q47087"
+        },
+        {
+          "imdbID": "nm0000040",
+          "name": "Stanley Kubrick",
+          "wikidataID": "Q2001"
+        }
+      ],
+      "title": "2001: A Space Odyssey",
+      "wikidataID": "Q103474",
+      "won": false,
+      "work": {
+        "kind": "movie",
+        "movieID": 62
+      },
+      "year": 1969
+    },
+    {
+      "category": "Best Writing, Original Screenplay",
+      "categoryID": "Q41417",
+      "family": "academy",
       "key": "academy|Q41417|1969|nominated|Q47087",
       "title": "Arthur C. Clarke",
       "wikidataID": "Q47087",
@@ -469914,33 +470010,6 @@
       "title": "Peter Ustinov",
       "wikidataID": "Q55796",
       "won": false,
-      "year": 1969
-    },
-    {
-      "category": "Best Writing, Original Screenplay",
-      "categoryID": "Q41417",
-      "family": "academy",
-      "imdbID": "tt0062622",
-      "key": "academy|Q41417|1969|nominated|Q103474",
-      "recipients": [
-        {
-          "imdbID": "nm0002009",
-          "name": "Arthur C. Clarke",
-          "wikidataID": "Q47087"
-        },
-        {
-          "imdbID": "nm0000040",
-          "name": "Stanley Kubrick",
-          "wikidataID": "Q2001"
-        }
-      ],
-      "title": "Q103474",
-      "wikidataID": "Q103474",
-      "won": false,
-      "work": {
-        "kind": "movie",
-        "movieID": 62
-      },
       "year": 1969
     },
     {
@@ -479228,25 +479297,25 @@
       "category": "Special Achievement Academy Award",
       "categoryID": "Q2032630",
       "family": "academy",
-      "imdbID": "tt0096438",
-      "key": "academy|Q2032630|1989|won|Q379873",
-      "title": "Q379873",
-      "wikidataID": "Q379873",
+      "key": "academy|Q2032630|1989|won|Q1999598",
+      "title": "Richard Williams",
+      "wikidataID": "Q1999598",
       "won": true,
-      "work": {
-        "kind": "movie",
-        "movieID": 856
-      },
       "year": 1989
     },
     {
       "category": "Special Achievement Academy Award",
       "categoryID": "Q2032630",
       "family": "academy",
-      "key": "academy|Q2032630|1989|won|Q1999598",
-      "title": "Richard Williams",
-      "wikidataID": "Q1999598",
+      "imdbID": "tt0096438",
+      "key": "academy|Q2032630|1989|won|Q379873",
+      "title": "Who Framed Roger Rabbit",
+      "wikidataID": "Q379873",
       "won": true,
+      "work": {
+        "kind": "movie",
+        "movieID": 856
+      },
       "year": 1989
     },
     {
@@ -482957,7 +483026,7 @@
       "categoryID": "Q787148",
       "family": "bafta",
       "key": "bafta|Q787148|2000|won|Q123351",
-      "title": "Michael Caine",
+      "title": "Q123351",
       "wikidataID": "Q123351",
       "won": true,
       "year": 2000
@@ -484471,6 +484540,21 @@
       "category": "BAFTA's Children & Young People Award - Feature Film",
       "categoryID": "Q115325414",
       "family": "bafta",
+      "imdbID": "tt0366548",
+      "key": "bafta|Q115325414|2007|won|Q126800",
+      "title": "Happy Feet",
+      "wikidataID": "Q126800",
+      "won": true,
+      "work": {
+        "kind": "movie",
+        "movieID": 9836
+      },
+      "year": 2007
+    },
+    {
+      "category": "BAFTA's Children & Young People Award - Feature Film",
+      "categoryID": "Q115325414",
+      "family": "bafta",
       "imdbID": "tt0373889",
       "key": "bafta|Q115325414|2007|nominated|Q102235",
       "title": "Q102235",
@@ -484479,21 +484563,6 @@
       "work": {
         "kind": "movie",
         "movieID": 675
-      },
-      "year": 2007
-    },
-    {
-      "category": "BAFTA's Children & Young People Award - Feature Film",
-      "categoryID": "Q115325414",
-      "family": "bafta",
-      "imdbID": "tt0366548",
-      "key": "bafta|Q115325414|2007|won|Q126800",
-      "title": "Q126800",
-      "wikidataID": "Q126800",
-      "won": true,
-      "work": {
-        "kind": "movie",
-        "movieID": 9836
       },
       "year": 2007
     },
@@ -485275,6 +485344,36 @@
       "work": {
         "kind": "movie",
         "movieID": 82693
+      },
+      "year": 2013
+    },
+    {
+      "category": "Best Actor in a Leading Role",
+      "categoryID": "Q400007",
+      "family": "bafta",
+      "imdbID": "tt0443272",
+      "key": "bafta|Q400007|2013|nominated|Q32433",
+      "title": "Q32433",
+      "wikidataID": "Q32433",
+      "won": false,
+      "work": {
+        "kind": "movie",
+        "movieID": 72976
+      },
+      "year": 2013
+    },
+    {
+      "category": "Best Actor in a Leading Role",
+      "categoryID": "Q400007",
+      "family": "bafta",
+      "imdbID": "tt0443272",
+      "key": "bafta|Q400007|2013|won|Q32433",
+      "title": "Q32433",
+      "wikidataID": "Q32433",
+      "won": true,
+      "work": {
+        "kind": "movie",
+        "movieID": 72976
       },
       "year": 2013
     },
@@ -486758,13 +486857,6 @@
       "family": "bafta",
       "imdbID": "tt0085478",
       "key": "bafta|Q400007|1983|won|Q1753575",
-      "recipients": [
-        {
-          "imdbID": "nm0000323",
-          "name": "Michael Caine",
-          "wikidataID": "Q123351"
-        }
-      ],
       "title": "Educating Rita",
       "wikidataID": "Q1753575",
       "won": true,
@@ -486779,7 +486871,7 @@
       "categoryID": "Q400007",
       "family": "bafta",
       "key": "bafta|Q400007|1983|won|Q123351",
-      "title": "Michael Caine",
+      "title": "Q123351",
       "wikidataID": "Q123351",
       "won": true,
       "year": 1983
@@ -487835,7 +487927,7 @@
           "wikidataID": "Q44221"
         }
       ],
-      "title": "Q117085614",
+      "title": "One Battle After Another",
       "wikidataID": "Q117085614",
       "won": true,
       "work": {
@@ -488364,6 +488456,21 @@
       "category": "Best Actor in a Supporting Role",
       "categoryID": "Q548389",
       "family": "bafta",
+      "imdbID": "tt0443272",
+      "key": "bafta|Q548389|2013|nominated|Q32433",
+      "title": "Q32433",
+      "wikidataID": "Q32433",
+      "won": false,
+      "work": {
+        "kind": "movie",
+        "movieID": 72976
+      },
+      "year": 2013
+    },
+    {
+      "category": "Best Actor in a Supporting Role",
+      "categoryID": "Q548389",
+      "family": "bafta",
       "imdbID": "tt1074638",
       "key": "bafta|Q548389|2013|nominated|Q4941",
       "recipients": [
@@ -488524,6 +488631,21 @@
         "movieID": 155
       },
       "year": 2009
+    },
+    {
+      "category": "Best Actor in a Supporting Role",
+      "categoryID": "Q548389",
+      "family": "bafta",
+      "imdbID": "tt0472062",
+      "key": "bafta|Q548389|2008|nominated|Q273568",
+      "title": "Charlie Wilson's War",
+      "wikidataID": "Q273568",
+      "won": false,
+      "work": {
+        "kind": "movie",
+        "movieID": 6538
+      },
+      "year": 2008
     },
     {
       "category": "Best Actor in a Supporting Role",
@@ -494592,6 +494714,21 @@
       "category": "Best Actress in a Supporting Role",
       "categoryID": "Q787123",
       "family": "bafta",
+      "imdbID": "tt0443272",
+      "key": "bafta|Q787123|2013|nominated|Q32433",
+      "title": "Q32433",
+      "wikidataID": "Q32433",
+      "won": false,
+      "work": {
+        "kind": "movie",
+        "movieID": 72976
+      },
+      "year": 2013
+    },
+    {
+      "category": "Best Actress in a Supporting Role",
+      "categoryID": "Q787123",
+      "family": "bafta",
       "key": "bafta|Q787123|2012|won|Q229254",
       "title": "Octavia Spencer",
       "wikidataID": "Q229254",
@@ -496377,6 +496514,28 @@
       "category": "Best Adapted Screenplay",
       "categoryID": "Q739694",
       "family": "bafta",
+      "imdbID": "tt30144839",
+      "key": "bafta|Q739694|2026|won|Q117085614",
+      "recipients": [
+        {
+          "imdbID": "nm0000759",
+          "name": "Paul Thomas Anderson",
+          "wikidataID": "Q25132"
+        }
+      ],
+      "title": "One Battle After Another",
+      "wikidataID": "Q117085614",
+      "won": true,
+      "work": {
+        "kind": "movie",
+        "movieID": 1054867
+      },
+      "year": 2026
+    },
+    {
+      "category": "Best Adapted Screenplay",
+      "categoryID": "Q739694",
+      "family": "bafta",
       "key": "bafta|Q739694|2026|won|Q25132",
       "title": "Paul Thomas Anderson",
       "wikidataID": "Q25132",
@@ -496387,23 +496546,16 @@
       "category": "Best Adapted Screenplay",
       "categoryID": "Q739694",
       "family": "bafta",
-      "imdbID": "tt30144839",
-      "key": "bafta|Q739694|2026|won|Q117085614",
-      "recipients": [
-        {
-          "imdbID": "nm0000759",
-          "name": "Paul Thomas Anderson",
-          "wikidataID": "Q25132"
-        }
-      ],
-      "title": "Q117085614",
-      "wikidataID": "Q117085614",
-      "won": true,
+      "imdbID": "tt1160419",
+      "key": "bafta|Q739694|2022|nominated|Q60834962",
+      "title": "Q60834962",
+      "wikidataID": "Q60834962",
+      "won": false,
       "work": {
         "kind": "movie",
-        "movieID": 1054867
+        "movieID": 438631
       },
-      "year": 2026
+      "year": 2022
     },
     {
       "category": "Best Adapted Screenplay",
@@ -497995,6 +498147,21 @@
       "work": {
         "kind": "movie",
         "movieID": 814757
+      },
+      "year": 2023
+    },
+    {
+      "category": "Best British Film",
+      "categoryID": "Q2663714",
+      "family": "bafta",
+      "imdbID": "tt9288822",
+      "key": "bafta|Q2663714|2023|nominated|Q113331181",
+      "title": "The Wonder",
+      "wikidataID": "Q113331181",
+      "won": false,
+      "work": {
+        "kind": "movie",
+        "movieID": 823766
       },
       "year": 2023
     },
@@ -499973,6 +500140,21 @@
       "category": "Best Cinematography",
       "categoryID": "Q778870",
       "family": "bafta",
+      "imdbID": "tt15239678",
+      "key": "bafta|Q778870|2025|nominated|Q109228991",
+      "title": "Q109228991",
+      "wikidataID": "Q109228991",
+      "won": false,
+      "work": {
+        "kind": "movie",
+        "movieID": 693134
+      },
+      "year": 2025
+    },
+    {
+      "category": "Best Cinematography",
+      "categoryID": "Q778870",
+      "family": "bafta",
       "imdbID": "tt8999762",
       "key": "bafta|Q778870|2025|won|Q101112656",
       "recipients": [
@@ -500117,6 +500299,21 @@
       "categoryID": "Q778870",
       "family": "bafta",
       "imdbID": "tt1160419",
+      "key": "bafta|Q778870|2022|nominated|Q60834962",
+      "title": "Q60834962",
+      "wikidataID": "Q60834962",
+      "won": false,
+      "work": {
+        "kind": "movie",
+        "movieID": 438631
+      },
+      "year": 2022
+    },
+    {
+      "category": "Best Cinematography",
+      "categoryID": "Q778870",
+      "family": "bafta",
+      "imdbID": "tt1160419",
       "key": "bafta|Q778870|2022|won|Q60834962",
       "recipients": [
         {
@@ -500196,6 +500393,21 @@
       "title": "Roger Deakins",
       "wikidataID": "Q460277",
       "won": true,
+      "year": 2020
+    },
+    {
+      "category": "Best Cinematography",
+      "categoryID": "Q778870",
+      "family": "bafta",
+      "imdbID": "tt7984734",
+      "key": "bafta|Q778870|2020|nominated|Q55402791",
+      "title": "The Lighthouse",
+      "wikidataID": "Q55402791",
+      "won": false,
+      "work": {
+        "kind": "movie",
+        "movieID": 503919
+      },
       "year": 2020
     },
     {
@@ -500402,6 +500614,21 @@
       "work": {
         "kind": "movie",
         "movieID": 87827
+      },
+      "year": 2013
+    },
+    {
+      "category": "Best Cinematography",
+      "categoryID": "Q778870",
+      "family": "bafta",
+      "imdbID": "tt0443272",
+      "key": "bafta|Q778870|2013|nominated|Q32433",
+      "title": "Q32433",
+      "wikidataID": "Q32433",
+      "won": false,
+      "work": {
+        "kind": "movie",
+        "movieID": 72976
       },
       "year": 2013
     },
@@ -500894,6 +501121,21 @@
       "title": "Remi Adefarasin",
       "wikidataID": "Q1889725",
       "won": true,
+      "year": 1999
+    },
+    {
+      "category": "Best Cinematography",
+      "categoryID": "Q778870",
+      "family": "bafta",
+      "imdbID": "tt0120815",
+      "key": "bafta|Q778870|1999|nominated|Q165817",
+      "title": "Saving Private Ryan",
+      "wikidataID": "Q165817",
+      "won": false,
+      "work": {
+        "kind": "movie",
+        "movieID": 857
+      },
       "year": 1999
     },
     {
@@ -501913,16 +502155,6 @@
       "category": "Best Cinematography",
       "categoryID": "Q778870",
       "family": "bafta",
-      "key": "bafta|Q778870|1969|won|Q489951",
-      "title": "Geoffrey Unsworth",
-      "wikidataID": "Q489951",
-      "won": true,
-      "year": 1969
-    },
-    {
-      "category": "Best Cinematography",
-      "categoryID": "Q778870",
-      "family": "bafta",
       "imdbID": "tt0062622",
       "key": "bafta|Q778870|1969|won|Q103474",
       "recipients": [
@@ -501932,13 +502164,23 @@
           "wikidataID": "Q489951"
         }
       ],
-      "title": "Q103474",
+      "title": "2001: A Space Odyssey",
       "wikidataID": "Q103474",
       "won": true,
       "work": {
         "kind": "movie",
         "movieID": 62
       },
+      "year": 1969
+    },
+    {
+      "category": "Best Cinematography",
+      "categoryID": "Q778870",
+      "family": "bafta",
+      "key": "bafta|Q778870|1969|won|Q489951",
+      "title": "Geoffrey Unsworth",
+      "wikidataID": "Q489951",
+      "won": true,
       "year": 1969
     },
     {
@@ -502142,6 +502384,36 @@
       "wikidataID": "Q124056402",
       "won": true,
       "year": 2023
+    },
+    {
+      "category": "Best Costume Design",
+      "categoryID": "Q787104",
+      "family": "bafta",
+      "imdbID": "tt1160419",
+      "key": "bafta|Q787104|2022|nominated|Q60834962",
+      "title": "Q60834962",
+      "wikidataID": "Q60834962",
+      "won": false,
+      "work": {
+        "kind": "movie",
+        "movieID": 438631
+      },
+      "year": 2022
+    },
+    {
+      "category": "Best Costume Design",
+      "categoryID": "Q787104",
+      "family": "bafta",
+      "imdbID": "tt0443272",
+      "key": "bafta|Q787104|2013|nominated|Q32433",
+      "title": "Q32433",
+      "wikidataID": "Q32433",
+      "won": false,
+      "work": {
+        "kind": "movie",
+        "movieID": 72976
+      },
+      "year": 2013
     },
     {
       "category": "Best Costume Design",
@@ -502399,16 +502671,6 @@
       "category": "Best Direction",
       "categoryID": "Q787131",
       "family": "bafta",
-      "key": "bafta|Q787131|2026|won|Q25132",
-      "title": "Paul Thomas Anderson",
-      "wikidataID": "Q25132",
-      "won": true,
-      "year": 2026
-    },
-    {
-      "category": "Best Direction",
-      "categoryID": "Q787131",
-      "family": "bafta",
       "imdbID": "tt30144839",
       "key": "bafta|Q787131|2026|won|Q117085614",
       "recipients": [
@@ -502418,7 +502680,7 @@
           "wikidataID": "Q25132"
         }
       ],
-      "title": "Q117085614",
+      "title": "One Battle After Another",
       "wikidataID": "Q117085614",
       "won": true,
       "work": {
@@ -502431,10 +502693,35 @@
       "category": "Best Direction",
       "categoryID": "Q787131",
       "family": "bafta",
+      "key": "bafta|Q787131|2026|won|Q25132",
+      "title": "Paul Thomas Anderson",
+      "wikidataID": "Q25132",
+      "won": true,
+      "year": 2026
+    },
+    {
+      "category": "Best Direction",
+      "categoryID": "Q787131",
+      "family": "bafta",
       "key": "bafta|Q787131|2025|won|Q897115",
       "title": "Brady Corbet",
       "wikidataID": "Q897115",
       "won": true,
+      "year": 2025
+    },
+    {
+      "category": "Best Direction",
+      "categoryID": "Q787131",
+      "family": "bafta",
+      "imdbID": "tt15239678",
+      "key": "bafta|Q787131|2025|nominated|Q109228991",
+      "title": "Q109228991",
+      "wikidataID": "Q109228991",
+      "won": false,
+      "work": {
+        "kind": "movie",
+        "movieID": 693134
+      },
       "year": 2025
     },
     {
@@ -505359,6 +505646,21 @@
       "category": "Best Editing",
       "categoryID": "Q787145",
       "family": "bafta",
+      "imdbID": "tt15239678",
+      "key": "bafta|Q787145|2025|nominated|Q109228991",
+      "title": "Q109228991",
+      "wikidataID": "Q109228991",
+      "won": false,
+      "work": {
+        "kind": "movie",
+        "movieID": 693134
+      },
+      "year": 2025
+    },
+    {
+      "category": "Best Editing",
+      "categoryID": "Q787145",
+      "family": "bafta",
       "key": "bafta|Q787145|2023|nominated|Q38402819",
       "title": "Mikkel E.G. Nielsen",
       "wikidataID": "Q38402819",
@@ -505401,6 +505703,21 @@
         "movieID": 674324
       },
       "year": 2023
+    },
+    {
+      "category": "Best Editing",
+      "categoryID": "Q787145",
+      "family": "bafta",
+      "imdbID": "tt1160419",
+      "key": "bafta|Q787145|2022|nominated|Q60834962",
+      "title": "Q60834962",
+      "wikidataID": "Q60834962",
+      "won": false,
+      "work": {
+        "kind": "movie",
+        "movieID": 438631
+      },
+      "year": 2022
     },
     {
       "category": "Best Editing",
@@ -505937,6 +506254,21 @@
         "movieID": 462
       },
       "year": 2001
+    },
+    {
+      "category": "Best Editing",
+      "categoryID": "Q787145",
+      "family": "bafta",
+      "imdbID": "tt0120815",
+      "key": "bafta|Q787145|1999|nominated|Q165817",
+      "title": "Saving Private Ryan",
+      "wikidataID": "Q165817",
+      "won": false,
+      "work": {
+        "kind": "movie",
+        "movieID": 857
+      },
+      "year": 1999
     },
     {
       "category": "Best Editing",
@@ -506709,6 +507041,21 @@
       "category": "Best Film",
       "categoryID": "Q139184",
       "family": "bafta",
+      "imdbID": "tt1160419",
+      "key": "bafta|Q139184|2022|nominated|Q60834962",
+      "title": "Q60834962",
+      "wikidataID": "Q60834962",
+      "won": false,
+      "work": {
+        "kind": "movie",
+        "movieID": 438631
+      },
+      "year": 2022
+    },
+    {
+      "category": "Best Film",
+      "categoryID": "Q139184",
+      "family": "bafta",
       "imdbID": "tt6751668",
       "key": "bafta|Q139184|2020|nominated|Q61448040",
       "title": "Parasite",
@@ -506920,6 +507267,21 @@
       "work": {
         "kind": "movie",
         "movieID": 76203
+      },
+      "year": 2013
+    },
+    {
+      "category": "Best Film",
+      "categoryID": "Q139184",
+      "family": "bafta",
+      "imdbID": "tt0443272",
+      "key": "bafta|Q139184|2013|nominated|Q32433",
+      "title": "Q32433",
+      "wikidataID": "Q32433",
+      "won": false,
+      "work": {
+        "kind": "movie",
+        "movieID": 72976
       },
       "year": 2013
     },
@@ -507750,6 +508112,21 @@
         "movieID": 20024
       },
       "year": 2000
+    },
+    {
+      "category": "Best Film",
+      "categoryID": "Q139184",
+      "family": "bafta",
+      "imdbID": "tt0120815",
+      "key": "bafta|Q139184|1999|nominated|Q165817",
+      "title": "Saving Private Ryan",
+      "wikidataID": "Q165817",
+      "won": false,
+      "work": {
+        "kind": "movie",
+        "movieID": 857
+      },
+      "year": 1999
     },
     {
       "category": "Best Film",
@@ -508957,6 +509334,21 @@
       "category": "Best Film",
       "categoryID": "Q139184",
       "family": "bafta",
+      "imdbID": "tt0062622",
+      "key": "bafta|Q139184|1969|nominated|Q103474",
+      "title": "2001: A Space Odyssey",
+      "wikidataID": "Q103474",
+      "won": false,
+      "work": {
+        "kind": "movie",
+        "movieID": 62
+      },
+      "year": 1969
+    },
+    {
+      "category": "Best Film",
+      "categoryID": "Q139184",
+      "family": "bafta",
       "imdbID": "tt0060802",
       "key": "bafta|Q139184|1969|nominated|Q738526",
       "recipients": [
@@ -508993,21 +509385,6 @@
       "title": "Mike Nichols",
       "wikidataID": "Q51537",
       "won": true,
-      "year": 1969
-    },
-    {
-      "category": "Best Film",
-      "categoryID": "Q139184",
-      "family": "bafta",
-      "imdbID": "tt0062622",
-      "key": "bafta|Q139184|1969|nominated|Q103474",
-      "title": "Q103474",
-      "wikidataID": "Q103474",
-      "won": false,
-      "work": {
-        "kind": "movie",
-        "movieID": 62
-      },
       "year": 1969
     },
     {
@@ -513657,6 +514034,36 @@
       "category": "Best Original Music",
       "categoryID": "Q787098",
       "family": "bafta",
+      "imdbID": "tt1160419",
+      "key": "bafta|Q787098|2022|nominated|Q60834962",
+      "title": "Q60834962",
+      "wikidataID": "Q60834962",
+      "won": false,
+      "work": {
+        "kind": "movie",
+        "movieID": 438631
+      },
+      "year": 2022
+    },
+    {
+      "category": "Best Original Music",
+      "categoryID": "Q787098",
+      "family": "bafta",
+      "imdbID": "tt1160419",
+      "key": "bafta|Q787098|2022|won|Q60834962",
+      "title": "Q60834962",
+      "wikidataID": "Q60834962",
+      "won": true,
+      "work": {
+        "kind": "movie",
+        "movieID": 438631
+      },
+      "year": 2022
+    },
+    {
+      "category": "Best Original Music",
+      "categoryID": "Q787098",
+      "family": "bafta",
       "key": "bafta|Q787098|2020|won|Q433734",
       "title": "Hildur Gu\u00f0nad\u00f3ttir",
       "wikidataID": "Q433734",
@@ -513844,7 +514251,7 @@
       "categoryID": "Q787098",
       "family": "bafta",
       "key": "bafta|Q787098|2005|won|Q312434",
-      "title": "Q312434",
+      "title": "Gustavo Santaolalla",
       "wikidataID": "Q312434",
       "won": true,
       "year": 2005
@@ -513855,6 +514262,13 @@
       "family": "bafta",
       "imdbID": "tt0318462",
       "key": "bafta|Q787098|2005|won|Q309246",
+      "recipients": [
+        {
+          "imdbID": "nm0763395",
+          "name": "Gustavo Santaolalla",
+          "wikidataID": "Q312434"
+        }
+      ],
       "title": "The Motorcycle Diaries",
       "wikidataID": "Q309246",
       "won": true,
@@ -516564,6 +516978,21 @@
       "category": "Best Production Design",
       "categoryID": "Q508166",
       "family": "bafta",
+      "imdbID": "tt15239678",
+      "key": "bafta|Q508166|2025|nominated|Q109228991",
+      "title": "Q109228991",
+      "wikidataID": "Q109228991",
+      "won": false,
+      "work": {
+        "kind": "movie",
+        "movieID": 693134
+      },
+      "year": 2025
+    },
+    {
+      "category": "Best Production Design",
+      "categoryID": "Q508166",
+      "family": "bafta",
       "key": "bafta|Q508166|2023|nominated|Q207332",
       "recipients": [
         {
@@ -516591,6 +517020,36 @@
       "category": "Best Production Design",
       "categoryID": "Q508166",
       "family": "bafta",
+      "imdbID": "tt1160419",
+      "key": "bafta|Q508166|2022|nominated|Q60834962",
+      "title": "Q60834962",
+      "wikidataID": "Q60834962",
+      "won": false,
+      "work": {
+        "kind": "movie",
+        "movieID": 438631
+      },
+      "year": 2022
+    },
+    {
+      "category": "Best Production Design",
+      "categoryID": "Q508166",
+      "family": "bafta",
+      "imdbID": "tt1160419",
+      "key": "bafta|Q508166|2022|won|Q60834962",
+      "title": "Q60834962",
+      "wikidataID": "Q60834962",
+      "won": true,
+      "work": {
+        "kind": "movie",
+        "movieID": 438631
+      },
+      "year": 2022
+    },
+    {
+      "category": "Best Production Design",
+      "categoryID": "Q508166",
+      "family": "bafta",
       "imdbID": "tt3183660",
       "key": "bafta|Q508166|2017|won|Q18199330",
       "title": "Fantastic Beasts and Where to Find Them",
@@ -516601,6 +517060,51 @@
         "movieID": 259316
       },
       "year": 2017
+    },
+    {
+      "category": "Best Production Design",
+      "categoryID": "Q508166",
+      "family": "bafta",
+      "imdbID": "tt0443272",
+      "key": "bafta|Q508166|2013|nominated|Q32433",
+      "title": "Q32433",
+      "wikidataID": "Q32433",
+      "won": false,
+      "work": {
+        "kind": "movie",
+        "movieID": 72976
+      },
+      "year": 2013
+    },
+    {
+      "category": "Best Production Design",
+      "categoryID": "Q508166",
+      "family": "bafta",
+      "imdbID": "tt0120815",
+      "key": "bafta|Q508166|1999|nominated|Q165817",
+      "title": "Saving Private Ryan",
+      "wikidataID": "Q165817",
+      "won": false,
+      "work": {
+        "kind": "movie",
+        "movieID": 857
+      },
+      "year": 1999
+    },
+    {
+      "category": "Best Production Design",
+      "categoryID": "Q508166",
+      "family": "bafta",
+      "imdbID": "tt0112384",
+      "key": "bafta|Q508166|1996|won|Q106428",
+      "title": "Q106428",
+      "wikidataID": "Q106428",
+      "won": true,
+      "work": {
+        "kind": "movie",
+        "movieID": 568
+      },
+      "year": 1996
     },
     {
       "category": "Best Production Design",
@@ -516834,6 +517338,21 @@
       "wikidataID": "Q52411",
       "won": true,
       "year": 1962
+    },
+    {
+      "category": "Best Short Animation",
+      "categoryID": "Q4834542",
+      "family": "bafta",
+      "imdbID": "tt4955294",
+      "key": "bafta|Q4834542|2016|nominated|Q22076734",
+      "title": "Prologue",
+      "wikidataID": "Q22076734",
+      "won": false,
+      "work": {
+        "kind": "movie",
+        "movieID": 359549
+      },
+      "year": 2016
     },
     {
       "category": "Best Short Animation",
@@ -517455,6 +517974,36 @@
       "category": "Best Sound",
       "categoryID": "Q739633",
       "family": "bafta",
+      "imdbID": "tt15239678",
+      "key": "bafta|Q739633|2025|nominated|Q109228991",
+      "title": "Q109228991",
+      "wikidataID": "Q109228991",
+      "won": false,
+      "work": {
+        "kind": "movie",
+        "movieID": 693134
+      },
+      "year": 2025
+    },
+    {
+      "category": "Best Sound",
+      "categoryID": "Q739633",
+      "family": "bafta",
+      "imdbID": "tt15239678",
+      "key": "bafta|Q739633|2025|won|Q109228991",
+      "title": "Q109228991",
+      "wikidataID": "Q109228991",
+      "won": true,
+      "work": {
+        "kind": "movie",
+        "movieID": 693134
+      },
+      "year": 2025
+    },
+    {
+      "category": "Best Sound",
+      "categoryID": "Q739633",
+      "family": "bafta",
       "imdbID": "tt1745960",
       "key": "bafta|Q739633|2023|nominated|Q31202708",
       "title": "Q31202708",
@@ -517465,6 +518014,36 @@
         "movieID": 361743
       },
       "year": 2023
+    },
+    {
+      "category": "Best Sound",
+      "categoryID": "Q739633",
+      "family": "bafta",
+      "imdbID": "tt1160419",
+      "key": "bafta|Q739633|2022|nominated|Q60834962",
+      "title": "Q60834962",
+      "wikidataID": "Q60834962",
+      "won": false,
+      "work": {
+        "kind": "movie",
+        "movieID": 438631
+      },
+      "year": 2022
+    },
+    {
+      "category": "Best Sound",
+      "categoryID": "Q739633",
+      "family": "bafta",
+      "imdbID": "tt1160419",
+      "key": "bafta|Q739633|2022|won|Q60834962",
+      "title": "Q60834962",
+      "wikidataID": "Q60834962",
+      "won": true,
+      "work": {
+        "kind": "movie",
+        "movieID": 438631
+      },
+      "year": 2022
     },
     {
       "category": "Best Sound",
@@ -519126,7 +519705,7 @@
       "family": "bafta",
       "imdbID": "tt0062622",
       "key": "bafta|Q739633|1969|nominated|Q103474",
-      "title": "Q103474",
+      "title": "2001: A Space Odyssey",
       "wikidataID": "Q103474",
       "won": false,
       "work": {
@@ -519141,7 +519720,7 @@
       "family": "bafta",
       "imdbID": "tt0062622",
       "key": "bafta|Q739633|1969|won|Q103474",
-      "title": "Q103474",
+      "title": "2001: A Space Odyssey",
       "wikidataID": "Q103474",
       "won": true,
       "work": {
@@ -519162,6 +519741,36 @@
       "work": {
         "kind": "movie",
         "movieID": 799766
+      },
+      "year": 2025
+    },
+    {
+      "category": "Best Special Visual Effects",
+      "categoryID": "Q787127",
+      "family": "bafta",
+      "imdbID": "tt15239678",
+      "key": "bafta|Q787127|2025|nominated|Q109228991",
+      "title": "Q109228991",
+      "wikidataID": "Q109228991",
+      "won": false,
+      "work": {
+        "kind": "movie",
+        "movieID": 693134
+      },
+      "year": 2025
+    },
+    {
+      "category": "Best Special Visual Effects",
+      "categoryID": "Q787127",
+      "family": "bafta",
+      "imdbID": "tt15239678",
+      "key": "bafta|Q787127|2025|won|Q109228991",
+      "title": "Q109228991",
+      "wikidataID": "Q109228991",
+      "won": true,
+      "work": {
+        "kind": "movie",
+        "movieID": 693134
       },
       "year": 2025
     },
@@ -519226,6 +519835,36 @@
       "wikidataID": "Q101553020",
       "won": false,
       "year": 2023
+    },
+    {
+      "category": "Best Special Visual Effects",
+      "categoryID": "Q787127",
+      "family": "bafta",
+      "imdbID": "tt1160419",
+      "key": "bafta|Q787127|2022|nominated|Q60834962",
+      "title": "Q60834962",
+      "wikidataID": "Q60834962",
+      "won": false,
+      "work": {
+        "kind": "movie",
+        "movieID": 438631
+      },
+      "year": 2022
+    },
+    {
+      "category": "Best Special Visual Effects",
+      "categoryID": "Q787127",
+      "family": "bafta",
+      "imdbID": "tt1160419",
+      "key": "bafta|Q787127|2022|won|Q60834962",
+      "title": "Q60834962",
+      "wikidataID": "Q60834962",
+      "won": true,
+      "work": {
+        "kind": "movie",
+        "movieID": 438631
+      },
+      "year": 2022
     },
     {
       "category": "Best Special Visual Effects",
@@ -519404,7 +520043,7 @@
       "family": "bafta",
       "imdbID": "tt0371746",
       "key": "bafta|Q787127|2009|nominated|Q192724",
-      "title": "Iron Man",
+      "title": "Q192724",
       "wikidataID": "Q192724",
       "won": false,
       "work": {
@@ -521312,7 +521951,7 @@
       "family": "bafta",
       "imdbID": "tt0062622",
       "key": "bafta|Q17310605|1969|nominated|Q103474",
-      "title": "Q103474",
+      "title": "2001: A Space Odyssey",
       "wikidataID": "Q103474",
       "won": false,
       "work": {
@@ -523347,9 +523986,19 @@
       "category": "Outstanding Animated Program",
       "categoryID": "Q337926",
       "family": "emmy",
+      "key": "emmy|Q337926|2008|won|Q44410",
+      "title": "Matt Stone",
+      "wikidataID": "Q44410",
+      "won": true,
+      "year": 2008
+    },
+    {
+      "category": "Outstanding Animated Program",
+      "categoryID": "Q337926",
+      "family": "emmy",
       "imdbID": "tt0118375",
       "key": "emmy|Q337926|2008|nominated|Q1135966",
-      "title": "King of the Hill",
+      "title": "Q1135966",
       "wikidataID": "Q1135966",
       "won": false,
       "work": {
@@ -523357,16 +524006,6 @@
         "seriesID": 2122,
         "seriesName": "King of the Hill"
       },
-      "year": 2008
-    },
-    {
-      "category": "Outstanding Animated Program",
-      "categoryID": "Q337926",
-      "family": "emmy",
-      "key": "emmy|Q337926|2008|won|Q44410",
-      "title": "Matt Stone",
-      "wikidataID": "Q44410",
-      "won": true,
       "year": 2008
     },
     {
@@ -523892,7 +524531,7 @@
       "family": "emmy",
       "imdbID": "tt0118375",
       "key": "emmy|Q337926|2002|nominated|Q1135966",
-      "title": "King of the Hill",
+      "title": "Q1135966",
       "wikidataID": "Q1135966",
       "won": false,
       "work": {
@@ -523934,7 +524573,7 @@
       "family": "emmy",
       "imdbID": "tt0118375",
       "key": "emmy|Q337926|2001|nominated|Q1135966",
-      "title": "King of the Hill",
+      "title": "Q1135966",
       "wikidataID": "Q1135966",
       "won": false,
       "work": {
@@ -524105,7 +524744,7 @@
           "wikidataID": "Q16643813"
         }
       ],
-      "title": "King of the Hill",
+      "title": "Q1135966",
       "wikidataID": "Q1135966",
       "won": false,
       "work": {
@@ -524128,7 +524767,7 @@
           "wikidataID": "Q16643813"
         }
       ],
-      "title": "King of the Hill",
+      "title": "Q1135966",
       "wikidataID": "Q1135966",
       "won": true,
       "work": {
@@ -524216,7 +524855,7 @@
       "family": "emmy",
       "imdbID": "tt0118375",
       "key": "emmy|Q337926|1998|nominated|Q1135966",
-      "title": "King of the Hill",
+      "title": "Q1135966",
       "wikidataID": "Q1135966",
       "won": false,
       "work": {
@@ -524301,7 +524940,7 @@
       "family": "emmy",
       "imdbID": "tt0118375",
       "key": "emmy|Q337926|1997|nominated|Q1135966",
-      "title": "King of the Hill",
+      "title": "Q1135966",
       "wikidataID": "Q1135966",
       "won": false,
       "work": {
@@ -524864,6 +525503,11 @@
       "title": "Twin Peaks",
       "wikidataID": "Q23971551",
       "won": false,
+      "work": {
+        "kind": "series",
+        "seriesID": 342451,
+        "seriesName": "Twin Peaks (2017)"
+      },
       "year": 2018
     },
     {
@@ -530576,6 +531220,22 @@
         "seriesName": "Bewitched"
       },
       "year": 1966
+    },
+    {
+      "category": "Outstanding Contemporary Hairstyling",
+      "categoryID": "Q142199787",
+      "family": "emmy",
+      "imdbID": "tt9340526",
+      "key": "emmy|Q142199787|2023|nominated|Q60769439",
+      "title": "P-Valley",
+      "wikidataID": "Q60769439",
+      "won": false,
+      "work": {
+        "kind": "series",
+        "seriesID": 87017,
+        "seriesName": "P-Valley"
+      },
+      "year": 2023
     },
     {
       "category": "Outstanding Costumes for a Miniseries, Movie or a Special",
@@ -537752,6 +538412,11 @@
       "title": "The People v. O. J. Simpson: American Crime Story",
       "wikidataID": "Q23057840",
       "won": false,
+      "work": {
+        "kind": "series",
+        "seriesID": 344045,
+        "seriesName": "Inside Look: The People v. O.J. Simpson - American Crime Story"
+      },
       "year": 2016
     },
     {
@@ -538012,7 +538677,7 @@
       "category": "Outstanding Directing for a Limited Series, Movie, or Dramatic Special",
       "categoryID": "Q3403229",
       "family": "emmy",
-      "imdbID": "tt33398096",
+      "imdbID": "tt1321865",
       "key": "emmy|Q3403229|2011|nominated|Q671410",
       "recipients": [
         {
@@ -538024,6 +538689,11 @@
       "title": "Carlos",
       "wikidataID": "Q671410",
       "won": false,
+      "work": {
+        "kind": "series",
+        "seriesID": 41693,
+        "seriesName": "Carlos"
+      },
       "year": 2011
     },
     {
@@ -545474,6 +546144,16 @@
       "category": "Outstanding Guest Actor in a Comedy Series",
       "categoryID": "Q530923",
       "family": "emmy",
+      "key": "emmy|Q530923|2000|won|Q2680",
+      "title": "Bruce Willis",
+      "wikidataID": "Q2680",
+      "won": true,
+      "year": 2000
+    },
+    {
+      "category": "Outstanding Guest Actor in a Comedy Series",
+      "categoryID": "Q530923",
+      "family": "emmy",
       "imdbID": "tt0108778",
       "key": "emmy|Q530923|2000|nominated|Q79784",
       "title": "Friends",
@@ -545492,6 +546172,13 @@
       "family": "emmy",
       "imdbID": "tt0108778",
       "key": "emmy|Q530923|2000|won|Q79784",
+      "recipients": [
+        {
+          "imdbID": "nm0000246",
+          "name": "Bruce Willis",
+          "wikidataID": "Q2680"
+        }
+      ],
       "title": "Friends",
       "wikidataID": "Q79784",
       "won": true,
@@ -545500,16 +546187,6 @@
         "seriesID": 1668,
         "seriesName": "Friends"
       },
-      "year": 2000
-    },
-    {
-      "category": "Outstanding Guest Actor in a Comedy Series",
-      "categoryID": "Q530923",
-      "family": "emmy",
-      "key": "emmy|Q530923|2000|won|Q2680",
-      "title": "Q2680",
-      "wikidataID": "Q2680",
-      "won": true,
       "year": 2000
     },
     {
@@ -547064,16 +547741,6 @@
       "category": "Outstanding Guest Actor in a Drama Series",
       "categoryID": "Q2604800",
       "family": "emmy",
-      "key": "emmy|Q2604800|2004|won|Q16297",
-      "title": "Q16297",
-      "wikidataID": "Q16297",
-      "won": true,
-      "year": 2004
-    },
-    {
-      "category": "Outstanding Guest Actor in a Drama Series",
-      "categoryID": "Q2604800",
-      "family": "emmy",
       "imdbID": "tt0118437",
       "key": "emmy|Q2604800|2004|nominated|Q1132439",
       "title": "The Practice",
@@ -547092,6 +547759,13 @@
       "family": "emmy",
       "imdbID": "tt0118437",
       "key": "emmy|Q2604800|2004|won|Q1132439",
+      "recipients": [
+        {
+          "imdbID": "nm0000638",
+          "name": "William Shatner",
+          "wikidataID": "Q16297"
+        }
+      ],
       "title": "The Practice",
       "wikidataID": "Q1132439",
       "won": true,
@@ -547116,6 +547790,16 @@
         "seriesID": 688,
         "seriesName": "The West Wing"
       },
+      "year": 2004
+    },
+    {
+      "category": "Outstanding Guest Actor in a Drama Series",
+      "categoryID": "Q2604800",
+      "family": "emmy",
+      "key": "emmy|Q2604800|2004|won|Q16297",
+      "title": "William Shatner",
+      "wikidataID": "Q16297",
+      "won": true,
       "year": 2004
     },
     {
@@ -557881,8 +558565,25 @@
       "category": "Outstanding Lead Actor in a Drama Series",
       "categoryID": "Q989439",
       "family": "emmy",
+      "key": "emmy|Q989439|1987|won|Q2680",
+      "title": "Bruce Willis",
+      "wikidataID": "Q2680",
+      "won": true,
+      "year": 1987
+    },
+    {
+      "category": "Outstanding Lead Actor in a Drama Series",
+      "categoryID": "Q989439",
+      "family": "emmy",
       "imdbID": "tt0088571",
       "key": "emmy|Q989439|1987|won|Q471350",
+      "recipients": [
+        {
+          "imdbID": "nm0000246",
+          "name": "Bruce Willis",
+          "wikidataID": "Q2680"
+        }
+      ],
       "title": "Moonlighting",
       "wikidataID": "Q471350",
       "won": true,
@@ -557891,16 +558592,6 @@
         "seriesID": 1998,
         "seriesName": "Moonlighting"
       },
-      "year": 1987
-    },
-    {
-      "category": "Outstanding Lead Actor in a Drama Series",
-      "categoryID": "Q989439",
-      "family": "emmy",
-      "key": "emmy|Q989439|1987|won|Q2680",
-      "title": "Q2680",
-      "wikidataID": "Q2680",
-      "won": true,
       "year": 1987
     },
     {
@@ -559124,6 +559815,39 @@
       "category": "Outstanding Lead Actor in a Limited or Anthology Series or Movie",
       "categoryID": "Q107548735",
       "family": "emmy",
+      "key": "emmy|Q107548735|1992|won|Q309640",
+      "title": "Beau Bridges",
+      "wikidataID": "Q309640",
+      "won": true,
+      "year": 1992
+    },
+    {
+      "category": "Outstanding Lead Actor in a Limited or Anthology Series or Movie",
+      "categoryID": "Q107548735",
+      "family": "emmy",
+      "imdbID": "tt0103275",
+      "key": "emmy|Q107548735|1992|won|Q40890706",
+      "recipients": [
+        {
+          "imdbID": "nm0000977",
+          "name": "Beau Bridges",
+          "wikidataID": "Q309640"
+        }
+      ],
+      "title": "Without Warning: The James Brady Story",
+      "wikidataID": "Q40890706",
+      "won": true,
+      "work": {
+        "kind": "series",
+        "seriesID": 33152,
+        "seriesName": "Without Warning: The James Brady Story"
+      },
+      "year": 1992
+    },
+    {
+      "category": "Outstanding Lead Actor in a Limited or Anthology Series or Movie",
+      "categoryID": "Q107548735",
+      "family": "emmy",
       "key": "emmy|Q107548735|1969|won|Q223988",
       "title": "Paul Scofield",
       "wikidataID": "Q223988",
@@ -559315,6 +560039,11 @@
       "title": "The People v. O. J. Simpson: American Crime Story",
       "wikidataID": "Q23057840",
       "won": true,
+      "work": {
+        "kind": "series",
+        "seriesID": 344045,
+        "seriesName": "Inside Look: The People v. O.J. Simpson - American Crime Story"
+      },
       "year": 2016
     },
     {
@@ -560918,39 +561647,6 @@
       "category": "Outstanding Lead Actor in a Miniseries or a Movie",
       "categoryID": "Q989453",
       "family": "emmy",
-      "key": "emmy|Q989453|1992|won|Q309640",
-      "title": "Beau Bridges",
-      "wikidataID": "Q309640",
-      "won": true,
-      "year": 1992
-    },
-    {
-      "category": "Outstanding Lead Actor in a Miniseries or a Movie",
-      "categoryID": "Q989453",
-      "family": "emmy",
-      "imdbID": "tt0103275",
-      "key": "emmy|Q989453|1992|won|Q40890706",
-      "recipients": [
-        {
-          "imdbID": "nm0000977",
-          "name": "Beau Bridges",
-          "wikidataID": "Q309640"
-        }
-      ],
-      "title": "Without Warning: The James Brady Story",
-      "wikidataID": "Q40890706",
-      "won": true,
-      "work": {
-        "kind": "series",
-        "seriesID": 33152,
-        "seriesName": "Without Warning: The James Brady Story"
-      },
-      "year": 1992
-    },
-    {
-      "category": "Outstanding Lead Actor in a Miniseries or a Movie",
-      "categoryID": "Q989453",
-      "family": "emmy",
       "key": "emmy|Q989453|1991|nominated|Q102711",
       "title": "Dennis Hopper",
       "wikidataID": "Q102711",
@@ -561386,6 +562082,13 @@
       "family": "emmy",
       "imdbID": "tt0089006",
       "key": "emmy|Q989453|1986|won|Q1790910",
+      "recipients": [
+        {
+          "imdbID": "nm0000163",
+          "name": "Dustin Hoffman",
+          "wikidataID": "Q42930"
+        }
+      ],
       "title": "Death of a Salesman",
       "wikidataID": "Q1790910",
       "won": true,
@@ -561399,20 +562102,20 @@
       "category": "Outstanding Lead Actor in a Miniseries or a Movie",
       "categoryID": "Q989453",
       "family": "emmy",
-      "key": "emmy|Q989453|1986|nominated|Q104027",
-      "title": "Kirk Douglas",
-      "wikidataID": "Q104027",
-      "won": false,
+      "key": "emmy|Q989453|1986|won|Q42930",
+      "title": "Dustin Hoffman",
+      "wikidataID": "Q42930",
+      "won": true,
       "year": 1986
     },
     {
       "category": "Outstanding Lead Actor in a Miniseries or a Movie",
       "categoryID": "Q989453",
       "family": "emmy",
-      "key": "emmy|Q989453|1986|won|Q42930",
-      "title": "Q42930",
-      "wikidataID": "Q42930",
-      "won": true,
+      "key": "emmy|Q989453|1986|nominated|Q104027",
+      "title": "Kirk Douglas",
+      "wikidataID": "Q104027",
+      "won": false,
       "year": 1986
     },
     {
@@ -569414,6 +570117,11 @@
       "title": "The People v. O. J. Simpson: American Crime Story",
       "wikidataID": "Q23057840",
       "won": true,
+      "work": {
+        "kind": "series",
+        "seriesID": 344045,
+        "seriesName": "Inside Look: The People v. O.J. Simpson - American Crime Story"
+      },
       "year": 2016
     },
     {
@@ -583975,6 +584683,13 @@
       "family": "emmy",
       "imdbID": "tt0402711",
       "key": "emmy|Q1286639|2005|won|Q308984",
+      "recipients": [
+        {
+          "imdbID": "nm0000638",
+          "name": "William Shatner",
+          "wikidataID": "Q16297"
+        }
+      ],
       "title": "Boston Legal",
       "wikidataID": "Q308984",
       "won": true,
@@ -583983,16 +584698,6 @@
         "seriesID": 4598,
         "seriesName": "Boston Legal"
       },
-      "year": 2005
-    },
-    {
-      "category": "Outstanding Supporting Actor in a Drama Series",
-      "categoryID": "Q1286639",
-      "family": "emmy",
-      "key": "emmy|Q1286639|2005|won|Q16297",
-      "title": "Q16297",
-      "wikidataID": "Q16297",
-      "won": true,
       "year": 2005
     },
     {
@@ -584009,6 +584714,16 @@
         "seriesID": 688,
         "seriesName": "The West Wing"
       },
+      "year": 2005
+    },
+    {
+      "category": "Outstanding Supporting Actor in a Drama Series",
+      "categoryID": "Q1286639",
+      "family": "emmy",
+      "key": "emmy|Q1286639|2005|won|Q16297",
+      "title": "William Shatner",
+      "wikidataID": "Q16297",
+      "won": true,
       "year": 2005
     },
     {
@@ -586151,25 +586866,8 @@
       "category": "Outstanding Supporting Actor in a Miniseries or a Movie",
       "categoryID": "Q945887",
       "family": "emmy",
-      "key": "emmy|Q945887|2026|won|Q391359",
-      "title": "David Harbour",
-      "wikidataID": "Q391359",
-      "won": true,
-      "year": 2026
-    },
-    {
-      "category": "Outstanding Supporting Actor in a Miniseries or a Movie",
-      "categoryID": "Q945887",
-      "family": "emmy",
       "imdbID": "tt34385331",
       "key": "emmy|Q945887|2026|won|Q135984044",
-      "recipients": [
-        {
-          "imdbID": "nm1092086",
-          "name": "David Harbour",
-          "wikidataID": "Q391359"
-        }
-      ],
       "title": "DTF St. Louis",
       "wikidataID": "Q135984044",
       "won": true,
@@ -586178,6 +586876,16 @@
         "seriesID": 206828,
         "seriesName": "DTF St. Louis"
       },
+      "year": 2026
+    },
+    {
+      "category": "Outstanding Supporting Actor in a Miniseries or a Movie",
+      "categoryID": "Q945887",
+      "family": "emmy",
+      "key": "emmy|Q945887|2026|won|Q391359",
+      "title": "Q391359",
+      "wikidataID": "Q391359",
+      "won": true,
       "year": 2026
     },
     {
@@ -586338,6 +587046,11 @@
       "title": "The People v. O. J. Simpson: American Crime Story",
       "wikidataID": "Q23057840",
       "won": true,
+      "work": {
+        "kind": "series",
+        "seriesID": 344045,
+        "seriesName": "Inside Look: The People v. O.J. Simpson - American Crime Story"
+      },
       "year": 2016
     },
     {
@@ -599656,7 +600369,7 @@
       "family": "emmy",
       "imdbID": "tt0118375",
       "key": "emmy|Q3131545|2002|won|Q1135966",
-      "title": "King of the Hill",
+      "title": "Q1135966",
       "wikidataID": "Q1135966",
       "won": true,
       "work": {
@@ -608224,5 +608937,5 @@
       "year": 1961
     }
   ],
-  "generatedAt": "2026-11-17T00:36:43Z"
+  "generatedAt": "2026-12-07T23:27:56Z"
 }
