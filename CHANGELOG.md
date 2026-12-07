@@ -7,6 +7,10 @@ list.
 
 ## [Unreleased]
 
+## [1.1.0+13] - 2026-12-07
+
+- Import Letterboxd lists, show ratings/reviews in import results, compact rewatch button.
+
 ## [1.1.0+12] - 2026-12-07
 
 - Show when the app is offline and retry when the connection returns.
