@@ -15,6 +15,13 @@ struct ListCreation: Sendable, Equatable {
     let change: MembershipChange?
 }
 
+/// What `importList` did: the list it filled, whether it made that list, and how many titles it added.
+struct ListImport: Sendable, Equatable {
+    let list: LibraryList
+    let created: Bool
+    let added: Int
+}
+
 actor ListsRepository {
     private let store: any ListsStore
     private let logger: any AppLogging
@@ -133,6 +140,17 @@ actor ListsRepository {
     ) async throws -> ListCreation {
         try await serializeWrite { [self] in
             try await performCreate(name: name, segment: segment, adding: draft, at: date)
+        }
+    }
+
+    /// Fills a custom Movies & TV list from an import, in one write. Reuses the custom list
+    /// whose name matches (ignoring case and accents) so importing again only adds what is
+    /// missing; otherwise creates it. A name that is taken by a system list (Watchlist)
+    /// gets " (Letterboxd)" added. New titles go below the ones already on the list, in
+    /// `drafts` order; titles already on it stay where they are.
+    func importList(named name: String, drafts: [ListItemDraft], at date: Date = Date()) async throws -> ListImport {
+        try await serializeWrite { [self] in
+            try await performImportList(named: name, drafts: drafts, at: date)
         }
     }
 
@@ -390,6 +408,45 @@ actor ListsRepository {
         try await persist(snapshot)
         analytics.send(.listCreated)
         return ListCreation(list: list, change: change)
+    }
+
+    private func performImportList(named raw: String, drafts: [ListItemDraft], at date: Date) async throws -> ListImport {
+        var snapshot = try await loadCache()
+        let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { throw ListEditError.emptyName }
+        let name = Self.isReservedMovieTVName(trimmed) ? "\(trimmed) (Letterboxd)" : trimmed
+        var created = false
+        let list: LibraryList
+        if let existing = snapshot.lists.first(where: { candidate in
+            candidate.segment == .moviesAndTV && !candidate.isSystem
+                && candidate.name.compare(name, options: [.caseInsensitive, .diacriticInsensitive]) == .orderedSame
+        }) {
+            list = existing
+        } else {
+            let position = (snapshot.lists
+                .filter { $0.segment == .moviesAndTV && !$0.isSystem }
+                .map(\.position)
+                .max() ?? -1) + 1
+            list = LibraryList(id: UUID(), name: name, segment: .moviesAndTV, system: nil, sort: .dateAdded, position: position)
+            snapshot.lists.append(list)
+            created = true
+        }
+        var keys = Set(snapshot.entries.filter { $0.listID == list.id }.map(\.itemKey))
+        var next = (snapshot.entries.filter { $0.listID == list.id }.map(\.position).max() ?? -1) + 1
+        var added = 0
+        for draft in drafts where draft.kind.segment == .moviesAndTV && keys.insert(draft.itemKey).inserted {
+            snapshot.entries.append(ListEntry(listID: list.id, draft: draft, addedAt: date, position: next))
+            next += 1
+            added += 1
+        }
+        guard created || added > 0 else {
+            return ListImport(list: list, created: false, added: 0)
+        }
+        try await persist(snapshot)
+        if created {
+            analytics.send(.listCreated)
+        }
+        return ListImport(list: list, created: created, added: added)
     }
 
     private func performRename(id: UUID, name: String) async throws {

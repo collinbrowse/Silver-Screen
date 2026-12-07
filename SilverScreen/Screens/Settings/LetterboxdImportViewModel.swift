@@ -15,7 +15,7 @@ final class LetterboxdImportViewModel {
     enum Phase: Equatable {
         /// Waiting for the person to pick the export.
         case choosing
-        /// The picked files held no diary, ratings, watched, or watchlist rows.
+        /// The picked files held no diary, ratings, watched, watchlist, or list rows.
         case nothingFound
         /// Searching TMDB, `done` of `total` films.
         case matching(done: Int, total: Int)
@@ -34,6 +34,7 @@ final class LetterboxdImportViewModel {
     /// Tells open screens the library changed once an import writes something.
     private let didImport: @MainActor () -> Void
     private var matches: [LetterboxdMatch] = []
+    private var lists: [LetterboxdList] = []
 
     init(importer: LetterboxdImporter, didImport: @escaping @MainActor () -> Void = {}) {
         self.importer = importer
@@ -42,13 +43,16 @@ final class LetterboxdImportViewModel {
 
     /// Reads the files or folder the person picked, then matches like `load(files:)`.
     func load(urls: [URL]) async {
-        await load(files: LetterboxdExport.read(urls: urls))
+        let contents = LetterboxdExport.read(urls: urls)
+        await load(files: contents.files, lists: contents.lists)
     }
 
-    /// Reads the picked files and matches every film. Matching takes a while for a big
-    /// export (a few films a second), so the phase carries progress.
-    func load(files: [LetterboxdFile: String]) async {
-        let plans = LetterboxdExport.plans(from: files)
+    /// Reads the picked files and matches every film, including films only on lists.
+    /// Matching takes a while for a big export (a few films a second), so the phase
+    /// carries progress.
+    func load(files: [LetterboxdFile: String], lists listTexts: [String] = []) async {
+        lists = listTexts.compactMap(LetterboxdExport.list(from:))
+        let plans = LetterboxdExport.plans(from: files, lists: lists)
         guard !plans.isEmpty else {
             phase = .nothingFound
             return
@@ -58,7 +62,7 @@ final class LetterboxdImportViewModel {
             matches = try await importer.match(plans) { [weak self] done in
                 await self?.setPhase(.matching(done: done, total: plans.count))
             }
-            phase = .review(LetterboxdImportReview(matches: matches))
+            phase = .review(LetterboxdImportReview(matches: matches, lists: lists))
         } catch is CancellationError {
             phase = .choosing
         } catch let error as AppError {
@@ -74,15 +78,15 @@ final class LetterboxdImportViewModel {
         let total = matches.count
         phase = .importing(done: 0, total: total)
         do {
-            let summary = try await importer.apply(matches) { [weak self] done in
+            let summary = try await importer.apply(matches, lists: lists) { [weak self] done in
                 await self?.setPhase(.importing(done: done, total: total))
             }
             phase = .finished(summary)
-            if summary.watchesAdded > 0 || summary.watchlistAdded > 0 {
+            if summary.watchesAdded > 0 || summary.watchlistAdded > 0 || summary.listTitlesAdded > 0 {
                 didImport()
             }
         } catch is CancellationError {
-            phase = .review(LetterboxdImportReview(matches: matches))
+            phase = .review(LetterboxdImportReview(matches: matches, lists: lists))
         } catch let error as AppError {
             phase = .failed(error)
         } catch {
@@ -93,6 +97,7 @@ final class LetterboxdImportViewModel {
     /// Back to the picker, dropping any matches.
     func reset() {
         matches = []
+        lists = []
         phase = .choosing
     }
 
@@ -108,15 +113,21 @@ struct LetterboxdImportReview: Equatable, Sendable {
     let ratings: Int
     let reviews: Int
     let watchlist: Int
+    /// Letterboxd lists with at least one matched film; each becomes a custom list.
+    let lists: Int
     let unmatched: [LetterboxdFilm]
 
-    init(matches: [LetterboxdMatch]) {
-        let matched = matches.filter { $0.movie != nil }.map(\.plan)
+    init(matches: [LetterboxdMatch], lists letterboxdLists: [LetterboxdList] = []) {
+        let matchedPlans = matches.filter { $0.movie != nil }.map(\.plan)
+        // Films only on lists add list entries, not films, watches, or watchlist titles.
+        let matched = matchedPlans.filter { !$0.watches.isEmpty || $0.onWatchlist }
         matchedFilms = matched.count
         watches = matched.reduce(0) { $0 + $1.watches.count }
         ratings = matched.reduce(0) { $0 + $1.watches.filter { $0.stars != nil }.count }
         reviews = matched.reduce(0) { $0 + $1.watches.filter { $0.review != nil }.count }
         watchlist = matched.filter { $0.onWatchlist && $0.watches.isEmpty }.count
+        let matchedFilms = Set(matchedPlans.map(\.film))
+        lists = letterboxdLists.filter { $0.films.contains(where: matchedFilms.contains) }.count
         unmatched = matches.filter { $0.movie == nil }.map(\.plan.film)
     }
 }
