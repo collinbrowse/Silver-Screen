@@ -677,8 +677,12 @@ def fetch_image(path: str, size: str, opener=None) -> str:
     if not os.path.exists(local):
         os.makedirs(os.path.dirname(local), exist_ok=True)
         request = urllib.request.Request(f"{TMDB_IMAGES}/{size}{path}", headers={"User-Agent": "SilverScreen-marketing/1.0"})
-        with (opener or urllib.request.urlopen)(request, timeout=30) as response, open(local, "wb") as out:
+        # Written aside and moved into place, so a failed download never leaves a
+        # partial file that later runs would take as cached.
+        partial = local + ".part"
+        with (opener or urllib.request.urlopen)(request, timeout=30) as response, open(partial, "wb") as out:
             out.write(response.read())
+        os.replace(partial, local)
     return local
 
 
