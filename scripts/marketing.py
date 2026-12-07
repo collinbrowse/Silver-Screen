@@ -422,6 +422,7 @@ def demo_environment(step: dict) -> dict:
     env["SIMCTL_CHILD_SS_DEMO_SEED"] = os.path.join(STAGE, "titles.json")
     env["SIMCTL_CHILD_SS_DEMO_ROUTE"] = json.dumps(step.get("route") or {}, separators=(",", ":"))
     env["SIMCTL_CHILD_SS_DEMO_OPEN_LIST"] = step.get("openList", "")
+    env["SIMCTL_CHILD_SS_DEMO_GUIDE_SCOPE"] = step.get("guideScope", "")
     return env
 
 

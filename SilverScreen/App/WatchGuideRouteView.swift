@@ -7,6 +7,11 @@
 
 import SwiftUI
 
+extension EnvironmentValues {
+    /// The filter a watch guide screen opens with. Only demo launches set it.
+    @Entry var watchGuideOpeningScope: WatchGuideScope = .all
+}
+
 struct WatchGuideRouteView: View {
     @State private var viewModel: WatchGuideViewModel
     let lists: ListsRepository
@@ -21,14 +26,16 @@ struct WatchGuideRouteView: View {
         lists: ListsRepository,
         listsIndex: ListsIndex,
         imageLoader: ImageLoader,
-        router: NavigationRouter
+        router: NavigationRouter,
+        scope: WatchGuideScope = .all
     ) {
         _viewModel = State(
             initialValue: WatchGuideViewModel(
                 guideID: guideID,
                 guides: guides,
                 tvWatch: tvWatch,
-                listsIndex: listsIndex
+                listsIndex: listsIndex,
+                scope: scope
             )
         )
         self.lists = lists

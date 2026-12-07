@@ -143,13 +143,17 @@ final class WatchGuideViewModelTests: XCTestCase {
         XCTAssertEqual(guides.libraryGuides { _ in false }.map(\.id), ["finale"])
     }
 
-    private func viewModel(guides: WatchGuidesRepository = WatchGuideFixtures.repository()) -> WatchGuideViewModel {
+    private func viewModel(
+        guides: WatchGuidesRepository = WatchGuideFixtures.repository(),
+        scope: WatchGuideScope = .all
+    ) -> WatchGuideViewModel {
         let tvWatch = TVWatchRepository(store: InMemoryTVWatchStore(), lists: .empty(), logger: SilentLogger())
         return WatchGuideViewModel(
             guideID: "finale",
             guides: guides,
             tvWatch: tvWatch,
             listsIndex: ListsIndex(),
+            scope: scope,
             now: { [now] in now }
         )
     }
@@ -260,6 +264,15 @@ final class WatchGuideViewModelTests: XCTestCase {
         guard case .loaded(let content, .none) = viewModel.state else { return XCTFail("expected loaded") }
         XCTAssertEqual(content.progress.watched, 0)
         XCTAssertEqual(content.rows.count, 4)
+    }
+
+    func test_load_withEssentialsScope_opensOnEssentialsOnly() async {
+        let viewModel = viewModel(scope: .essentials)
+
+        await viewModel.load()
+
+        guard case .loaded(let content, _) = viewModel.state else { return XCTFail("expected loaded") }
+        XCTAssertEqual(content.rows.count, 2)
     }
 
     func test_load_opensInStoryOrder() async {

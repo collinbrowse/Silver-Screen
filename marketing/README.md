@@ -105,6 +105,7 @@ by default.
     Award screens use `{"awardFamily": {"_0": "academy"}}` and
     `{"awardTitles": {"_0": {"family": "academy", "category": "Best Picture"}}}`.
   - `openList`: open a seeded list by name instead (list ids change every launch).
+  - `guideScope`: `essentials` opens a watch guide with Essentials Only on.
   - `settle`: seconds to wait for artwork before the capture (default 7).
   - `caption`, `subcaption`: the text `frame` puts above the screenshot.
   - `devices`: a list of sets (`iphone`, `ipad`, `duo`, `duo-outer`) to limit a

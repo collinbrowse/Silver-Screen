@@ -27,14 +27,16 @@ final class WatchGuideViewModel {
     /// Story order on open. Release order lasts only while this screen is up.
     private var order: WatchGuideOrder
     private var hidesWatched: Bool
-    /// The full guide on open. Essentials lasts only while this screen is up.
-    private var scope: WatchGuideScope = .all
+    /// The full guide on open (marketing captures may ask for Essentials). A change
+    /// lasts only while this screen is up.
+    private var scope: WatchGuideScope
 
     init(
         guideID: String,
         guides: WatchGuidesRepository,
         tvWatch: TVWatchRepository,
         listsIndex: ListsIndex,
+        scope: WatchGuideScope = .all,
         now: @escaping () -> Date = Date.init
     ) {
         self.guideID = guideID
@@ -44,6 +46,7 @@ final class WatchGuideViewModel {
         self.now = now
         self.order = .story
         self.hidesWatched = false
+        self.scope = scope
         self.isInLibrary = guides.isInLibrary(id: guideID)
     }
 
