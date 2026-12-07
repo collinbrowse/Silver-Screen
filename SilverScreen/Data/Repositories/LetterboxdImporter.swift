@@ -4,7 +4,7 @@
 //
 //  Turns a Letterboxd export into Silver Screen watches: matches each film to a TMDB
 //  movie by name and year, then logs its diary watches (dates, ratings, rewatches,
-//  reviews) and watchlist through the same repositories the app writes with.
+//  reviews), watchlist, and lists through the same repositories the app writes with.
 //  Importing the same export twice adds nothing the second time.
 //
 
@@ -22,7 +22,15 @@ struct LetterboxdImportSummary: Sendable, Equatable {
     var watchesAdded = 0
     /// Films that gained at least one watch (and so are on Watched).
     var filmsLogged = 0
+    /// Added watches that carry a score. A rating is saved on its watch, not on its own.
+    var ratingsAdded = 0
+    /// Added watches that carry review text.
+    var reviewsAdded = 0
     var watchlistAdded = 0
+    /// Custom lists made for Letterboxd lists. A list already imported is reused, not counted.
+    var listsCreated = 0
+    /// Titles put on those lists.
+    var listTitlesAdded = 0
     /// Matched films the library already had everything for.
     var alreadyInLibrary = 0
     /// Films TMDB search found nothing for, so nothing was written.
@@ -92,10 +100,12 @@ actor LetterboxdImporter {
         return matches
     }
 
-    /// Writes every matched film. Each film is its own write, so one failure is counted
-    /// and the import carries on. `progress` gets the count finished so far.
+    /// Writes every matched film, then fills one custom list per Letterboxd list with its
+    /// matched films. Each film and each list is its own write, so one failure is counted
+    /// and the import carries on. `progress` gets the count of films finished so far.
     func apply(
         _ matches: [LetterboxdMatch],
+        lists letterboxdLists: [LetterboxdList] = [],
         progress: @Sendable (Int) async -> Void = { _ in }
     ) async throws -> LetterboxdImportSummary {
         var summary = LetterboxdImportSummary()
@@ -117,7 +127,36 @@ actor LetterboxdImporter {
             }
             await progress(index + 1)
         }
+        try await writeLists(letterboxdLists, matches: matches, into: &summary)
         return summary
+    }
+
+    /// Fills a custom list for each Letterboxd list that has at least one matched film.
+    private func writeLists(
+        _ letterboxdLists: [LetterboxdList],
+        matches: [LetterboxdMatch],
+        into summary: inout LetterboxdImportSummary
+    ) async throws {
+        guard !letterboxdLists.isEmpty else { return }
+        var movieByFilm: [LetterboxdFilm: Movie] = [:]
+        for match in matches {
+            if let movie = match.movie { movieByFilm[match.plan.film] = movie }
+        }
+        for list in letterboxdLists {
+            try Task.checkCancellation()
+            let drafts = list.films.compactMap { movieByFilm[$0]?.listItem() }
+            guard !drafts.isEmpty else { continue }
+            do {
+                let result = try await lists.importList(named: list.name, drafts: drafts, at: now())
+                if result.created { summary.listsCreated += 1 }
+                summary.listTitlesAdded += result.added
+            } catch is CancellationError {
+                throw CancellationError()
+            } catch {
+                logger.error("Letterboxd list import write failed", category: .persistence)
+                summary.failed += 1
+            }
+        }
     }
 
     // MARK: - Matching
@@ -169,14 +208,18 @@ actor LetterboxdImporter {
         watchlistID: UUID?,
         into summary: inout LetterboxdImportSummary
     ) async throws {
+        // A film that is only on lists is written with its list, not here.
+        guard !plan.watches.isEmpty || plan.onWatchlist else { return }
         let draft = movie.listItem()
         let entries = plan.watches.map { diaryEntry(for: $0, movie: movie) }
         var wroteSomething = false
         if !entries.isEmpty {
             let added = try await watches.importMovieWatches(draft, entries: entries)
-            if added > 0 {
-                summary.watchesAdded += added
+            if !added.isEmpty {
+                summary.watchesAdded += added.count
                 summary.filmsLogged += 1
+                summary.ratingsAdded += added.filter { $0.score != nil }.count
+                summary.reviewsAdded += added.filter { !($0.review ?? "").isEmpty }.count
                 wroteSomething = true
             }
         }

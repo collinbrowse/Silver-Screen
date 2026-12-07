@@ -2674,30 +2674,30 @@
         }
       }
     },
-    "Bring your Letterboxd diary, ratings, reviews, and watchlist into Silver Screen. Watch dates and rewatches come with them.": {
+    "Bring your Letterboxd diary, ratings, reviews, watchlist, and lists into Silver Screen. Watch dates and rewatches come with them.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Übernimm dein Letterboxd-Tagebuch, deine Bewertungen, Rezensionen und deine Merkliste in Silver Screen – samt Sichtungsdaten und Wiederholungen."
+            "value": "Übernimm dein Letterboxd-Tagebuch, deine Bewertungen, Rezensionen, deine Merkliste und deine Listen in Silver Screen – samt Sichtungsdaten und Wiederholungen."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Trae a Silver Screen tu diario, calificaciones, reseñas y lista de Letterboxd. Las fechas y los nuevos visionados vienen incluidos."
+            "value": "Trae a Silver Screen tu diario, calificaciones, reseñas, lista para ver y listas de Letterboxd. Las fechas y los nuevos visionados vienen incluidos."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Importez dans Silver Screen votre journal, vos notes, vos critiques et votre liste Letterboxd, avec les dates de visionnage et les revisionnages."
+            "value": "Importez dans Silver Screen votre journal, vos notes, vos critiques, votre liste à voir et vos listes Letterboxd, avec les dates de visionnage et les revisionnages."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Traga para o Silver Screen seu diário, avaliações, resenhas e lista do Letterboxd. As datas e novas sessões vêm junto."
+            "value": "Traga para o Silver Screen seu diário, avaliações, resenhas, lista para assistir e listas do Letterboxd. As datas e novas sessões vêm junto."
           }
         }
       }
@@ -5450,6 +5450,62 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lista indisponível"
+          }
+        }
+      }
+    },
+    "Lists": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listes"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listas"
+          }
+        }
+      }
+    },
+    "Lists created": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erstellte Listen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listas creadas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listes créées"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listas criadas"
           }
         }
       }
@@ -8838,6 +8894,34 @@
         }
       }
     },
+    "Ratings added": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hinzugefügte Bewertungen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calificaciones añadidas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notes ajoutées"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avaliações adicionadas"
+          }
+        }
+      }
+    },
     "Ready to Import": {
       "localizations": {
         "de": {
@@ -9484,6 +9568,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Resenhas"
+          }
+        }
+      }
+    },
+    "Reviews added": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hinzugefügte Rezensionen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reseñas añadidas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Critiques ajoutées"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resenhas adicionadas"
           }
         }
       }
@@ -12466,6 +12578,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dica %@"
+          }
+        }
+      }
+    },
+    "Titles added to lists": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zu Listen hinzugefügte Titel"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Títulos añadidos a listas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Titres ajoutés aux listes"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Títulos adicionados às listas"
           }
         }
       }

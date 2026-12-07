@@ -106,6 +106,7 @@ struct DiaryView: View {
         LogRewatchButton {
             Task { await viewModel.beginRewatch() }
         }
+        .padding(.vertical, 8)
     }
 
     private func list(_ months: [DiaryMonth]) -> some View {

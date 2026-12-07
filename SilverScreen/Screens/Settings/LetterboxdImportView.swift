@@ -57,7 +57,7 @@ struct LetterboxdImportView: View {
 
     private var instructions: some View {
         Section {
-            Text("Bring your Letterboxd diary, ratings, reviews, and watchlist into Silver Screen. Watch dates and rewatches come with them.")
+            Text("Bring your Letterboxd diary, ratings, reviews, watchlist, and lists into Silver Screen. Watch dates and rewatches come with them.")
             Text("1. On letterboxd.com, open Settings → Data → Export Your Data.\n2. Open the ZIP in Files to unzip it.\n3. Choose the unzipped folder, or its CSV files.")
                 .foregroundStyle(DesignTheme.textSecondary)
             Button("Choose Export…", systemImage: "folder") { isPicking = true }
@@ -89,10 +89,11 @@ struct LetterboxdImportView: View {
             LabeledContent("Ratings", value: "\(review.ratings)")
             LabeledContent("Reviews", value: "\(review.reviews)")
             LabeledContent("Watchlist", value: "\(review.watchlist)")
+            LabeledContent("Lists", value: "\(review.lists)")
             Button("Import", systemImage: "square.and.arrow.down") {
                 Task { await viewModel.confirm() }
             }
-            .disabled(review.matchedFilms == 0)
+            .disabled(review.matchedFilms == 0 && review.lists == 0)
         }
         unmatchedSection(review.unmatched)
         Section {
@@ -105,7 +106,11 @@ struct LetterboxdImportView: View {
         Section("Imported") {
             LabeledContent("Films logged", value: "\(summary.filmsLogged)")
             LabeledContent("Watches added", value: "\(summary.watchesAdded)")
+            LabeledContent("Ratings added", value: "\(summary.ratingsAdded)")
+            LabeledContent("Reviews added", value: "\(summary.reviewsAdded)")
             LabeledContent("Added to Watchlist", value: "\(summary.watchlistAdded)")
+            LabeledContent("Lists created", value: "\(summary.listsCreated)")
+            LabeledContent("Titles added to lists", value: "\(summary.listTitlesAdded)")
             if summary.alreadyInLibrary > 0 {
                 LabeledContent("Already in your library", value: "\(summary.alreadyInLibrary)")
             }

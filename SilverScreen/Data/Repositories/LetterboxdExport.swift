@@ -4,7 +4,8 @@
 //
 //  Reads the CSV files in a Letterboxd data export (Settings → Import & Export →
 //  Export Your Data) into one plan per film: its logged watches with dates, ratings,
-//  rewatch marks and reviews, plus whether it is on the watchlist. No TMDB ids live
+//  rewatch marks and reviews, plus whether it is on the watchlist. Each file in the
+//  export's lists/ folder becomes a `LetterboxdList`. No TMDB ids live
 //  in the export, so films are keyed by name and year until `LetterboxdImporter`
 //  matches them.
 //
@@ -37,6 +38,21 @@ struct LetterboxdFilmPlan: Sendable, Equatable {
     var onWatchlist: Bool
 }
 
+/// A list from the export's `lists/` folder, films in the list's own order.
+struct LetterboxdList: Sendable, Equatable {
+    let name: String
+    let films: [LetterboxdFilm]
+}
+
+/// The CSV text read from what the person picked.
+struct LetterboxdExportContents: Sendable, Equatable {
+    var files: [LetterboxdFile: String] = [:]
+    /// One CSV per list, as found in `lists/` or picked directly.
+    var lists: [String] = []
+
+    var isEmpty: Bool { files.isEmpty && lists.isEmpty }
+}
+
 /// The files Letterboxd puts in its export ZIP that the import reads.
 enum LetterboxdFile: String, CaseIterable, Sendable {
     case diary = "diary.csv"
@@ -48,9 +64,14 @@ enum LetterboxdFile: String, CaseIterable, Sendable {
 
 enum LetterboxdExport {
     /// Builds one plan per film from the export's CSV text, keyed by file. Unknown or
-    /// missing files are fine; a film only in `watchlist.csv` gets no watches. Plans
-    /// come back in the order their films first appear.
-    static func plans(from files: [LetterboxdFile: String]) -> [LetterboxdFilmPlan] {
+    /// missing files are fine; a film only in `watchlist.csv` gets no watches. A film
+    /// that is only on `lists` gets a plan with no watches and no watchlist mark, so it
+    /// is matched on TMDB but adds nothing but its list memberships. Plans come back in
+    /// the order their films first appear.
+    static func plans(
+        from files: [LetterboxdFile: String],
+        lists: [LetterboxdList] = []
+    ) -> [LetterboxdFilmPlan] {
         var order: [LetterboxdFilm] = []
         var plans: [LetterboxdFilm: LetterboxdFilmPlan] = [:]
         func plan(for film: LetterboxdFilm) -> LetterboxdFilmPlan {
@@ -161,6 +182,10 @@ enum LetterboxdExport {
             plans[film] = entry
         }
 
+        for film in lists.flatMap(\.films) {
+            plans[film] = plan(for: film)
+        }
+
         return order.compactMap { film in
             plans[film].map { plan in
                 var sorted = plan
@@ -169,6 +194,43 @@ enum LetterboxdExport {
             }
         }
     }
+
+    /// Reads one file from the export's `lists/` folder: a `Letterboxd list export` line,
+    /// a one-row block with the list's name, a blank line, then one row per film. Rows
+    /// keep the list's order (by `Position` when the list is ranked). Nil when the text
+    /// is not a list export or the list has no name.
+    static func list(from text: String) -> LetterboxdList? {
+        let rows = parseCSV(text)
+        guard let marker = rows.first?.first, marker.hasPrefix(listMarker) else { return nil }
+        // The name block's header has Date and Name; the films' header has Name and Year.
+        guard let infoHeader = rows.firstIndex(where: { $0.contains("Date") && $0.contains("Name") }),
+              infoHeader + 1 < rows.count,
+              let nameColumn = rows[infoHeader].firstIndex(of: "Name"),
+              nameColumn < rows[infoHeader + 1].count,
+              let name = nonEmpty(rows[infoHeader + 1][nameColumn])
+        else {
+            return nil
+        }
+        var films: [(position: Int, film: LetterboxdFilm)] = []
+        if let filmHeader = rows.indices.dropFirst(infoHeader + 2).first(where: {
+            rows[$0].contains("Name") && rows[$0].contains("Year")
+        }) {
+            for (index, row) in records(rows: Array(rows[filmHeader...])).enumerated() {
+                guard let film = row.film else { continue }
+                films.append((row["Position"].flatMap { Int($0) } ?? index, film))
+            }
+        }
+        var seen = Set<LetterboxdFilm>()
+        let ordered = films
+            .enumerated()
+            .sorted { ($0.element.position, $0.offset) < ($1.element.position, $1.offset) }
+            .map(\.element.film)
+            .filter { seen.insert($0).inserted }
+        return LetterboxdList(name: name, films: ordered)
+    }
+
+    /// First cell of every list export.
+    static let listMarker = "Letterboxd list export"
 
     /// Which export file a picked file is, by name. Nil for anything else (likes, lists).
     static func file(named name: String) -> LetterboxdFile? {
@@ -191,7 +253,11 @@ enum LetterboxdExport {
     /// Rows of `text` keyed by its first line. Nil text gives no rows.
     static func records(_ text: String?) -> [Record] {
         guard let text else { return [] }
-        let rows = parseCSV(text)
+        return records(rows: parseCSV(text))
+    }
+
+    /// Parsed rows keyed by the first one.
+    static func records(rows: [[String]]) -> [Record] {
         guard let header = rows.first else { return [] }
         let columns = header.map { $0.trimmingCharacters(in: .whitespaces) }
         return rows.dropFirst().compactMap { row in
@@ -284,26 +350,42 @@ private extension DiaryDay {
 
 extension LetterboxdExport {
     /// Reads the export's CSV files from what the person picked: the files themselves, or
-    /// the unzipped export folder. Files the import doesn't use, and any it can't read,
-    /// are skipped, so an empty result means "no Letterboxd files here".
-    static func read(urls: [URL], fileManager: FileManager = .default) -> [LetterboxdFile: String] {
-        var files: [LetterboxdFile: String] = [:]
+    /// the unzipped export folder (and its `lists/` folder). A list file is known by its
+    /// first line, since each one is named after its list. Files the import doesn't use,
+    /// and any it can't read, are skipped, so an empty result means "no Letterboxd files here".
+    static func read(urls: [URL], fileManager: FileManager = .default) -> LetterboxdExportContents {
+        var contents = LetterboxdExportContents()
         for url in urls {
             let scoped = url.startAccessingSecurityScopedResource()
             defer {
                 if scoped { url.stopAccessingSecurityScopedResource() }
             }
-            let isDirectory = (try? url.resourceValues(forKeys: [.isDirectoryKey]).isDirectory) ?? false
-            let candidates = isDirectory
-                ? (try? fileManager.contentsOfDirectory(at: url, includingPropertiesForKeys: nil)) ?? []
-                : [url]
-            for candidate in candidates {
-                guard let kind = file(named: candidate.lastPathComponent),
-                      let text = try? String(contentsOf: candidate, encoding: .utf8)
-                else { continue }
-                files[kind] = text
+            var candidates: [URL] = []
+            if isDirectory(url) {
+                let children = (try? fileManager.contentsOfDirectory(at: url, includingPropertiesForKeys: nil)) ?? []
+                for child in children {
+                    if child.lastPathComponent.lowercased() == "lists", isDirectory(child) {
+                        candidates += (try? fileManager.contentsOfDirectory(at: child, includingPropertiesForKeys: nil)) ?? []
+                    } else {
+                        candidates.append(child)
+                    }
+                }
+            } else {
+                candidates = [url]
+            }
+            for candidate in candidates where candidate.pathExtension.lowercased() == "csv" {
+                guard let text = try? String(contentsOf: candidate, encoding: .utf8) else { continue }
+                if let kind = file(named: candidate.lastPathComponent) {
+                    contents.files[kind] = text
+                } else if text.trimmingCharacters(in: CharacterSet(charactersIn: "\u{FEFF}")).hasPrefix(listMarker) {
+                    contents.lists.append(text)
+                }
             }
         }
-        return files
+        return contents
+    }
+
+    private static func isDirectory(_ url: URL) -> Bool {
+        (try? url.resourceValues(forKeys: [.isDirectoryKey]).isDirectory) ?? false
     }
 }

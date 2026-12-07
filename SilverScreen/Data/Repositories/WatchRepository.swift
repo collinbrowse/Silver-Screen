@@ -171,15 +171,15 @@ actor WatchRepository {
     /// Saves imported watches of one movie in a single diary write, puts it on Watched,
     /// and brings the title's rating in line. Skips any watch the diary already has: a
     /// dated watch on a day already logged, or an undated watch of a movie that already
-    /// has one. So importing the same export twice adds nothing. Returns how many were added.
-    func importMovieWatches(_ draft: ListItemDraft, entries: [DiaryEntry]) async throws -> Int {
+    /// has one. So importing the same export twice adds nothing. Returns the watches added.
+    func importMovieWatches(_ draft: ListItemDraft, entries: [DiaryEntry]) async throws -> [DiaryEntry] {
         let subject = DiarySubject.movie(draft.id)
         let existing = try await watches(of: subject)
         let existingDays = Set(existing.filter(\.isDateKnown).map(\.watchedOn))
         let fresh = entries.filter { entry in
             entry.isDateKnown ? !existingDays.contains(entry.watchedOn) : existing.isEmpty
         }
-        guard !fresh.isEmpty else { return 0 }
+        guard !fresh.isEmpty else { return [] }
         let saved = try await diary.save(contentsOf: fresh)
         do {
             let firstDay = fresh.filter(\.isDateKnown).map(\.watchedOn).min()
@@ -189,7 +189,7 @@ actor WatchRepository {
             throw error
         }
         await syncTitleRating(for: subject)
-        return saved.count
+        return saved
     }
 
     /// Sets the rating and review of a title's newest rated watch, or its newest watch.

@@ -83,6 +83,39 @@ final class LetterboxdExportTests: XCTestCase {
         XCTAssertTrue(plans.isEmpty)
     }
 
+    func test_list_readsNameAndFilmsInPositionOrder() throws {
+        let text = [
+            "Letterboxd list export v7",
+            "Date,Name,Tags,URL,Description",
+            "2024-03-01,Best of the 90s,,https://boxd.it/abc,\"Ranked, roughly.\nSecond line\"",
+            "",
+            "Position,Name,Year,URL,Description",
+            "2,Fargo,1996,https://boxd.it/f,",
+            "1,Heat,1995,https://boxd.it/h,\"Pacino, De Niro\"",
+            "3,Heat,1995,https://boxd.it/h,",
+        ].joined(separator: "\r\n")
+
+        let list = try XCTUnwrap(LetterboxdExport.list(from: text))
+
+        XCTAssertEqual(list.name, "Best of the 90s")
+        XCTAssertEqual(list.films, [LetterboxdFilm(name: "Heat", year: 1995), LetterboxdFilm(name: "Fargo", year: 1996)])
+    }
+
+    func test_list_notAListExport_isNil() {
+        XCTAssertNil(LetterboxdExport.list(from: "Date,Name,Year,Letterboxd URI\n2023-05-01,Heat,1995,u\n"))
+    }
+
+    func test_plans_listOnlyFilm_getsPlanWithNothingToLog() {
+        let plans = LetterboxdExport.plans(
+            from: [.watchlist: "Date,Name,Year,Letterboxd URI\n2023-05-01,Heat,1995,u\n"],
+            lists: [LetterboxdList(name: "Faves", films: [LetterboxdFilm(name: "Heat", year: 1995), LetterboxdFilm(name: "Fargo", year: 1996)])]
+        )
+
+        XCTAssertEqual(plans.map(\.film.name), ["Heat", "Fargo"])
+        XCTAssertEqual(plans.last, LetterboxdFilmPlan(film: LetterboxdFilm(name: "Fargo", year: 1996), watches: [], onWatchlist: false))
+        XCTAssertTrue(plans.first?.onWatchlist == true)
+    }
+
     func test_file_matchesExportNamesIgnoringCase() {
         XCTAssertEqual(LetterboxdExport.file(named: "Diary.CSV"), .diary)
         XCTAssertNil(LetterboxdExport.file(named: "likes.csv"))
@@ -137,7 +170,7 @@ final class LetterboxdImporterTests: XCTestCase {
         let matches = try await harness.importer.match(plans)
         let summary = try await harness.importer.apply(matches)
 
-        XCTAssertEqual(summary, LetterboxdImportSummary(watchesAdded: 1, filmsLogged: 1, watchlistAdded: 1))
+        XCTAssertEqual(summary, LetterboxdImportSummary(watchesAdded: 1, filmsLogged: 1, ratingsAdded: 1, reviewsAdded: 1, watchlistAdded: 1))
         let stored = await harness.diaryStore.entries
         XCTAssertEqual(stored.count, 1)
         XCTAssertEqual(stored.first?.subject, .movie(329865))
@@ -196,6 +229,62 @@ final class LetterboxdImporterTests: XCTestCase {
         } catch {
             XCTAssertEqual(error as? AppError, .offline)
         }
+    }
+
+    func test_apply_lists_createsCustomListInOrderAndReimportAddsNothing() async throws {
+        let harness = ImportHarness(searchPages: [])
+        let heat = LetterboxdFilm(name: "Heat", year: 1995)
+        let fargo = LetterboxdFilm(name: "Fargo", year: 1996)
+        let missing = LetterboxdFilm(name: "Obscure Short", year: 1971)
+        let matches = [
+            LetterboxdMatch(plan: LetterboxdFilmPlan(film: heat, watches: [], onWatchlist: false), movie: movie(949, "Heat")),
+            LetterboxdMatch(plan: LetterboxdFilmPlan(film: fargo, watches: [], onWatchlist: false), movie: movie(275, "Fargo")),
+            LetterboxdMatch(plan: LetterboxdFilmPlan(film: missing, watches: [], onWatchlist: false), movie: nil),
+        ]
+        let lists = [LetterboxdList(name: "Best of the 90s", films: [fargo, missing, heat])]
+
+        let first = try await harness.importer.apply(matches, lists: lists)
+        let second = try await harness.importer.apply(matches, lists: lists)
+
+        XCTAssertEqual(first, LetterboxdImportSummary(listsCreated: 1, listTitlesAdded: 2, unmatched: [missing]))
+        XCTAssertEqual(second, LetterboxdImportSummary(unmatched: [missing]))
+        let snapshot = try await harness.lists.snapshot()
+        let custom = snapshot.lists.filter { !$0.isSystem }
+        XCTAssertEqual(custom.map(\.name), ["Best of the 90s"])
+        let entries = snapshot.entries.filter { $0.listID == custom.first?.id }.sorted { $0.position < $1.position }
+        XCTAssertEqual(entries.map(\.itemID), [275, 949])
+        let diary = await harness.diaryStore.entries
+        XCTAssertTrue(diary.isEmpty)
+    }
+
+    func test_importList_nameOfSystemList_getsLetterboxdSuffix() async throws {
+        let harness = ImportHarness(searchPages: [])
+
+        let result = try await harness.lists.importList(named: "Watchlist", drafts: [movie(949, "Heat").listItem()])
+
+        XCTAssertEqual(result.list.name, "Watchlist (Letterboxd)")
+        XCTAssertTrue(result.created)
+        XCTAssertEqual(result.added, 1)
+    }
+
+    func test_viewModel_listOnlyExport_reviewCountsListAndCanImport() async {
+        let harness = ImportHarness(searchPages: [ImportHarness.page([(949, "Heat", "1995-12-15")])])
+        let viewModel = LetterboxdImportViewModel(importer: harness.importer)
+        let list = "Letterboxd list export v7\nDate,Name,Tags,URL,Description\n2024-03-01,Faves,,u,\n\nPosition,Name,Year,URL,Description\n1,Heat,1995,u,\n"
+
+        await viewModel.load(files: [:], lists: [list])
+        guard case .review(let review) = viewModel.phase else {
+            return XCTFail("Expected review, got \(viewModel.phase)")
+        }
+        XCTAssertEqual(review.matchedFilms, 0)
+        XCTAssertEqual(review.lists, 1)
+        await viewModel.confirm()
+
+        XCTAssertEqual(viewModel.phase, .finished(LetterboxdImportSummary(listsCreated: 1, listTitlesAdded: 1)))
+    }
+
+    private func movie(_ id: Int, _ title: String) -> Movie {
+        Movie(id: id, title: title, posterPath: nil, releaseDate: nil, voteAverage: 7, genreIDs: [])
     }
 
     func test_viewModel_emptyFiles_isNothingFound() async {
