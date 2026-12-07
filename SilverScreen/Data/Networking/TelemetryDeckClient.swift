@@ -13,6 +13,7 @@
 import CryptoKit
 import Foundation
 import os
+import StoreKit
 
 /// Where the app ID comes from and where signals go.
 enum TelemetryDeckConfiguration {
@@ -38,10 +39,27 @@ struct TelemetryDeckSignal: Encodable, Equatable, Sendable {
     /// New for each `sessionStarted`, so TelemetryDeck can count sessions.
     let sessionID: String
     let type: String
-    /// True in Debug builds. TelemetryDeck keeps test signals out of production charts.
-    let isTestMode: Bool
+    /// True in Debug and TestFlight builds. TelemetryDeck keeps test signals out of
+    /// production charts.
+    var isTestMode: Bool
     /// Flat strings only: app, OS, and device details plus retention counts, never user content.
     let payload: [String: String]
+}
+
+/// Whether this install runs from TestFlight, which StoreKit reports as the sandbox
+/// environment. TestFlight and the App Store ship the same Release binary, so only a
+/// runtime check can tell them apart.
+enum TelemetryDeckDistribution {
+    /// True for TestFlight and Xcode installs, false for the App Store, nil when StoreKit
+    /// cannot answer yet. The signature is not verified: a forged answer only moves one
+    /// install's analytics into test mode.
+    static func isTestInstall() async -> Bool? {
+        do {
+            return try await AppTransaction.shared.unsafePayloadValue.environment != .production
+        } catch {
+            return nil
+        }
+    }
 }
 
 /// Turns an event into a signal with this launch's fixed fields.
@@ -134,6 +152,9 @@ actor TelemetryDeckOutbox {
     /// Coalesces events that happen together (create a list and add a title) into one request.
     static let batchDelay: TimeInterval = 5
     static let maxRetryDelay: TimeInterval = 15 * 60
+    /// Uploads held while the distribution channel is unknown, before sending as built,
+    /// so a StoreKit that never answers cannot stop analytics for good.
+    static let maxUnknownChannelHolds = 3
 
     /// What one upload attempt means for the batch.
     enum UploadOutcome: Equatable {
@@ -152,17 +173,24 @@ actor TelemetryDeckOutbox {
     private var flushTask: Task<Void, Never>?
     private var isUploading = false
     private var consecutiveFailures = 0
+    /// Answers whether uploads belong in test mode on top of the factory's Debug flag:
+    /// true for TestFlight, nil when unknown. Asked before uploading until it answers.
+    private let resolveTestMode: @Sendable () async -> Bool?
+    private var resolvedTestMode: Bool?
+    private var unknownChannelHolds = 0
 
     init(
         client: any HTTPClient,
         preferences: AnalyticsPreferences,
         sleeper: any Sleeper = TaskSleeper(),
-        logger: any AppLogging
+        logger: any AppLogging,
+        resolveTestMode: @escaping @Sendable () async -> Bool? = { false }
     ) {
         self.client = client
         self.preferences = preferences
         self.sleeper = sleeper
         self.logger = logger
+        self.resolveTestMode = resolveTestMode
     }
 
     var pendingCount: Int { pending.count }
@@ -185,7 +213,12 @@ actor TelemetryDeckOutbox {
         let batch = pending
         pending.removeAll()
         isUploading = true
-        let outcome = await upload(batch)
+        let outcome: UploadOutcome
+        if let ready = await stamped(batch) {
+            outcome = await upload(ready)
+        } else {
+            outcome = .retryLater
+        }
         isUploading = false
 
         switch outcome {
@@ -253,6 +286,28 @@ actor TelemetryDeckOutbox {
     private func runScheduledFlush() async {
         flushTask = nil
         await flush()
+    }
+
+    /// The batch with `isTestMode` set when this is a TestFlight install. While the answer
+    /// is unknown, nil holds the batch for a retry, because the first batch carries the
+    /// new-install signal; after `maxUnknownChannelHolds` holds it goes as built.
+    private func stamped(_ batch: [TelemetryDeckSignal]) async -> [TelemetryDeckSignal]? {
+        if resolvedTestMode == nil {
+            resolvedTestMode = await resolveTestMode()
+            if resolvedTestMode == nil {
+                logger.debug("TelemetryDeck could not read the distribution channel", category: .networking)
+                guard unknownChannelHolds >= Self.maxUnknownChannelHolds else {
+                    unknownChannelHolds += 1
+                    return nil
+                }
+            }
+        }
+        guard resolvedTestMode == true else { return batch }
+        return batch.map { signal in
+            var signal = signal
+            signal.isTestMode = true
+            return signal
+        }
     }
 
     private func upload(_ batch: [TelemetryDeckSignal]) async -> UploadOutcome {
@@ -346,7 +401,7 @@ struct TelemetryDeckClient: AnalyticsClient {
     }
 
     /// The composition root's analytics. No usable app ID means `DisabledAnalytics`.
-    /// Debug builds send in TelemetryDeck's test mode.
+    /// Debug and TestFlight builds send in TelemetryDeck's test mode.
     static func live(
         infoDictionary: [String: Any],
         client: any HTTPClient,
@@ -378,7 +433,19 @@ struct TelemetryDeckClient: AnalyticsClient {
             ),
             preferences: preferences
         )
-        let outbox = TelemetryDeckOutbox(client: client, preferences: preferences, logger: logger)
+        // Debug builds are already in test mode; only Release asks StoreKit.
+        let resolveTestMode: @Sendable () async -> Bool?
+        if isTestMode {
+            resolveTestMode = { true }
+        } else {
+            resolveTestMode = { await TelemetryDeckDistribution.isTestInstall() }
+        }
+        let outbox = TelemetryDeckOutbox(
+            client: client,
+            preferences: preferences,
+            logger: logger,
+            resolveTestMode: resolveTestMode
+        )
         return TelemetryDeckClient(factory: factory, outbox: outbox, device: device)
     }
 }
