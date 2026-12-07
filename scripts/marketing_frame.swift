@@ -19,11 +19,14 @@ import SwiftUI
 
 /// One image to write. Sizes are pixels. `kind` is `screenshot` (default, one
 /// `input`), `header` (no input), `search` (one `input`, the phone shown), or
+/// `event` (`inputs`: a full-bleed background, then the posters along the strip;
+/// In-App Event card or details art, by its shape), or
 /// `header-motion`: `frames` PNGs of the header written into the `output` folder,
 /// with the film running `loops` pattern lengths along the strip over the loop.
 struct Job: Decodable {
     let kind: String?
     let input: String?
+    let inputs: [String]?
     let output: String
     let caption: String
     let subcaption: String?
@@ -388,6 +391,110 @@ struct HeaderArt: View {
     }
 }
 
+/// In-App Event media for a watch guide: the target film's key art full bleed,
+/// with a strip of film whose frames are the guide's essential posters running
+/// across the upper half, leading to the premiere. No text, since the App Store
+/// sets the event's badge, name, and short description over the lower part,
+/// which a gradient darkens. The card is 16:9 and the details page 9:16.
+struct EventArt: View {
+    let job: Job
+    /// Full-bleed background (the target's backdrop or poster).
+    let background: NSImage
+    /// Posters for the strip, in order.
+    let posters: [NSImage]
+
+    /// Apple publishes no exact safe area, so these follow observed App Store
+    /// layouts: the event's text and buttons can cover the bottom 40% and the top
+    /// 8%. The strip stays between them, tilt included.
+    static let coveredTop = 0.08
+    static let coveredBottom = 0.40
+
+    private var isPortrait: Bool { job.height > job.width }
+    /// Gentler on the wide card, where a steep tilt across 16:9 spans more height.
+    private var tilt: Double { isPortrait ? -6 : -4 }
+
+    var body: some View {
+        let unit = min(job.width, job.height) / 1080
+        let posterHeight = (isPortrait ? 340 : 300) * unit
+        let clearTop = job.height * Self.coveredTop
+        let clearBottom = job.height * (1 - Self.coveredBottom)
+        // Height the tilted strip covers across the canvas.
+        let radians = abs(tilt) * .pi / 180
+        let reach = (posterHeight + 92 * unit) / cos(radians) + job.width * tan(radians)
+        // The card centers the strip in the clear band; the details page rests it on
+        // the band's bottom so the key art's face shows above it.
+        let reelY = isPortrait ? clearBottom - reach / 2 : (clearTop + clearBottom) / 2
+        ZStack {
+            // The portrait key art is enlarged from the top so its title block falls
+            // off the bottom instead of under the App Store's text.
+            Image(nsImage: background)
+                .resizable()
+                .interpolation(.high)
+                .scaledToFill()
+                .frame(width: job.width, height: job.height * (isPortrait ? 1.32 : 1))
+                .frame(width: job.width, height: job.height, alignment: .top)
+                .clipped()
+            Palette.tealDeep.opacity(0.35)
+            PosterReel(posters: posters, posterHeight: posterHeight, unit: unit)
+                .rotationEffect(.degrees(tilt))
+                .position(x: job.width / 2, y: reelY)
+            // Darkens the bottom, where the App Store sets the event's text.
+            LinearGradient(
+                colors: [.clear, .black.opacity(0.85)],
+                startPoint: .init(x: 0.5, y: 1 - Self.coveredBottom),
+                endPoint: .bottom
+            )
+        }
+        .frame(width: job.width, height: job.height)
+        .clipped()
+    }
+}
+
+/// A straight piece of film with posters for frames and sprocket holes along
+/// both edges, wider than any canvas so it runs off both sides.
+struct PosterReel: View {
+    let posters: [NSImage]
+    let posterHeight: Double
+    let unit: Double
+
+    var body: some View {
+        let gap = 16 * unit
+        let rail = 46 * unit
+        let posterWidth = posterHeight * 2 / 3
+        let holes = Int((Double(posters.count) * (posterWidth + gap)) / (24 * unit)) + 1
+        VStack(spacing: 0) {
+            sprockets(count: holes)
+                .frame(height: rail)
+            HStack(spacing: gap) {
+                ForEach(posters.indices, id: \.self) { index in
+                    Image(nsImage: posters[index])
+                        .resizable()
+                        .interpolation(.high)
+                        .scaledToFill()
+                        .frame(width: posterWidth, height: posterHeight)
+                        .clipShape(RoundedRectangle(cornerRadius: 6 * unit))
+                }
+            }
+            .padding(.horizontal, gap / 2)
+            sprockets(count: holes)
+                .frame(height: rail)
+        }
+        .background(Color(white: 0.06))
+        .fixedSize()
+        .shadow(color: .black.opacity(0.6), radius: 40 * unit, y: 20 * unit)
+    }
+
+    private func sprockets(count: Int) -> some View {
+        HStack(spacing: 10 * unit) {
+            ForEach(0..<count, id: \.self) { _ in
+                RoundedRectangle(cornerRadius: 3 * unit)
+                    .fill(Color(white: 0.82))
+                    .frame(width: 14 * unit, height: 20 * unit)
+            }
+        }
+    }
+}
+
 /// Search results art (3:2): one phrase on the left and one phone on the right,
 /// like Apple's Forest Explorer and Airline examples.
 struct SearchArt: View {
@@ -505,7 +612,7 @@ func render(_ job: Job) throws {
         try renderHeaderMotion(job)
         return
     }
-    let images = try [job.input].compactMap { $0 }.map { path in
+    let images = try ([job.input].compactMap { $0 } + (job.inputs ?? [])).map { path in
         guard let image = NSImage(contentsOfFile: path) else {
             throw NSError(domain: "frame", code: 1, userInfo: [NSLocalizedDescriptionKey: "Unreadable \(path)"])
         }
@@ -517,6 +624,8 @@ func render(_ job: Job) throws {
             content = AnyView(HeaderArt(job: job))
         case "search":
             content = AnyView(SearchArt(job: job, screenshot: images[0]))
+        case "event":
+            content = AnyView(EventArt(job: job, background: images[0], posters: Array(images.dropFirst())))
         default:
             content = AnyView(FramedShot(job: job, screenshot: images[0]))
     }

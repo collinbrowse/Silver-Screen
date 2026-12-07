@@ -9,6 +9,21 @@
     "subcaption": "Every film and series before the big premiere, with what you've watched checked off.",
     "shot": "watch-guide"
   },
+  "event": {
+    "guide": "avengers-doomsday",
+    "posters": [
+      "Iron Man",
+      "The Avengers",
+      "Captain America: Civil War",
+      "Black Panther",
+      "Avengers: Infinity War",
+      "Avengers: Endgame",
+      "Spider-Man: No Way Home",
+      "Deadpool & Wolverine",
+      "Thunderbolts*",
+      "The Fantastic 4: First Steps"
+    ]
+  },
   "metadata": {
     "name": "Silver Screen: Movie & TV Log",
     "subtitle": "Rate & review movies & shows",

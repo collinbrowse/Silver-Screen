@@ -10,6 +10,7 @@ python3 scripts/marketing.py frame         # captioned App Store images
 python3 scripts/marketing.py header        # product page header + search results art
 python3 scripts/marketing.py header --motion  # ...plus the looping header video (needs ffmpeg)
 python3 scripts/marketing.py metadata      # store copy, checked (frame runs it too)
+python3 scripts/marketing.py event         # In-App Event card + details art (key art + poster reel)
 python3 scripts/marketing.py videos        # website clips + App Store app preview
 python3 scripts/marketing.py videos --reuse  # re-cut the last recording (no simulator)
 python3 scripts/release.py media           # plan the App Store Connect upload; --apply sends it
@@ -30,6 +31,7 @@ Everything lands in `marketing/output/` (gitignored):
 | `appstore/header/header-<appearance>.png` | 3840×1646 (21:9), opaque PNG | Product page header (iOS 27+) |
 | `appstore/header/header-motion-<appearance>.mp4` | 3840×1646 (21:9), 12 s at 30 fps, H.264, silent | Product page header video (iOS 27+) |
 | `appstore/header/search-<appearance>.png` | 3840×2560 (3:2), opaque PNG | Search results asset (iOS 27+) |
+| `appstore/event/event-card.png`, `event-details.png` | 1920×1080 and 1080×1920: the guide target's key art behind a strip of `event.posters`, no added text | In-App Event media; App Store Connect sets the event name and description over the lower part |
 | `appstore/metadata/*.txt` | Subtitle, promotional text, description, keywords; `metadata.md` shows them all with character counts | Paste into App Store Connect (not uploaded by `release.py media`) |
 | `raw/` | Unframed simulator captures | Website, press kit, README |
 | `video/iphone/dark/<clip>.mp4`, `.webm`, `.jpg` | Muted, looping, 720 px wide | Website |
@@ -123,6 +125,7 @@ by default.
   `subcaption`, and one phone showing the iPhone raw capture named in `shot`.
   Apple: no prices, URLs, awards you haven't won, or other platforms' logos. Check
   both in App Store Connect's Preview.
+- `event`: In-App Event art. `guide` is a `WatchGuides.json` id; its target's backdrop fills the card and its poster the details page. `posters` lists guide titles, in order, for the strip of film. Images come from TMDB once and are cached in `output/event/sources/`.
 - `metadata`: the store copy. `name` and `subtitle` (30 characters each),
   `promotionalText` (170), `description` (4,000), and `keywords` (a list, 100
   characters joined). `{featured}` becomes the first title a `fresh` shot opens and

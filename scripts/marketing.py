@@ -90,6 +90,10 @@ APPEARANCES = ("light", "dark")
 APP_NAME = "Silver Screen"
 # Apple's creative asset sizes (iOS 27): product page header and search results.
 BANNERS = {"header": (3840, 1646), "search": (3840, 2560)}
+# In-App Event media: the card (search results, product page, Today) and the
+# event details page. Apple's sizes; one appearance, since the store shows events
+# the same in light and dark.
+EVENT_MEDIA = {"card": (1920, 1080), "details": (1080, 1920)}
 # Header video: Apple takes 30 or 60 fps and 5 to 30 seconds, muted and looping.
 # `loops` is how many times the film strip's pattern runs past in that time; a
 # whole number keeps the loop seamless.
@@ -640,6 +644,65 @@ def encode_header_motion(jobs: list[dict]) -> None:
         print(f"encoded {os.path.relpath(out_path, ROOT)}")
 
 
+TMDB_IMAGES = "https://image.tmdb.org/t/p"
+WATCH_GUIDES = os.path.join(ROOT, "SilverScreen", "Data", "Resources", "WatchGuides.json")
+
+
+def event_art_sources(config: dict) -> dict:
+    """TMDB image paths for the event art from `event` in titles.json: the guide's
+    target backdrop (card) and poster (details page), and the posters of the
+    titles named in `posters`, in that order, each looked up in the guide."""
+    event = config.get("event") or {}
+    with open(WATCH_GUIDES, encoding="utf-8") as handle:
+        guides = json.load(handle)["guides"]
+    guide = next((g for g in guides if g["id"] == event.get("guide")), None)
+    if guide is None:
+        sys.exit("titles.json `event.guide` must name a guide in WatchGuides.json.")
+    by_title = {}
+    for entry in guide["entries"]:
+        by_title.setdefault(entry["title"], entry)
+    missing = [title for title in event.get("posters", []) if not by_title.get(title, {}).get("posterPath")]
+    if missing or not event.get("posters"):
+        sys.exit(f"titles.json `event.posters` needs guide titles with posters; not found: {missing}")
+    return {
+        "card": guide["target"]["backdropPath"],
+        "details": guide["target"]["posterPath"],
+        "posters": [by_title[title]["posterPath"] for title in event["posters"]],
+    }
+
+
+def fetch_image(path: str, size: str, opener=None) -> str:
+    """A TMDB image saved under output/event/sources, downloaded once."""
+    local = os.path.join(OUTPUT, "event", "sources", size, path.lstrip("/"))
+    if not os.path.exists(local):
+        os.makedirs(os.path.dirname(local), exist_ok=True)
+        request = urllib.request.Request(f"{TMDB_IMAGES}/{size}{path}", headers={"User-Agent": "SilverScreen-marketing/1.0"})
+        # Written aside and moved into place, so a failed download never leaves a
+        # partial file that later runs would take as cached.
+        partial = local + ".part"
+        with (opener or urllib.request.urlopen)(request, timeout=30) as response, open(partial, "wb") as out:
+            out.write(response.read())
+        os.replace(partial, local)
+    return local
+
+
+def event_jobs(sources: dict, fetch=fetch_image) -> list[dict]:
+    """In-App Event card and details art: the target's key art behind a strip of
+    the guide's posters. No text, because the App Store draws the event's name
+    and description over it."""
+    posters = [fetch(path, "w500") for path in sources["posters"]]
+    return [{
+        "kind": "event",
+        "device": "iphone",
+        "appearance": "dark",
+        "inputs": [fetch(sources[name], "original"), *posters],
+        "output": os.path.join(OUTPUT, "appstore", "event", f"event-{name}.png"),
+        "caption": "",
+        "width": width,
+        "height": height,
+    } for name, (width, height) in EVENT_MEDIA.items()]
+
+
 def render_jobs(jobs: list[dict]) -> None:
     path = os.path.join(OUTPUT, "frame-jobs.json")
     os.makedirs(OUTPUT, exist_ok=True)
@@ -991,6 +1054,8 @@ def main(argv: list[str] | None = None) -> int:
     p_header.add_argument("--appearance", choices=[*APPEARANCES, "all"], default="all")
     p_header.add_argument("--motion", action="store_true", help="also render the looping header video")
 
+    sub.add_parser("event", help="In-App Event card and details art")
+
     p_videos = sub.add_parser("videos", help="record and encode the website tour")
     p_videos.add_argument("--device", choices=VIDEO_DEVICES, default="iphone")
     p_videos.add_argument("--appearance", choices=list(APPEARANCES), default="dark")
@@ -1030,6 +1095,8 @@ def main(argv: list[str] | None = None) -> int:
         write_metadata(load_config())
         if args.videos:
             record_tour("iphone", "dark", 720)
+    elif args.command == "event":
+        render_jobs(event_jobs(event_art_sources(load_config())))
     elif args.command == "header":
         appearances = list(APPEARANCES) if args.appearance == "all" else [args.appearance]
         config = load_config()

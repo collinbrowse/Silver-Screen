@@ -337,6 +337,25 @@ class BannerTests(unittest.TestCase):
         self.assertEqual(os.path.basename(search["input"]), "movie-rating.png")
         self.assertEqual(os.path.basename(search["output"]), "search-dark.png")
 
+    def test_event_jobs_put_backdrop_on_card_and_poster_on_details_page(self):
+        sources = {"card": "/back.jpg", "details": "/key.jpg", "posters": ["/a.jpg", "/b.jpg"]}
+        jobs = marketing.event_jobs(sources, fetch=lambda path, size: f"{size}{path}")
+        self.assertEqual([(j["kind"], j["width"], j["height"]) for j in jobs], [("event", 1920, 1080), ("event", 1080, 1920)])
+        self.assertEqual(jobs[0]["inputs"], ["original/back.jpg", "w500/a.jpg", "w500/b.jpg"])
+        self.assertEqual(jobs[1]["inputs"][0], "original/key.jpg")
+        self.assertEqual([os.path.basename(j["output"]) for j in jobs], ["event-card.png", "event-details.png"])
+
+    def test_event_art_sources_reads_posters_from_the_guide_in_config_order(self):
+        config = {"event": {"guide": "avengers-doomsday", "posters": ["Avengers: Endgame", "Iron Man"]}}
+        sources = marketing.event_art_sources(config)
+        self.assertEqual(len(sources["posters"]), 2)
+        self.assertTrue(all(path.startswith("/") for path in sources["posters"]))
+        self.assertTrue(sources["card"].startswith("/"))
+
+    def test_event_art_sources_with_an_unknown_title_exits(self):
+        with self.assertRaises(SystemExit):
+            marketing.event_art_sources({"event": {"guide": "avengers-doomsday", "posters": ["Not A Film"]}})
+
     def test_banner_jobs_without_the_search_capture_exits(self):
         with tempfile.TemporaryDirectory() as output:
             original = marketing.OUTPUT
