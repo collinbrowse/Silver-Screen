@@ -23,6 +23,9 @@ final class LibraryDetailViewModel {
     /// Whole-series episode progress per In Progress TV row, for the row's ring. Filled
     /// after the captions, from each show's season list; a show that fails to load has none.
     private(set) var progressRings: [String: EpisodeProgress] = [:]
+    /// Season lists already fetched for the rings, by series ID. Reloads after a remove,
+    /// move, or sort reuse them, so those actions do not wait on TMDB again.
+    private var seasonCache: [Int: [TVSeasonSummary]] = [:]
 
     let listID: UUID
     private let lists: ListsRepository
@@ -77,6 +80,7 @@ final class LibraryDetailViewModel {
                 userScores = [:]
                 progressCaptions = [:]
                 progressAnchors = [:]
+                progressRings = [:]
                 return
             }
             let entries = LibraryOrdering.displayed(snapshot.entries, list: list)
@@ -252,29 +256,35 @@ final class LibraryDetailViewModel {
         }
     }
 
-    /// Fetches each show's season list in parallel and measures the ledger against it.
+    /// Measures the ledger against each show's season list, fetching in parallel only the
+    /// lists not already cached. A show whose list fails to load gets no ring.
     private func rings(
         for entries: [ListEntry],
         states: [Int: TVSeriesWatchState]
     ) async -> [String: EpisodeProgress] {
         guard let shows else { return [:] }
-        let work = entries.compactMap { entry in states[entry.itemID].map { (entry.itemKey, $0) } }
-        return await withTaskGroup(of: (String, EpisodeProgress)?.self) { group in
-            for (key, state) in work {
+        let missing = Set(entries.compactMap { states[$0.itemID]?.seriesID }).subtracting(seasonCache.keys)
+        let fetched = await withTaskGroup(of: (Int, [TVSeasonSummary])?.self) { group in
+            for seriesID in missing {
                 group.addTask {
-                    guard let seasons = try? await shows.seriesCatalog(id: state.seriesID).seasons else {
-                        return nil
-                    }
-                    let progress = state.episodeProgress(against: seasons)
-                    return progress.total > 0 ? (key, progress) : nil
+                    guard let seasons = try? await shows.seriesCatalog(id: seriesID).seasons else { return nil }
+                    return (seriesID, seasons)
                 }
             }
-            var rings: [String: EpisodeProgress] = [:]
+            var fetched: [Int: [TVSeasonSummary]] = [:]
             for await result in group {
-                if let (key, progress) = result { rings[key] = progress }
+                if let (seriesID, seasons) = result { fetched[seriesID] = seasons }
             }
-            return rings
+            return fetched
         }
+        seasonCache.merge(fetched) { _, new in new }
+        var rings: [String: EpisodeProgress] = [:]
+        for entry in entries {
+            guard let state = states[entry.itemID], let seasons = seasonCache[state.seriesID] else { continue }
+            let progress = state.episodeProgress(against: seasons)
+            if progress.total > 0 { rings[entry.itemKey] = progress }
+        }
+        return rings
     }
 
     private func fail(with error: AppError) {
