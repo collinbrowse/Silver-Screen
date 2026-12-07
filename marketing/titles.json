@@ -59,7 +59,7 @@
       "id": "watch-guide",
       "fresh": true,
       "caption": "Catch up, in order",
-      "subcaption": "Every film and series, with your progress",
+      "subcaption": "The titles that matter, with your progress",
       "route": {
         "selectedTab": "search",
         "searchPath": [
@@ -70,7 +70,8 @@
           }
         ]
       },
-      "settle": 10
+      "settle": 10,
+      "guideScope": "essentials"
     },
     {
       "id": "awards",
