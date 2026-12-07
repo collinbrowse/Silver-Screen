@@ -50,12 +50,12 @@ struct TelemetryDeckSignal: Encodable, Equatable, Sendable {
 /// environment. TestFlight and the App Store ship the same Release binary, so only a
 /// runtime check can tell them apart.
 enum TelemetryDeckDistribution {
-    /// True for TestFlight, false for the App Store and Xcode installs, nil when StoreKit
+    /// True for TestFlight and Xcode installs, false for the App Store, nil when StoreKit
     /// cannot answer yet. The signature is not verified: a forged answer only moves one
     /// install's analytics into test mode.
-    static func isTestFlight() async -> Bool? {
+    static func isTestInstall() async -> Bool? {
         do {
-            return try await AppTransaction.shared.unsafePayloadValue.environment == .sandbox
+            return try await AppTransaction.shared.unsafePayloadValue.environment != .production
         } catch {
             return nil
         }
@@ -152,6 +152,9 @@ actor TelemetryDeckOutbox {
     /// Coalesces events that happen together (create a list and add a title) into one request.
     static let batchDelay: TimeInterval = 5
     static let maxRetryDelay: TimeInterval = 15 * 60
+    /// Uploads held while the distribution channel is unknown, before sending as built,
+    /// so a StoreKit that never answers cannot stop analytics for good.
+    static let maxUnknownChannelHolds = 3
 
     /// What one upload attempt means for the batch.
     enum UploadOutcome: Equatable {
@@ -174,6 +177,7 @@ actor TelemetryDeckOutbox {
     /// true for TestFlight, nil when unknown. Asked before uploading until it answers.
     private let resolveTestMode: @Sendable () async -> Bool?
     private var resolvedTestMode: Bool?
+    private var unknownChannelHolds = 0
 
     init(
         client: any HTTPClient,
@@ -209,7 +213,12 @@ actor TelemetryDeckOutbox {
         let batch = pending
         pending.removeAll()
         isUploading = true
-        let outcome = await upload(await stamped(batch))
+        let outcome: UploadOutcome
+        if let ready = await stamped(batch) {
+            outcome = await upload(ready)
+        } else {
+            outcome = .retryLater
+        }
         isUploading = false
 
         switch outcome {
@@ -279,13 +288,18 @@ actor TelemetryDeckOutbox {
         await flush()
     }
 
-    /// The batch with `isTestMode` set when this is a TestFlight install. An unknown answer
-    /// sends the batch as built and asks again before the next upload.
-    private func stamped(_ batch: [TelemetryDeckSignal]) async -> [TelemetryDeckSignal] {
+    /// The batch with `isTestMode` set when this is a TestFlight install. While the answer
+    /// is unknown, nil holds the batch for a retry, because the first batch carries the
+    /// new-install signal; after `maxUnknownChannelHolds` holds it goes as built.
+    private func stamped(_ batch: [TelemetryDeckSignal]) async -> [TelemetryDeckSignal]? {
         if resolvedTestMode == nil {
             resolvedTestMode = await resolveTestMode()
             if resolvedTestMode == nil {
                 logger.debug("TelemetryDeck could not read the distribution channel", category: .networking)
+                guard unknownChannelHolds >= Self.maxUnknownChannelHolds else {
+                    unknownChannelHolds += 1
+                    return nil
+                }
             }
         }
         guard resolvedTestMode == true else { return batch }
@@ -424,7 +438,7 @@ struct TelemetryDeckClient: AnalyticsClient {
         if isTestMode {
             resolveTestMode = { true }
         } else {
-            resolveTestMode = { await TelemetryDeckDistribution.isTestFlight() }
+            resolveTestMode = { await TelemetryDeckDistribution.isTestInstall() }
         }
         let outbox = TelemetryDeckOutbox(
             client: client,

@@ -120,8 +120,9 @@ Debug builds (simulator, Xcode runs, unit tests) and TestFlight installs send in
 TelemetryDeck's **test mode**, so they never reach production charts. Only App
 Store installs send production signals. TestFlight and the App Store run the same
 Release binary, so the outbox asks StoreKit (`AppTransaction`, whose environment
-is `sandbox` on TestFlight) before its first upload; until StoreKit answers, a
-batch goes as production and the outbox asks again next time. Demo launches for marketing screenshots send
+is `sandbox` on TestFlight and `xcode` for Xcode installs) before its first upload.
+Until StoreKit answers, the outbox holds the batch and retries with the usual
+backoff, so the new-install signal cannot leak; after three holds it sends as built. Demo launches for marketing screenshots send
 nothing. With no app ID, analytics is off and sends nothing.
 
 ### Setup

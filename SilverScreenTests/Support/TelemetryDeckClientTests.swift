@@ -331,9 +331,15 @@ final class TelemetryDeckClientTests: XCTestCase {
         XCTAssertEqual(uploaded, [[false]])
     }
 
-    func test_flush_whenChannelUnknown_sendsAsBuiltAndAsksAgain() async throws {
+    func test_flush_whenChannelUnknown_holdsBatchUntilAnswered() async throws {
         let uploaded = try await uploadedTestModes(resolving: [nil, true])
-        XCTAssertEqual(uploaded, [[false], [true]])
+        XCTAssertEqual(uploaded, [[true, true]])
+    }
+
+    func test_flush_whenChannelNeverKnown_sendsAsBuiltAfterHolds() async throws {
+        let holds = TelemetryDeckOutbox.maxUnknownChannelHolds
+        let uploaded = try await uploadedTestModes(resolving: Array(repeating: nil, count: holds + 1))
+        XCTAssertEqual(uploaded, [Array(repeating: false, count: holds + 1)])
     }
 
     func test_flush_afterChannelResolves_doesNotAskAgain() async throws {
