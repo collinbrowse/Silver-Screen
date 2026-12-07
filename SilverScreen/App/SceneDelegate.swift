@@ -18,6 +18,10 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     private var analyticsDevice: AnalyticsDeviceContext?
     /// Counts the days the app is opened, for when the Pro survey card appears.
     private var proSurvey: ProSurveyPrompt?
+    /// The live router and guide catalog, so links that arrive while the app runs can
+    /// open their screen. Set on demo launches too, unlike `appRouter`.
+    private var linkRouter: AppRouter?
+    private var linkGuides: WatchGuidesRepository?
 
     func scene(
         _ scene: UIScene,
@@ -30,6 +34,9 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         installRoot(in: window)
         self.window = window
         window.makeKeyAndVisible()
+        // A cold launch from a link (an In-App Event, say) opens its screen over the
+        // restored state.
+        open(connectionOptions.urlContexts)
     }
 
     /// Builds the dependency graph and the root view. On failure it logs the cause and shows
@@ -41,6 +48,8 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             analyticsSession = dependencies.analyticsSession
             analyticsDevice = dependencies.analyticsDevice
             proSurvey = dependencies.settings.proSurvey
+            linkRouter = dependencies.router
+            linkGuides = dependencies.watchGuides
             // Restore the selected tab and pushed screens before the view tree is built.
             // A demo launch opens where the capture asks and never saves its navigation.
             if let demo {
@@ -171,6 +180,24 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         } catch {
             dependencies.logger.error("Demo library seed failed: \(error)", category: .persistence)
         }
+    }
+
+    func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
+        open(URLContexts)
+    }
+
+    /// Opens the first link the app understands. A guide the catalog no longer has is
+    /// ignored, so the app opens where it was instead of on an empty screen.
+    private func open(_ contexts: Set<UIOpenURLContext>) {
+        guard
+            let router = linkRouter,
+            let link = contexts.lazy.compactMap({ DeepLink(url: $0.url) }).first
+        else { return }
+        switch link {
+            case .watchGuide(let id):
+                guard linkGuides?.guide(id: id) != nil else { return }
+        }
+        router.open(link)
     }
 
     func sceneWillEnterForeground(_ scene: UIScene) {

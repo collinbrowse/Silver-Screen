@@ -76,3 +76,21 @@ enum Route: Hashable, Sendable, Codable {
     /// `title` is the navigation title, so the screen needs no fetch to name itself.
     case titleHistory(kind: ListItemKind, id: Int, title: String, episode: TVEpisodeRef? = nil)
 }
+
+/// A link from outside the app, such as an App Store In-App Event, in the form
+/// `thesilverscreen://guide/<guide id>`. The scheme is registered in Info.plist.
+enum DeepLink: Equatable, Sendable {
+    /// A bundled watch guide, by its slug (`avengers-doomsday`).
+    case watchGuide(id: String)
+
+    static let scheme = "thesilverscreen"
+
+    /// Nil for another scheme, an unknown destination, or a missing id, so the app
+    /// just opens where it was.
+    init?(url: URL) {
+        guard url.scheme?.lowercased() == Self.scheme else { return nil }
+        let parts = [url.host()].compactMap { $0 } + url.pathComponents.filter { $0 != "/" }
+        guard parts.count == 2, parts[0].lowercased() == "guide", !parts[1].isEmpty else { return nil }
+        self = .watchGuide(id: parts[1])
+    }
+}

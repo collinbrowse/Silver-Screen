@@ -9,6 +9,38 @@ import XCTest
 @MainActor
 final class NavigationRouterTests: XCTestCase {
 
+    func test_deepLink_guideURL_namesTheGuide() {
+        let url = URL(string: "thesilverscreen://guide/avengers-doomsday")!
+
+        XCTAssertEqual(DeepLink(url: url), .watchGuide(id: "avengers-doomsday"))
+    }
+
+    func test_deepLink_otherSchemeOrDestination_isNil() {
+        XCTAssertNil(DeepLink(url: URL(string: "https://example.com/guide/avengers-doomsday")!))
+        XCTAssertNil(DeepLink(url: URL(string: "thesilverscreen://movie/550")!))
+        XCTAssertNil(DeepLink(url: URL(string: "thesilverscreen://guide")!))
+        XCTAssertNil(DeepLink(url: URL(string: "thesilverscreen://guide/a/b")!))
+    }
+
+    func test_openGuideLink_selectsSearchAndPushesTheGuide() {
+        let router = AppRouter(selectedTab: .library)
+        router.search.push(.movieDetail(id: 1))
+
+        router.open(.watchGuide(id: "avengers-doomsday"))
+
+        XCTAssertEqual(router.selectedTab, .search)
+        XCTAssertEqual(router.search.path, [.movieDetail(id: 1), .watchGuide(id: "avengers-doomsday")])
+    }
+
+    func test_openGuideLink_whenGuideIsOnTop_doesNotPushItAgain() {
+        let router = AppRouter()
+        router.open(.watchGuide(id: "avengers-doomsday"))
+
+        router.open(.watchGuide(id: "avengers-doomsday"))
+
+        XCTAssertEqual(router.search.path, [.watchGuide(id: "avengers-doomsday")])
+    }
+
     func test_push_appendsRoute() {
         let router = NavigationRouter()
 

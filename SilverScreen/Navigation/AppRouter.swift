@@ -30,6 +30,19 @@ final class AppRouter {
         selectedTab = .library
     }
 
+    /// Shows what an outside link names: switches to its tab and pushes the screen,
+    /// unless that screen is already on top. Guides open from Search, where their
+    /// shelf lives.
+    func open(_ link: DeepLink) {
+        switch link {
+            case .watchGuide(let id):
+                selectedTab = .search
+                if search.path.last != .watchGuide(id: id) {
+                    search.push(.watchGuide(id: id))
+                }
+        }
+    }
+
     /// Serializable navigation state for scene restoration.
     var snapshot: RouterSnapshot {
         RouterSnapshot(
