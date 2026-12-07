@@ -22,6 +22,10 @@ struct LetterboxdImportSummary: Sendable, Equatable {
     var watchesAdded = 0
     /// Films that gained at least one watch (and so are on Watched).
     var filmsLogged = 0
+    /// Added watches that carry a score. A rating is saved on its watch, not on its own.
+    var ratingsAdded = 0
+    /// Added watches that carry review text.
+    var reviewsAdded = 0
     var watchlistAdded = 0
     /// Matched films the library already had everything for.
     var alreadyInLibrary = 0
@@ -174,9 +178,11 @@ actor LetterboxdImporter {
         var wroteSomething = false
         if !entries.isEmpty {
             let added = try await watches.importMovieWatches(draft, entries: entries)
-            if added > 0 {
-                summary.watchesAdded += added
+            if !added.isEmpty {
+                summary.watchesAdded += added.count
                 summary.filmsLogged += 1
+                summary.ratingsAdded += added.filter { $0.score != nil }.count
+                summary.reviewsAdded += added.filter { !($0.review ?? "").isEmpty }.count
                 wroteSomething = true
             }
         }

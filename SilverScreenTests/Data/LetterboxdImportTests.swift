@@ -137,7 +137,7 @@ final class LetterboxdImporterTests: XCTestCase {
         let matches = try await harness.importer.match(plans)
         let summary = try await harness.importer.apply(matches)
 
-        XCTAssertEqual(summary, LetterboxdImportSummary(watchesAdded: 1, filmsLogged: 1, watchlistAdded: 1))
+        XCTAssertEqual(summary, LetterboxdImportSummary(watchesAdded: 1, filmsLogged: 1, ratingsAdded: 1, reviewsAdded: 1, watchlistAdded: 1))
         let stored = await harness.diaryStore.entries
         XCTAssertEqual(stored.count, 1)
         XCTAssertEqual(stored.first?.subject, .movie(329865))

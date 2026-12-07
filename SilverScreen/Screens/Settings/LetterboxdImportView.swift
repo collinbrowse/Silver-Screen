@@ -105,6 +105,8 @@ struct LetterboxdImportView: View {
         Section("Imported") {
             LabeledContent("Films logged", value: "\(summary.filmsLogged)")
             LabeledContent("Watches added", value: "\(summary.watchesAdded)")
+            LabeledContent("Ratings added", value: "\(summary.ratingsAdded)")
+            LabeledContent("Reviews added", value: "\(summary.reviewsAdded)")
             LabeledContent("Added to Watchlist", value: "\(summary.watchlistAdded)")
             if summary.alreadyInLibrary > 0 {
                 LabeledContent("Already in your library", value: "\(summary.alreadyInLibrary)")

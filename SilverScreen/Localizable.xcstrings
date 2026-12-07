@@ -8838,6 +8838,34 @@
         }
       }
     },
+    "Ratings added": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hinzugefügte Bewertungen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calificaciones añadidas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notes ajoutées"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avaliações adicionadas"
+          }
+        }
+      }
+    },
     "Ready to Import": {
       "localizations": {
         "de": {
@@ -9484,6 +9512,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Resenhas"
+          }
+        }
+      }
+    },
+    "Reviews added": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hinzugefügte Rezensionen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reseñas añadidas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Critiques ajoutées"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resenhas adicionadas"
           }
         }
       }
