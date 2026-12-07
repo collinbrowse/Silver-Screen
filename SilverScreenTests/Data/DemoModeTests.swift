@@ -31,6 +31,18 @@ final class DemoModeTests: XCTestCase {
         )
     }
 
+    func test_from_withEssentialsGuideScope_opensGuidesOnEssentials() {
+        let environment = [DemoMode.enabledKey: "1", DemoMode.guideScopeKey: "essentials"]
+
+        XCTAssertEqual(DemoMode.from(environment: environment)?.guideScope, .essentials)
+    }
+
+    func test_from_withUnknownGuideScope_opensGuidesOnEverything() {
+        let environment = [DemoMode.enabledKey: "1", DemoMode.guideScopeKey: "everything"]
+
+        XCTAssertEqual(DemoMode.from(environment: environment)?.guideScope, .all)
+    }
+
     func test_from_withUnreadableRoute_keepsDemoModeWithoutRoute() {
         let environment = [DemoMode.enabledKey: "1", DemoMode.routeKey: "not json"]
 

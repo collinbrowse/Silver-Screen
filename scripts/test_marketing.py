@@ -223,6 +223,11 @@ class CaptureTests(unittest.TestCase):
         self.assertEqual(env["SIMCTL_CHILD_SS_DEMO_ROUTE"], '{"selectedTab":"library"}')
         self.assertEqual(env["SIMCTL_CHILD_SS_DEMO_OPEN_LIST"], "Best of 2026")
         self.assertTrue(env["SIMCTL_CHILD_SS_DEMO_SEED"].startswith(marketing.STAGE))
+        self.assertEqual(env["SIMCTL_CHILD_SS_DEMO_GUIDE_SCOPE"], "")
+
+    def test_demo_environment_passes_guide_scope_to_the_app(self):
+        env = marketing.demo_environment({"route": {"selectedTab": "search"}, "guideScope": "essentials"})
+        self.assertEqual(env["SIMCTL_CHILD_SS_DEMO_GUIDE_SCOPE"], "essentials")
 
     def test_frame_jobs_number_by_device_order_and_skip_missing_or_uncaptioned(self):
         with tempfile.TemporaryDirectory() as output:

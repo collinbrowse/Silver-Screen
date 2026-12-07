@@ -1,33 +1,32 @@
 {
-  "refreshed": "2026-11-09",
+  "refreshed": "2026-12-07",
   "_readme": "See marketing/README.md. Shots marked fresh feature current titles; refresh them each release.",
   "header": {
     "wordmark": "Silver Screen"
   },
   "search": {
-    "caption": "Watch. Rate. Remember.",
-    "subcaption": "Every movie and show you love, with the Oscars, BAFTAs, and Emmys they won.",
-    "shot": "movie-rating"
+    "caption": "Catch up, in order.",
+    "subcaption": "Every film and series before the big premiere, with what you've watched checked off.",
+    "shot": "watch-guide"
   },
   "metadata": {
     "name": "Silver Screen: Movie & TV Log",
     "subtitle": "Rate & review movies & shows",
-    "promotionalText": "Just saw {featured}? Rate it, write your review, and line up what's next on your watchlist. Every Best Picture winner is a tap away.",
+    "promotionalText": "Avengers: Doomsday is almost here. Catch up with every film and series that leads into it, in release or story order, and see how much you have left.",
     "description": "Silver Screen keeps track of every movie and series you watch. Rate what you've seen, write your own reviews, build lists, and look up the awards history behind the titles you love.\n\nNo account needed. Your lists, ratings, and reviews stay on your device.\n\nWHAT'S WORTH WATCHING\n• See what's popular, in theaters, and coming soon\n• Switch between movies, series, or both\n• Sort by popularity, rating, name, or release date\n• Watch trailers and see where each title is streaming\n\nRATE IT. REVIEW IT. REMEMBER IT.\n• Score movies, series, seasons, and episodes from 0.5 to 10 in half points\n• Write a personal review for anything you watch\n• Your ratings show up everywhere the title does\n\nAWARDS HISTORY, BUILT IN\n• Browse Oscar, BAFTA, and Emmy history by ceremony and category\n• Switch between the winners and every nominee\n• See the awards on each title, with the category and the year\n• See the awards on each person, and open the film or episode they were for\n\nTV, DOWN TO THE EPISODE\n• Every season and episode of a series\n• Keep your place with In Progress\n• Rate and review single episodes, not just the show\n\nLISTS THAT ARE YOURS\n• Start with Watched and Watchlist\n• Make ranked lists for anything: your favorites this year, a director's best, a rewatch queue\n• Keep separate lists for actors and filmmakers\n• A collection opens every film in the series\n\nSEARCH THAT FORGIVES TYPOS\n• Find movies, series, and people in one place\n• A close spelling still finds the name\n\nPrivate by design: no account and no sign-up. Everything you add stays on your iPhone or iPad.\n\nThis product uses the TMDB API but is not endorsed or certified by TMDB.",
     "keywords": [
       "watchlist",
       "film",
       "diary",
       "series",
-      "episodes",
       "awards",
-      "cinema",
       "watched",
       "tracking",
-      "ratings",
-      "trailers",
-      "streaming",
-      "lists"
+      "chronological",
+      "order",
+      "franchise",
+      "marathon",
+      "watch"
     ]
   },
   "shots": [
@@ -55,6 +54,24 @@
           }
         ]
       }
+    },
+    {
+      "id": "watch-guide",
+      "fresh": true,
+      "caption": "Catch up, in order",
+      "subcaption": "The titles that matter, with your progress",
+      "route": {
+        "selectedTab": "search",
+        "searchPath": [
+          {
+            "watchGuide": {
+              "id": "avengers-doomsday"
+            }
+          }
+        ]
+      },
+      "settle": 10,
+      "guideScope": "essentials"
     },
     {
       "id": "awards",
@@ -362,8 +379,8 @@
           "Science Fiction",
           "Adventure"
         ],
-        "voteAverage": 8.629,
-        "popularity": 1665.774,
+        "voteAverage": 8.609,
+        "popularity": 69.552,
         "score": 9.5,
         "note": "Rocky is the best movie character in years. Saw it twice in IMAX."
       },
@@ -378,8 +395,8 @@
           "Mystery",
           "Sci-Fi & Fantasy"
         ],
-        "voteAverage": 8.389,
-        "popularity": 36.693,
+        "voteAverage": 8.385,
+        "popularity": 55.779,
         "score": 9.5,
         "note": "Season 2 finale had me yelling at the TV."
       },
@@ -393,8 +410,8 @@
           "Mystery",
           "Thriller"
         ],
-        "voteAverage": 7.003,
-        "popularity": 190.158,
+        "voteAverage": 6.955,
+        "popularity": 32.09,
         "score": 8.0,
         "note": "Did not see that ending coming."
       },
@@ -409,8 +426,8 @@
           "Drama",
           "Mystery"
         ],
-        "voteAverage": 8.075,
-        "popularity": 135.984,
+        "voteAverage": 8.097,
+        "popularity": 696.567,
         "score": 9.0,
         "note": "Gary Oldman should never be allowed to stop playing Lamb."
       },
@@ -426,7 +443,7 @@
           "War"
         ],
         "voteAverage": 8.0,
-        "popularity": 37.426,
+        "popularity": 49.05,
         "score": 9.0
       },
       {
@@ -439,8 +456,8 @@
           "Drama",
           "Comedy"
         ],
-        "voteAverage": 8.154,
-        "popularity": 45.573,
+        "voteAverage": 8.149,
+        "popularity": 398.058,
         "score": 8.5
       },
       {
@@ -453,8 +470,8 @@
           "Science Fiction",
           "Adventure"
         ],
-        "voteAverage": 8.144,
-        "popularity": 42.821,
+        "voteAverage": 8.145,
+        "popularity": 76.393,
         "score": 9.0
       },
       {
@@ -467,8 +484,8 @@
           "Drama",
           "War & Politics"
         ],
-        "voteAverage": 8.43,
-        "popularity": 34.317,
+        "voteAverage": 8.423,
+        "popularity": 30.814,
         "score": 9.5
       },
       {
@@ -483,7 +500,7 @@
           "Drama"
         ],
         "voteAverage": 8.489,
-        "popularity": 30.714,
+        "popularity": 38.705,
         "score": 10.0,
         "note": "Perfect. Every rewatch finds something new."
       },
@@ -497,9 +514,73 @@
           "Drama",
           "Comedy"
         ],
-        "voteAverage": 8.3,
-        "popularity": 39.359,
+        "voteAverage": 8.308,
+        "popularity": 62.36,
         "score": 10.0
+      },
+      {
+        "id": 1726,
+        "kind": "movie",
+        "title": "Iron Man",
+        "posterPath": "/78lPtwv72eTNqFW9COBYI0dWDJa.jpg",
+        "releaseDate": "2008-04-30",
+        "genres": [
+          "Action",
+          "Science Fiction",
+          "Adventure"
+        ],
+        "voteAverage": 7.669,
+        "popularity": 52.996,
+        "score": 8.0,
+        "note": "Where it all started."
+      },
+      {
+        "id": 24428,
+        "kind": "movie",
+        "title": "The Avengers",
+        "posterPath": "/RYMX2wcKCBAr24UyPD7xwmjaTn.jpg",
+        "releaseDate": "2012-04-25",
+        "genres": [
+          "Science Fiction",
+          "Action",
+          "Adventure"
+        ],
+        "voteAverage": 8.087,
+        "popularity": 50.631,
+        "score": 8.5,
+        "note": "Still the most fun team-up."
+      },
+      {
+        "id": 1771,
+        "kind": "movie",
+        "title": "Captain America: The First Avenger",
+        "posterPath": "/vSNxAJTlD0r02V9sPYpOjqDZXUK.jpg",
+        "releaseDate": "2011-07-22",
+        "genres": [
+          "Action",
+          "Adventure",
+          "Science Fiction"
+        ],
+        "voteAverage": 7.013,
+        "popularity": 15.062,
+        "score": 7.5,
+        "note": ""
+      },
+      {
+        "id": 299536,
+        "kind": "movie",
+        "title": "Avengers: Infinity War",
+        "posterPath": "/7WsyChQLEftFiDOVTGkv3hFpyyt.jpg",
+        "releaseDate": "2018-04-25",
+        "genres": [
+          "Adventure",
+          "Action",
+          "Science Fiction"
+        ],
+        "voteAverage": 8.246,
+        "popularity": 49.425,
+        "score": 9.0,
+        "note": "The snap still hurts."
       }
     ],
     "watchlist": [
@@ -508,14 +589,14 @@
         "kind": "movie",
         "title": "Wildwood",
         "posterPath": "/snFM00mpNAfUzUtkdEW0uDEvXA0.jpg",
-        "releaseDate": "2026-10-19",
+        "releaseDate": "2026-10-22",
         "genres": [
           "Animation",
           "Adventure",
           "Fantasy"
         ],
-        "voteAverage": 8.5,
-        "popularity": 164.395
+        "voteAverage": 8.454,
+        "popularity": 44.92
       },
       {
         "id": 95350,
@@ -528,8 +609,8 @@
           "Mystery",
           "Sci-Fi & Fantasy"
         ],
-        "voteAverage": 8.203,
-        "popularity": 43.115
+        "voteAverage": 8.147,
+        "popularity": 32.041
       },
       {
         "id": 1339713,
@@ -541,8 +622,8 @@
           "Horror",
           "Thriller"
         ],
-        "voteAverage": 8.2,
-        "popularity": 87.836
+        "voteAverage": 8.148,
+        "popularity": 65.921
       },
       {
         "id": 1400940,
@@ -555,8 +636,8 @@
           "Thriller",
           "Science Fiction"
         ],
-        "voteAverage": 7.439,
-        "popularity": 89.28
+        "voteAverage": 7.6,
+        "popularity": 236.151
       },
       {
         "id": 97546,
@@ -568,8 +649,8 @@
           "Drama",
           "Comedy"
         ],
-        "voteAverage": 8.363,
-        "popularity": 115.787
+        "voteAverage": 8.369,
+        "popularity": 91.017
       }
     ],
     "lists": [
@@ -586,22 +667,22 @@
               "Science Fiction",
               "Adventure"
             ],
-            "voteAverage": 8.629,
-            "popularity": 1665.774
+            "voteAverage": 8.609,
+            "popularity": 69.552
           },
           {
             "id": 791523,
             "kind": "movie",
             "title": "Wildwood",
             "posterPath": "/snFM00mpNAfUzUtkdEW0uDEvXA0.jpg",
-            "releaseDate": "2026-10-19",
+            "releaseDate": "2026-10-22",
             "genres": [
               "Animation",
               "Adventure",
               "Fantasy"
             ],
-            "voteAverage": 8.5,
-            "popularity": 164.395
+            "voteAverage": 8.454,
+            "popularity": 44.92
           },
           {
             "id": 1283515,
@@ -613,8 +694,8 @@
               "Mystery",
               "Thriller"
             ],
-            "voteAverage": 7.003,
-            "popularity": 190.158
+            "voteAverage": 6.955,
+            "popularity": 32.09
           },
           {
             "id": 1339713,
@@ -626,8 +707,8 @@
               "Horror",
               "Thriller"
             ],
-            "voteAverage": 8.2,
-            "popularity": 87.836
+            "voteAverage": 8.148,
+            "popularity": 65.921
           },
           {
             "id": 95350,
@@ -640,8 +721,8 @@
               "Mystery",
               "Sci-Fi & Fantasy"
             ],
-            "voteAverage": 8.203,
-            "popularity": 43.115
+            "voteAverage": 8.147,
+            "popularity": 32.041
           }
         ]
       },
@@ -660,7 +741,7 @@
               "War"
             ],
             "voteAverage": 8.0,
-            "popularity": 37.426
+            "popularity": 49.05
           },
           {
             "id": 496243,
@@ -674,7 +755,7 @@
               "Drama"
             ],
             "voteAverage": 8.489,
-            "popularity": 30.714
+            "popularity": 38.705
           },
           {
             "id": 545611,
@@ -687,8 +768,8 @@
               "Adventure",
               "Science Fiction"
             ],
-            "voteAverage": 7.7,
-            "popularity": 20.07
+            "voteAverage": 7.71,
+            "popularity": 22.249
           },
           {
             "id": 6977,
@@ -701,8 +782,8 @@
               "Thriller",
               "Western"
             ],
-            "voteAverage": 7.9,
-            "popularity": 15.142
+            "voteAverage": 7.95,
+            "popularity": 20.838
           },
           {
             "id": 238,
@@ -714,8 +795,8 @@
               "Drama",
               "Crime"
             ],
-            "voteAverage": 8.689,
-            "popularity": 45.681
+            "voteAverage": 8.69,
+            "popularity": 51.844
           }
         ]
       }

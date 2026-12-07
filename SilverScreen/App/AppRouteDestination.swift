@@ -18,6 +18,7 @@ struct AppRouteDestination: View {
     let watchGuides: WatchGuidesRepository
     let imageLoader: ImageLoader
     let router: NavigationRouter
+    @Environment(\.watchGuideOpeningScope) private var watchGuideOpeningScope
 
     var body: some View {
         switch route {
@@ -156,7 +157,8 @@ struct AppRouteDestination: View {
                     lists: lists,
                     listsIndex: listsIndex,
                     imageLoader: imageLoader,
-                    router: router
+                    router: router,
+                    scope: watchGuideOpeningScope
                 )
             case .genreBrowse(let genre):
                 GenreBrowseView(
