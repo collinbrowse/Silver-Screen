@@ -42,6 +42,7 @@ struct WatchGuideHeader: View {
                             Text(content.tagline)
                                 .font(DesignTypography.metadata)
                                 .foregroundStyle(DesignTheme.textSecondary)
+                                .fixedSize(horizontal: false, vertical: true)
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
                     }

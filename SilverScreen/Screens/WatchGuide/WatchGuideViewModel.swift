@@ -13,7 +13,7 @@ import Foundation
 @MainActor
 final class WatchGuideViewModel {
     private(set) var state: LoadState<WatchGuideContent> = .idle
-    /// Whether the guide is in the Library, for the toolbar button.
+    /// Whether the guide is in the Library, for the toolbar's plus / checkmark.
     private(set) var isInLibrary: Bool
 
     private let guideID: String
@@ -47,7 +47,7 @@ final class WatchGuideViewModel {
         self.isInLibrary = guides.isInLibrary(id: guideID)
     }
 
-    /// The toolbar button: adds the guide to the Library, or takes it out. Adding brings
+    /// The toolbar's plus / checkmark: adds the guide to the Library, or takes it out. Adding brings
     /// back a guide the person removed earlier.
     func toggleLibrary() {
         if isInLibrary {

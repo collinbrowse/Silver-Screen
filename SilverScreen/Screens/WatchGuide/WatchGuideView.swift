@@ -54,19 +54,9 @@ struct WatchGuideView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             if case .loaded(let content, _) = viewModel.state {
-                ToolbarItem(placement: .topBarTrailing) {
+                ToolbarItemGroup(placement: .topBarTrailing) {
                     viewMenu(content)
-                }
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button {
-                        viewModel.toggleLibrary()
-                    } label: {
-                        Label(
-                            viewModel.isInLibrary ? "Remove from Library" : "Add to Library",
-                            systemImage: viewModel.isInLibrary ? "text.badge.checkmark" : "text.badge.plus"
-                        )
-                    }
-                    .accessibilityValue(viewModel.isInLibrary ? "In your Library" : "Not in your Library")
+                    libraryButton
                 }
             }
         }
@@ -88,7 +78,7 @@ struct WatchGuideView: View {
                 WatchGuideHeader(content: content, imageLoader: imageLoader) { route in
                     router?.push(route)
                 }
-                .listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 8, trailing: 16))
+                .listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 0, trailing: 16))
                 .listRowSeparator(.hidden)
             }
             Section {
@@ -112,9 +102,25 @@ struct WatchGuideView: View {
             }
         }
         .listStyle(.plain)
+        .listSectionSpacing(0)
         .overlay(alignment: .top) {
             LoadActivityBanner(activity: activity)
         }
+    }
+
+    /// The same plus as any title's list button: one tap saves the guide to the Library
+    /// and flips to a checkmark; tapping the checkmark takes it back out.
+    private var libraryButton: some View {
+        Button {
+            viewModel.toggleLibrary()
+        } label: {
+            Image(systemName: viewModel.isInLibrary ? "checkmark" : "plus")
+                .foregroundStyle(viewModel.isInLibrary ? DesignTheme.accent : DesignTheme.textPrimary)
+                .contentTransition(.symbolEffect(.replace))
+        }
+        .sensoryFeedback(.success, trigger: viewModel.isInLibrary) { _, added in added }
+        .accessibilityLabel(viewModel.isInLibrary ? "Remove guide from Library" : "Save guide to Library")
+        .accessibilityValue(viewModel.isInLibrary ? "In your Library" : "Not in your Library")
     }
 
     /// Sort and filters in one menu. The icon fills while a filter hides titles.
@@ -165,12 +171,14 @@ struct WatchGuideView: View {
                 Button("Clear") {
                     viewModel.clearFilters()
                 }
-                .font(DesignTypography.metadata)
+                .font(DesignTypography.metadata.weight(.semibold))
+                .foregroundStyle(DesignTheme.accent)
                 .frame(minHeight: 44)
                 .accessibilityLabel("Clear filters")
             }
         }
-        .frame(minHeight: 44)
+        .padding(.top, DesignSpacing.sm)
+        .listRowInsets(EdgeInsets(top: 0, leading: 16, bottom: 0, trailing: 16))
         .textCase(nil)
         .background(DesignTheme.canvas)
     }

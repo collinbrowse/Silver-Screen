@@ -75,8 +75,8 @@ release date or runtime. Tests: `python3 scripts/test_build_watch_guides.py`.
   lists store keeps list order, `WatchGuidePreferencesStore.libraryOrder` keeps which
   list each guide follows). It stays, even if that title is unmarked, until the person
   removes it (swipe or context menu). A removed guide does not come back on its own; the
-  Add to Library button at the top right of the guide screen puts it back, and the same
-  button removes a guide that is already in the Library.
+  plus at the top right of the guide screen, where every title's list button sits, puts
+  it back and flips to a checkmark; tapping the checkmark removes the guide.
 - **Detail screens:** a movie, series, or season in a guide shows a card under its rating
   labeled Watch Guide, then the guide's name and
   "No. 3 of 63 in story order", that opens the guide. The target film's card says how
