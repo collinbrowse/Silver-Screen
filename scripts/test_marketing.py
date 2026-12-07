@@ -337,6 +337,12 @@ class BannerTests(unittest.TestCase):
         self.assertEqual(os.path.basename(search["input"]), "movie-rating.png")
         self.assertEqual(os.path.basename(search["output"]), "search-dark.png")
 
+    def test_event_jobs_make_a_landscape_card_and_portrait_details_page(self):
+        jobs = marketing.event_jobs()
+        self.assertEqual([(j["kind"], j["width"], j["height"]) for j in jobs], [("event", 1920, 1080), ("event", 1080, 1920)])
+        self.assertEqual([os.path.basename(j["output"]) for j in jobs], ["event-card.png", "event-details.png"])
+        self.assertEqual({j["caption"] for j in jobs}, {""})
+
     def test_banner_jobs_without_the_search_capture_exits(self):
         with tempfile.TemporaryDirectory() as output:
             original = marketing.OUTPUT

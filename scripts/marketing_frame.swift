@@ -19,6 +19,7 @@ import SwiftUI
 
 /// One image to write. Sizes are pixels. `kind` is `screenshot` (default, one
 /// `input`), `header` (no input), `search` (one `input`, the phone shown), or
+/// `event` (no input; In-App Event card or details art, by its shape), or
 /// `header-motion`: `frames` PNGs of the header written into the `output` folder,
 /// with the film running `loops` pattern lengths along the strip over the loop.
 struct Job: Decodable {
@@ -388,6 +389,50 @@ struct HeaderArt: View {
     }
 }
 
+/// In-App Event media: brand art with no text, since the App Store draws the
+/// event's badge, name, and short description over the lower part. The card is
+/// 16:9 and the details page 9:16; both keep the strips in the upper half and
+/// the bottom third clear, and Apple crops toward the middle, so nothing sits
+/// near an edge that matters.
+struct EventArt: View {
+    let job: Job
+
+    private var isPortrait: Bool { job.height > job.width }
+
+    var body: some View {
+        ZStack {
+            BrandBackground(isDark: true, size: CGSize(width: job.width, height: job.height), warmGlow: false)
+            FilmStrip(
+                base: isPortrait ? 0.22 : 0.24,
+                tilt: isPortrait ? 0.10 : 0.12,
+                amplitude: isPortrait ? 0.035 : 0.06,
+                cycles: isPortrait ? 0.9 : 1.2,
+                phase: 0.55,
+                thickness: isPortrait ? 0.085 : 0.15,
+                isDark: true
+            )
+            FilmStrip(
+                base: isPortrait ? 0.50 : 0.60,
+                tilt: isPortrait ? -0.06 : -0.08,
+                amplitude: isPortrait ? 0.03 : 0.05,
+                cycles: isPortrait ? 0.8 : 1.0,
+                phase: 0.1,
+                thickness: isPortrait ? 0.07 : 0.12,
+                isDark: true
+            )
+            .opacity(0.4)
+            // Darkens the bottom, where the App Store sets the event's text.
+            LinearGradient(
+                colors: [.clear, Palette.tealDeep.opacity(0.85)],
+                startPoint: .init(x: 0.5, y: 0.55),
+                endPoint: .bottom
+            )
+        }
+        .frame(width: job.width, height: job.height)
+        .clipped()
+    }
+}
+
 /// Search results art (3:2): one phrase on the left and one phone on the right,
 /// like Apple's Forest Explorer and Airline examples.
 struct SearchArt: View {
@@ -517,6 +562,8 @@ func render(_ job: Job) throws {
             content = AnyView(HeaderArt(job: job))
         case "search":
             content = AnyView(SearchArt(job: job, screenshot: images[0]))
+        case "event":
+            content = AnyView(EventArt(job: job))
         default:
             content = AnyView(FramedShot(job: job, screenshot: images[0]))
     }

@@ -90,6 +90,10 @@ APPEARANCES = ("light", "dark")
 APP_NAME = "Silver Screen"
 # Apple's creative asset sizes (iOS 27): product page header and search results.
 BANNERS = {"header": (3840, 1646), "search": (3840, 2560)}
+# In-App Event media: the card (search results, product page, Today) and the
+# event details page. Apple's sizes; one appearance, since the store shows events
+# the same in light and dark.
+EVENT_MEDIA = {"card": (1920, 1080), "details": (1080, 1920)}
 # Header video: Apple takes 30 or 60 fps and 5 to 30 seconds, muted and looping.
 # `loops` is how many times the film strip's pattern runs past in that time; a
 # whole number keeps the loop seamless.
@@ -640,6 +644,20 @@ def encode_header_motion(jobs: list[dict]) -> None:
         print(f"encoded {os.path.relpath(out_path, ROOT)}")
 
 
+def event_jobs() -> list[dict]:
+    """In-App Event card and details art: brand art with no text, because the App
+    Store draws the event's name and description over it."""
+    return [{
+        "kind": "event",
+        "device": "iphone",
+        "appearance": "dark",
+        "output": os.path.join(OUTPUT, "appstore", "event", f"event-{name}.png"),
+        "caption": "",
+        "width": width,
+        "height": height,
+    } for name, (width, height) in EVENT_MEDIA.items()]
+
+
 def render_jobs(jobs: list[dict]) -> None:
     path = os.path.join(OUTPUT, "frame-jobs.json")
     os.makedirs(OUTPUT, exist_ok=True)
@@ -991,6 +1009,8 @@ def main(argv: list[str] | None = None) -> int:
     p_header.add_argument("--appearance", choices=[*APPEARANCES, "all"], default="all")
     p_header.add_argument("--motion", action="store_true", help="also render the looping header video")
 
+    sub.add_parser("event", help="In-App Event card and details art")
+
     p_videos = sub.add_parser("videos", help="record and encode the website tour")
     p_videos.add_argument("--device", choices=VIDEO_DEVICES, default="iphone")
     p_videos.add_argument("--appearance", choices=list(APPEARANCES), default="dark")
@@ -1030,6 +1050,8 @@ def main(argv: list[str] | None = None) -> int:
         write_metadata(load_config())
         if args.videos:
             record_tour("iphone", "dark", 720)
+    elif args.command == "event":
+        render_jobs(event_jobs())
     elif args.command == "header":
         appearances = list(APPEARANCES) if args.appearance == "all" else [args.appearance]
         config = load_config()
