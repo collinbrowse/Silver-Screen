@@ -7,6 +7,30 @@ list.
 
 ## [Unreleased]
 
+## [1.1.0+12] - 2026-12-07
+
+- Show when the app is offline and retry when the connection returns.
+- Import a Letterboxd export: diary dates, ratings, reviews, watchlist.
+- Share a diary watch or a list as an image card.
+- Translate the app into Spanish, French, German, and Brazilian Portuguese.
+- Pull request #83.
+- Check off shipped share cards and offline handling in LAUNCH.md.
+- Default TMDB_BASE_URL to the Cloudflare proxy.
+- Pro demand survey: multi-select feature picks stored in D1.
+- Fix the weekly awards catalog query that never finishes.
+- Update awards catalog.
+- Fix product page header, screenshot subcaptions, and search name.
+- Shorten the App Store name and subtitle to fit 30 characters.
+- Validate the live PR description in CI and re-run it on edits.
+- Browse tour: show filters, a title and trailers.
+- Add watch guides, starting with Avengers: Doomsday.
+- Watch guides: Library reorder, essentials, Browse/Search placement, story order.
+- Keep TestFlight installs out of TelemetryDeck's production charts.
+- Watch guide polish: centered title with order subtitle, wider Essentials, episode-progress rings.
+- Feature the Avengers: Doomsday watch guide on the App Store page.
+- Render In-App Event art for the Doomsday catch-up.
+- Open watch guides from thesilverscreen:// links for In-App Events.
+
 ## [1.0.0+11] - 2026-11-09
 
 - Pull request #77.
