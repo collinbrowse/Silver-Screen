@@ -20,6 +20,7 @@ import sys
 
 REQUIRED_HEADINGS = [
     "Summary",
+    "Release Notes",
     "Decision Tree and Rationale",
     "Test Plan",
     "AI Harness notes",
@@ -102,6 +103,10 @@ def validate(body: str) -> list[str]:
                     problems,
                     f"`## Test Plan` must include template coverage matching /{marker.pattern}/",
                 )
+
+    notes = by_fold.get("release notes")
+    if notes and "one bullet each" in notes[1]:
+        fail(problems, "`## Release Notes` still has the template's example bullets — replace them with notes for users, or None")
 
     return problems
 
