@@ -713,13 +713,23 @@ def render_jobs(jobs: list[dict]) -> None:
 
 # MARK: - store copy
 
-METADATA_LIMITS = {"name": 30, "subtitle": 30, "promotionalText": 170, "description": 4000, "keywords": 100}
+METADATA_LIMITS = {
+    "name": 30,
+    "subtitle": 30,
+    "promotionalText": 170,
+    "description": 4000,
+    "keywords": 100,
+    "whatsNew": 4000,
+}
 METADATA_FILES = {
     "name": "name.txt",
     "subtitle": "subtitle.txt",
     "promotionalText": "promotional-text.txt",
     "description": "description.txt",
     "keywords": "keywords.txt",
+    # The version's "What's New in This Version": user-facing, shorter than TestFlight's
+    # notes, with small fixes folded into "Bug fixes and other improvements".
+    "whatsNew": "whats-new.txt",
 }
 # Other apps and services. Apple rejects store copy that names them.
 OTHER_SERVICES = ("letterboxd", "trakt", "tv time", "justwatch", "imdb", "netflix", "hulu", "disney+", "prime video")
@@ -760,7 +770,7 @@ def render_metadata(config: dict) -> dict[str, str]:
     fallback = "the year's biggest movie"
     values = {"{featured}": titles[0] if titles else fallback, "{featured_all}": join_titles(titles) or fallback}
     fields = {}
-    for name in ("name", "subtitle", "promotionalText", "description"):
+    for name in ("name", "subtitle", "promotionalText", "description", "whatsNew"):
         text = str(meta.get(name, ""))
         for placeholder, value in values.items():
             text = text.replace(placeholder, value)
