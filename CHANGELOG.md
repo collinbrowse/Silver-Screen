@@ -1,39 +1,29 @@
 # Changelog
 
-`scripts/release.py cut` records one bullet per merged pull request since the
-latest ancestor `testflight/*` tag (PR title from the merge). Optional bullets
-under **Unreleased** are prepended when you want curated wording above that
-list.
+These are the TestFlight "What to Test" notes, written for the people using the
+app. `scripts/release.py cut` collects each merged pull request's
+`## Release Notes` bullets since the latest ancestor `testflight/*` tag, with
+`Minor:` items grouped under "Bug fixes and other improvements". Bullets under
+**Unreleased** are prepended, for curated wording or a PR that had no notes.
 
 ## [Unreleased]
 
 ## [1.1.0+13] - 2026-12-07
 
-- Import Letterboxd lists, show ratings/reviews in import results, compact rewatch button.
+- Letterboxd import now brings over your lists too. Each one becomes a list in your Library, in the same order. Importing again only adds what's missing.
+- After an import, the summary shows how many ratings and reviews came with it.
+- Bug fixes and other improvements:
+  - The Log a Rewatch button is smaller, so Watch History leads with your watches.
 
 ## [1.1.0+12] - 2026-12-07
 
-- Show when the app is offline and retry when the connection returns.
-- Import a Letterboxd export: diary dates, ratings, reviews, watchlist.
-- Share a diary watch or a list as an image card.
-- Translate the app into Spanish, French, German, and Brazilian Portuguese.
-- Pull request #83.
-- Check off shipped share cards and offline handling in LAUNCH.md.
-- Default TMDB_BASE_URL to the Cloudflare proxy.
-- Pro demand survey: multi-select feature picks stored in D1.
-- Fix the weekly awards catalog query that never finishes.
-- Update awards catalog.
-- Fix product page header, screenshot subcaptions, and search name.
-- Shorten the App Store name and subtitle to fit 30 characters.
-- Validate the live PR description in CI and re-run it on edits.
-- Browse tour: show filters, a title and trailers.
-- Add watch guides, starting with Avengers: Doomsday.
-- Watch guides: Library reorder, essentials, Browse/Search placement, story order.
-- Keep TestFlight installs out of TelemetryDeck's production charts.
-- Watch guide polish: centered title with order subtitle, wider Essentials, episode-progress rings.
-- Feature the Avengers: Doomsday watch guide on the App Store page.
-- Render In-App Event art for the Doomsday catch-up.
-- Open watch guides from thesilverscreen:// links for In-App Events.
+- Watch guides, starting with Avengers: Doomsday. See every Marvel film and series that leads into it, in release or story order, switch to Essentials Only for the ones that matter most, and track your progress. Find it in Browse and Search.
+- Import from Letterboxd in Settings: your diary with watch dates, ratings, reviews, and watchlist.
+- Share a watch from your diary, or a whole list, as an image card.
+- Silver Screen now speaks Spanish, French, German, and Brazilian Portuguese.
+- Bug fixes and other improvements:
+  - When you're offline the app says so, and reloads once you're back online.
+  - Reorder your watch guides in Library.
 
 ## [1.0.0+11] - 2026-11-09
 
