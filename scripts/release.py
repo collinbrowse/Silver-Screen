@@ -2,7 +2,7 @@
 """Versions, tags, and archives for dev, TestFlight, and the App Store.
 
 Version.xcconfig is the only shipping version. Dev runs do not advance it.
-`cut` commits the next build, fills CHANGELOG.md from merged PR summaries
+`cut` commits the next build, fills CHANGELOG.md from merged PRs' Release Notes
 since the latest ancestor testflight/* tag, and tags
 testflight/<marketing>+<build>. `promote` puts v<marketing> on that same
 commit so the App Store submission is the binary already on TestFlight.
@@ -186,6 +186,88 @@ def pr_summary_from_commit(subject: str, body: str) -> str | None:
     if squashed:
         return ensure_sentence(squashed.group("title"))
     return None
+
+
+def pr_number_from_commit(subject: str) -> int | None:
+    """PR number of a merge or squash commit on main, else None."""
+    merged = _PR_MERGE_SUBJECT.match(subject.strip())
+    if merged:
+        return int(merged.group(1))
+    squashed = _PR_SQUASH_SUBJECT.match(subject.strip())
+    if squashed:
+        return int(squashed.group("number"))
+    return None
+
+
+# Small fixes and UI tweaks are grouped under this line instead of listed as features.
+MINOR_GROUP = "Bug fixes and other improvements"
+_RELEASE_NOTES_HEADING = re.compile(r"^##[ \t]+release notes[ \t]*$", re.I | re.M)
+_NEXT_HEADING = re.compile(r"^##[ \t]", re.M)
+_MINOR_PREFIX = re.compile(r"^minor:\s*", re.I)
+_BULLET = re.compile(r"^\s*[-*]\s+(.*\S)\s*$")
+
+
+def release_notes_section(body: str) -> str | None:
+    """Text under a PR body's `## Release Notes` heading, or None without one."""
+    heading = _RELEASE_NOTES_HEADING.search(body or "")
+    if heading is None:
+        return None
+    following = _NEXT_HEADING.search(body, heading.end())
+    return body[heading.end():following.start() if following else len(body)].strip()
+
+
+def parse_release_notes(section: str) -> tuple[list[str], list[str]]:
+    """(highlights, minor) bullets from a Release Notes section. `None` gives neither.
+
+    Only bullet lines count, so explanatory prose in the section is not shipped.
+    A bullet starting `Minor:` is a small fix or tweak for the grouped line.
+    """
+    highlights: list[str] = []
+    minor: list[str] = []
+    for line in section.splitlines():
+        bullet = _BULLET.match(line)
+        if not bullet:
+            continue
+        text = bullet.group(1).strip()
+        if text.rstrip(".").casefold() == "none":
+            continue
+        if _MINOR_PREFIX.match(text):
+            stripped = _MINOR_PREFIX.sub("", text).strip()
+            if stripped:
+                minor.append(ensure_sentence(stripped))
+        else:
+            highlights.append(ensure_sentence(text))
+    return highlights, minor
+
+
+def format_release_notes(highlights: list[str], minor: list[str]) -> str:
+    """User-facing bullets: each highlight, then small fixes grouped under one line.
+
+    Repeated bullets (a weekly awards refresh, say) appear once.
+    """
+    highlights = list(dict.fromkeys(highlights))
+    minor = [item for item in dict.fromkeys(minor) if item not in highlights]
+    lines = [format_note_bullet(item) for item in highlights]
+    if minor:
+        lines.append(f"- {MINOR_GROUP}:")
+        lines += [f"  - {ensure_sentence(item)}" for item in minor]
+    return "\n".join(lines)
+
+
+def fetch_pr_body(root: Path, number: int) -> str | None:
+    """A PR's description from GitHub via gh, or None when gh can't read it."""
+    try:
+        result = subprocess.run(
+            ["gh", "pr", "view", str(number), "--json", "body", "-q", ".body"],
+            cwd=root,
+            check=False,
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    return result.stdout if result.returncode == 0 else None
 
 
 def format_pr_notes(summaries: list[str]) -> str:
@@ -490,19 +572,70 @@ def pr_summaries_since(root: Path, since: str | None) -> list[str]:
     return summaries
 
 
-def resolve_cut_notes(root: Path, changelog_text: str) -> tuple[str, str | None]:
-    """Notes for the next cut: merged PRs since last release, plus Unreleased.
+def merged_prs_since(root: Path, since: str | None) -> list[tuple[int | None, str]]:
+    """(number, title) of each PR merged since the last release, oldest first."""
+    if since is None:
+        return []
+    log = git(
+        root,
+        "log",
+        "--reverse",
+        "--first-parent",
+        "--format=%s%x00%b%x00",
+        f"{since}..HEAD",
+    )
+    parts = log.stdout.split("\0")
+    while parts and parts[-1] == "":
+        parts.pop()
+    merged: list[tuple[int | None, str]] = []
+    for index in range(0, len(parts), 2):
+        subject = parts[index]
+        body = parts[index + 1] if index + 1 < len(parts) else ""
+        summary = pr_summary_from_commit(subject, body)
+        if summary:
+            merged.append((pr_number_from_commit(subject), summary))
+    return merged
 
-    Returns (notes, since_tag). Manual Unreleased bullets come first when present
-    so curated wording can sit above the PR-derived list.
+
+@dataclass
+class CutNotes:
+    """What the next cut will say, and which PRs had no Release Notes to say it with."""
+    notes: str
+    since: str | None
+    missing: list[str]
+
+
+def collect_cut_notes(root: Path, changelog_text: str) -> CutNotes:
+    """User-facing notes for the next cut, from each merged PR's `## Release Notes`.
+
+    Manual Unreleased bullets come first (curated wording, or notes for a PR that
+    lacked the section). PRs that said `None` add nothing. A PR whose description has
+    no Release Notes, or that gh can't read, is listed in `missing` rather than
+    falling back to its title: titles are written for reviewers, not users.
     """
     _, body, _ = split_unreleased(changelog_text)
     manual = meaningful_notes(body)
     since = last_release_tag(root)
-    auto = format_pr_notes(pr_summaries_since(root, since))
-    parts = [part for part in (manual, auto) if part]
+    highlights: list[str] = []
+    minor: list[str] = []
+    missing: list[str] = []
+    for number, title in merged_prs_since(root, since):
+        section = release_notes_section(fetch_pr_body(root, number) or "") if number else None
+        if section is None:
+            missing.append(f"#{number} {title}" if number else title)
+            continue
+        found, small = parse_release_notes(section)
+        highlights += found
+        minor += small
+    parts = [part for part in (manual, format_release_notes(highlights, minor)) if part]
     notes = "\n".join(parts) if parts else "- No notes recorded."
-    return notes, since
+    return CutNotes(notes=notes, since=since, missing=missing)
+
+
+def resolve_cut_notes(root: Path, changelog_text: str) -> tuple[str, str | None]:
+    """(notes, since_tag) for the next cut. See `collect_cut_notes`."""
+    collected = collect_cut_notes(root, changelog_text)
+    return collected.notes, collected.since
 
 
 def load_version(root: Path) -> tuple[str, Version]:
@@ -555,18 +688,30 @@ def render_notes(root: Path) -> str:
     changelog = (root / "CHANGELOG.md").read_text(encoding="utf-8")
     _, body, _ = split_unreleased(changelog)
     manual = meaningful_notes(body) or "(none)"
-    resolved, since = resolve_cut_notes(root, changelog)
-    if since:
-        summaries = pr_summaries_since(root, since)
+    collected = collect_cut_notes(root, changelog)
+    if collected.since:
+        summaries = pr_summaries_since(root, collected.since)
         pr_lines = "\n".join(f"- {summary}" for summary in summaries) or "(none)"
-        since_label = f"Merged PRs since {since}"
+        since_label = f"Merged PRs since {collected.since}"
     else:
         pr_lines = "(none — no prior testflight/* tag on this history)"
         since_label = "Merged PRs since last release"
-    return (
-        f"Next cut notes\n{resolved}\n\n"
+    text = (
+        f"Next cut notes\n{collected.notes}\n\n"
         f"Unreleased (manual)\n{manual}\n\n"
         f"{since_label}\n{pr_lines}\n"
+    )
+    return text + missing_notes_warning(collected.missing)
+
+
+def missing_notes_warning(missing: list[str]) -> str:
+    """Tells the person cutting which PRs need a note written under Unreleased."""
+    if not missing:
+        return ""
+    listed = "\n".join(f"  {item}" for item in missing)
+    return (
+        "\nNo Release Notes section (left out of the notes; add a user-facing bullet "
+        f"under ## [Unreleased] if users will notice it):\n{listed}\n"
     )
 
 
@@ -615,8 +760,8 @@ def cmd_cut(root: Path, branch: str, today: str) -> str:
 
     changelog_path = root / "CHANGELOG.md"
     changelog_text = changelog_path.read_text(encoding="utf-8")
-    notes, _ = resolve_cut_notes(root, changelog_text)
-    changelog, notes = changelog_after_cut(changelog_text, cut_version, today, notes)
+    collected = collect_cut_notes(root, changelog_text)
+    changelog, notes = changelog_after_cut(changelog_text, cut_version, today, collected.notes)
     (root / "Version.xcconfig").write_text(render_version(text, cut_version), encoding="utf-8")
     changelog_path.write_text(changelog, encoding="utf-8")
 
@@ -641,7 +786,7 @@ def cmd_cut(root: Path, branch: str, today: str) -> str:
         f"  git push origin {cut_version.testflight_tag}\n"
         f"Then archive that commit:\n"
         f"  python3 scripts/release.py archive --upload\n"
-    )
+    ) + missing_notes_warning(collected.missing)
 
 
 def cmd_promote(root: Path, retarget: bool) -> str:

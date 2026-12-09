@@ -8,6 +8,7 @@ When creating or editing a GitHub pull request for this repo, the body **must** 
 1. **Read** [`.github/pull_request_template.md`](.github/pull_request_template.md) before drafting.
 2. **Fill every section** with real content (or an explicit `None` where the template allows it):
    - `## Summary`
+   - `## Release Notes` — user-facing bullets, `Minor: …` for small fixes, or `None` (see [`releases.md`](.claude/rules/releases.md))
    - `## Decision Tree and Rationale`
    - `## Test Plan` — keep the template’s validation checkboxes; add UI steps and the screenshot path when UI changed
    - `## AI Harness notes` — describe harness changes, or `None` if app-only

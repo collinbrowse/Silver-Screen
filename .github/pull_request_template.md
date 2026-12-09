@@ -2,6 +2,14 @@
 
 What changed, and why.
 
+## Release Notes
+
+What someone using the app will notice, written for them, in plain words with no internal names (PRs, files, CI, scripts). `release.py cut` turns these into the TestFlight notes.
+
+- A change worth pointing out: one bullet each.
+- `Minor: …` for a small bug fix or UI tweak. These are grouped under "Bug fixes and other improvements".
+- `None` when users won't see the change (harness, CI, docs, marketing).
+
 ## Decision Tree and Rationale
 
 Options considered, the choice, and why.

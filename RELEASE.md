@@ -71,7 +71,9 @@ before export so a contaminated binary cannot upload.
 
 ### TestFlight
 
-1. Optionally preview with `python3 scripts/release.py notes`.
+1. Preview with `python3 scripts/release.py notes`. Notes come from each PR's
+   `## Release Notes` section; add a user-facing bullet under `## [Unreleased]`
+   for any PR it lists as missing notes.
 2. `python3 scripts/release.py cut` on clean `main`.
 3. Push `main` and the `testflight/<marketing>+<build>` tag it prints.
 4. GitHub Actions (`.github/workflows/release.yml`) archives, uploads, syncs
@@ -101,12 +103,20 @@ In `Secrets.xcconfig`, write the DSN as `https:/$()/…` because xcconfig treats
 the secret can hold the plain `https://` DSN.
 
 `cut` requires a clean tree on `main`. It finds the latest `testflight/*` tag
-that is an ancestor of `HEAD`, turns each merged pull request since then into
-one changelog bullet (PR title from the merge commit body, or the squash-merge
-subject), commits `Version.xcconfig` and `CHANGELOG.md`, and creates the
+that is an ancestor of `HEAD`, reads the `## Release Notes` of each pull request
+merged since then (via `gh`), commits `Version.xcconfig` and `CHANGELOG.md`, and creates the
 `testflight/` tag. Small commits inside a PR are omitted. Optional bullets
 under `## [Unreleased]` are prepended when you want curated wording above the
-PR list. For a hotfix branch, pass `--branch hotfix/0.1.2` and be on that
+PR list.
+
+Notes are for the people using the app, not reviewers. Each PR's
+`## Release Notes` bullets become highlights; `Minor:` bullets are listed under
+"Bug fixes and other improvements"; `None` adds nothing. A PR without the
+section (or one `gh` can't read) is left out and listed after the cut, never
+replaced by its title. App Store "What's New" is shorter: write it as
+`metadata.whatsNew` in `marketing/titles.json` (headline features plus one
+"Bug fixes and other improvements" line) and paste
+`marketing/output/appstore/metadata/whats-new.txt` into the version. For a hotfix branch, pass `--branch hotfix/0.1.2` and be on that
 branch.
 
 Build 1 has never been uploaded. The first cut publishes build 2.

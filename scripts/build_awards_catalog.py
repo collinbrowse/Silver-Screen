@@ -309,6 +309,10 @@ def render_pr_body(summary: str) -> str:
 
 Weekly rebuild of the bundled awards catalog from Wikidata. This pull request exists because the credit list changed. Merging it is the approval; nothing auto-merges.
 
+## Release Notes
+
+- Minor: Awards history is up to date with the latest winners and nominees.
+
 ## Decision Tree and Rationale
 
 The Monday workflow rebuilds `SilverScreen/Data/Resources/AwardsCatalog.json` and opens a pull request only when credits change. A quiet week leaves main alone. Already-resolved TMDB ids stay in the file so later runs do not call `/find` for the whole history. `GITHUB_TOKEN` does not trigger the CI workflow on this pull request, so the review is the check.

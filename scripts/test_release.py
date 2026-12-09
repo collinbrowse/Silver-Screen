@@ -106,6 +106,22 @@ def merge_pr(root: Path, number: int, branch: str, title: str, files: dict[str, 
     subprocess.run(["git", "branch", "-d", branch], cwd=root, check=True, capture_output=True)
 
 
+# PR descriptions by number for the fake GitHub. Tests never call gh.
+PR_BODIES: dict[int, str] = {}
+
+
+def setUpModule() -> None:
+    patcher = mock.patch.object(release, "fetch_pr_body", lambda _root, number: PR_BODIES.get(number))
+    patcher.start()
+    unittest.addModuleCleanup(patcher.stop)
+
+
+def notes_body(*bullets: str) -> str:
+    """A PR description with a Release Notes section holding `bullets`."""
+    lines = "\n".join(f"- {bullet}" for bullet in bullets)
+    return f"## Summary\n\nInternal.\n\n## Release Notes\n\nWhat users see.\n\n{lines}\n\n## Test Plan\n\n- x\n"
+
+
 def make_repo(tmp: Path) -> None:
     subprocess.run(["git", "init", "-b", "main"], cwd=tmp, check=True, capture_output=True)
     subprocess.run(["git", "config", "user.email", "test@example.com"], cwd=tmp, check=True)
@@ -205,6 +221,30 @@ class ChangelogTests(unittest.TestCase):
         self.assertIsNone(
             release.pr_summary_from_commit("Merge main into feature/tv-in-progress.", "sync")
         )
+
+    def test_release_notes_section_stops_at_the_next_heading(self) -> None:
+        body = "## Summary\nx\n## release notes\n- One\n## Test Plan\n- y\n"
+        self.assertEqual(release.release_notes_section(body), "- One")
+        self.assertIsNone(release.release_notes_section("## Summary\nx\n"))
+
+    def test_parse_release_notes_splits_minor_and_ignores_prose_and_none(self) -> None:
+        section = "Explain it.\n\n- New thing\n* minor: small fix\n- None\n<!-- note -->"
+        self.assertEqual(release.parse_release_notes(section), (["New thing."], ["small fix."]))
+        self.assertEqual(release.parse_release_notes("None"), ([], []))
+
+    def test_format_release_notes_without_minor_has_no_group(self) -> None:
+        self.assertEqual(release.format_release_notes(["A."], []), "- A.")
+
+    def test_format_release_notes_lists_a_repeated_bullet_once(self) -> None:
+        self.assertEqual(
+            release.format_release_notes(["A.", "A."], ["Awards updated.", "Awards updated."]),
+            "- A.\n- Bug fixes and other improvements:\n  - Awards updated.",
+        )
+
+    def test_pr_number_from_merge_and_squash(self) -> None:
+        self.assertEqual(release.pr_number_from_commit("Merge pull request #26 from o/b"), 26)
+        self.assertEqual(release.pr_number_from_commit("Feature (#27)"), 27)
+        self.assertIsNone(release.pr_number_from_commit("Plain commit"))
 
     def test_format_pr_notes(self) -> None:
         self.assertEqual(
@@ -379,6 +419,7 @@ class GitFlowTests(unittest.TestCase):
                 git(root, "rev-parse", "testflight/0.1.1+2^{}"),
             )
 
+            PR_BODIES[10] = notes_body("Fix playback on cold start")
             merge_pr(
                 root,
                 10,
@@ -400,19 +441,18 @@ class GitFlowTests(unittest.TestCase):
                 git(root, "rev-parse", "testflight/0.1.1+3^{}"),
             )
 
-    def test_cut_notes_come_from_merged_prs_since_last_tag(self) -> None:
+    def test_cut_notes_come_from_release_notes_with_minor_fixes_grouped(self) -> None:
         with tempfile.TemporaryDirectory() as raw:
             root = Path(raw)
             make_repo(root)
             release.cmd_cut(root, "main", "2026-09-27")
 
-            merge_pr(
-                root,
-                20,
-                "feature/streaming",
-                "Show streaming logos on detail",
-                {"a.txt": "a\n"},
-            )
+            PR_BODIES.update({
+                20: notes_body("See where a title is streaming, right on its page", "Minor: Posters load faster"),
+                21: notes_body("Minor: The genre filter remembers your pick."),
+                22: notes_body("None"),
+            })
+            merge_pr(root, 20, "feature/streaming", "Show streaming logos on detail", {"a.txt": "a\n"})
             # Direct-to-main noise must not appear in the changelog.
             (root / "b.txt").write_text("b\n", encoding="utf-8")
             subprocess.run(["git", "add", "b.txt"], cwd=root, check=True)
@@ -422,32 +462,27 @@ class GitFlowTests(unittest.TestCase):
                 check=True,
                 capture_output=True,
             )
-            merge_pr(
-                root,
-                21,
-                "feature/genres",
-                "Add genre shelves in Search",
-                {"c.txt": "c\n"},
-            )
+            merge_pr(root, 21, "fix/genres", "Persist genre filter in UserDefaults", {"c.txt": "c\n"})
+            merge_pr(root, 22, "ci/cache", "Cache DerivedData in CI", {"d.txt": "d\n"})
+            merge_pr(root, 23, "old/template", "Refactor ImageLoader", {"e.txt": "e\n"})
 
-            notes, since = release.resolve_cut_notes(
-                root, (root / "CHANGELOG.md").read_text(encoding="utf-8")
+            collected = release.collect_cut_notes(root, (root / "CHANGELOG.md").read_text(encoding="utf-8"))
+            self.assertEqual(collected.since, "testflight/0.1.1+2")
+            expected = (
+                "- See where a title is streaming, right on its page.\n"
+                "- Bug fixes and other improvements:\n"
+                "  - Posters load faster.\n"
+                "  - The genre filter remembers your pick."
             )
-            self.assertEqual(since, "testflight/0.1.1+2")
-            self.assertEqual(
-                notes,
-                "- Show streaming logos on detail.\n- Add genre shelves in Search.",
-            )
+            self.assertEqual(collected.notes, expected)
+            self.assertEqual(collected.missing, ["#23 Refactor ImageLoader."])
 
-            release.cmd_cut(root, "main", "2026-10-01")
+            output = release.cmd_cut(root, "main", "2026-10-01")
+            self.assertIn("#23 Refactor ImageLoader.", output)
             changelog = (root / "CHANGELOG.md").read_text(encoding="utf-8")
-            self.assertIn(
-                "## [0.1.1+3] - 2026-10-01\n\n"
-                "- Show streaming logos on detail.\n"
-                "- Add genre shelves in Search.",
-                changelog,
-            )
-            self.assertNotIn("Update project.pbxproj", changelog)
+            self.assertIn("## [0.1.1+3] - 2026-10-01\n\n" + expected, changelog)
+            for internal in ("Update project.pbxproj", "UserDefaults", "DerivedData", "ImageLoader"):
+                self.assertNotIn(internal, changelog)
             _, body, _ = release.split_unreleased(changelog)
             self.assertEqual(release.meaningful_notes(body), "")
 

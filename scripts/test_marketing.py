@@ -409,6 +409,7 @@ class MetadataTests(unittest.TestCase):
             "promotionalText": "Just saw {featured}? Rate it.",
             "description": "Keeps track of what you watch.\n\n" + self.ATTRIBUTION,
             "keywords": ["watchlist", "film"],
+            "whatsNew": "Catch up before {featured}.\n• Bug fixes and other improvements.",
         }
         base.update(meta)
         return {
@@ -433,6 +434,7 @@ class MetadataTests(unittest.TestCase):
         fields = marketing.render_metadata(self.config(promotionalText="{featured} / {featured_all}"))
         self.assertEqual(fields["promotionalText"], "Project Hail Mary / Project Hail Mary and Lanterns")
         self.assertEqual(fields["keywords"], "watchlist,film")
+        self.assertEqual(fields["whatsNew"], "Catch up before Project Hail Mary.\n• Bug fixes and other improvements.")
 
     def test_valid_copy_has_no_problems(self):
         self.assertEqual(marketing.metadata_problems(marketing.render_metadata(self.config())), [])
@@ -442,6 +444,7 @@ class MetadataTests(unittest.TestCase):
             subtitle="Like Letterboxd for movies and TV, but better",
             keywords=["oscars", "movies", "film", "film"],
             description="No attribution here.",
+            whatsNew="",
         ))
         problems = "\n".join(marketing.metadata_problems(fields))
         self.assertIn("subtitle is 45 characters", problems)
@@ -450,6 +453,7 @@ class MetadataTests(unittest.TestCase):
         self.assertIn("keyword 'movies' is already in the name or subtitle", problems)
         self.assertIn("keywords repeat a word", problems)
         self.assertIn("missing the TMDB attribution", problems)
+        self.assertIn("whatsNew is empty", problems)
 
     def test_the_checked_in_copy_passes(self):
         fields = marketing.render_metadata(marketing.load_config())
