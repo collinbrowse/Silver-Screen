@@ -241,7 +241,12 @@ def parse_release_notes(section: str) -> tuple[list[str], list[str]]:
 
 
 def format_release_notes(highlights: list[str], minor: list[str]) -> str:
-    """User-facing bullets: each highlight, then small fixes grouped under one line."""
+    """User-facing bullets: each highlight, then small fixes grouped under one line.
+
+    Repeated bullets (a weekly awards refresh, say) appear once.
+    """
+    highlights = list(dict.fromkeys(highlights))
+    minor = [item for item in dict.fromkeys(minor) if item not in highlights]
     lines = [format_note_bullet(item) for item in highlights]
     if minor:
         lines.append(f"- {MINOR_GROUP}:")

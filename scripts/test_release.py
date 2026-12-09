@@ -235,6 +235,12 @@ class ChangelogTests(unittest.TestCase):
     def test_format_release_notes_without_minor_has_no_group(self) -> None:
         self.assertEqual(release.format_release_notes(["A."], []), "- A.")
 
+    def test_format_release_notes_lists_a_repeated_bullet_once(self) -> None:
+        self.assertEqual(
+            release.format_release_notes(["A.", "A."], ["Awards updated.", "Awards updated."]),
+            "- A.\n- Bug fixes and other improvements:\n  - Awards updated.",
+        )
+
     def test_pr_number_from_merge_and_squash(self) -> None:
         self.assertEqual(release.pr_number_from_commit("Merge pull request #26 from o/b"), 26)
         self.assertEqual(release.pr_number_from_commit("Feature (#27)"), 27)
