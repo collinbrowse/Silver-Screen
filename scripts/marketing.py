@@ -826,6 +826,51 @@ def write_metadata(config: dict) -> str:
     return out_dir
 
 
+# MARK: - render stamp
+
+STAMP = "RENDERED.json"
+# Store copy is synced as text, not drawn, so it doesn't make the images stale.
+UNDRAWN_KEYS = ("metadata", "_readme", "refreshed")
+
+
+def media_config_digest(config: dict) -> str:
+    """Hash of everything in titles.json that changes what gets drawn."""
+    import hashlib
+
+    drawn = {key: value for key, value in config.items() if key not in UNDRAWN_KEYS}
+    return hashlib.sha256(json.dumps(drawn, sort_keys=True).encode()).hexdigest()
+
+
+def git_out(*args: str) -> str:
+    return subprocess.run(["git", *args], cwd=ROOT, check=True, capture_output=True, text=True).stdout.strip()
+
+
+def write_render_stamp(config: dict, output: str = OUTPUT) -> dict:
+    """Records what a refresh drew from, so `release.py submit` can tell whether
+    marketing/output matches the build being submitted. marketing/output is
+    gitignored and per-checkout, so without this an old render uploads silently."""
+    stamp = {
+        "commit": git_out("rev-parse", "HEAD"),
+        "appTree": git_out("rev-parse", "HEAD:SilverScreen"),
+        "appDirty": bool(git_out("status", "--porcelain", "--", "SilverScreen")),
+        "config": media_config_digest(config),
+        "renderedAt": dt.datetime.now().isoformat(timespec="seconds"),
+    }
+    os.makedirs(output, exist_ok=True)
+    with open(os.path.join(output, STAMP), "w", encoding="utf-8") as handle:
+        json.dump(stamp, handle, indent=2)
+        handle.write("\n")
+    return stamp
+
+
+def clear_render_stamp(output: str = OUTPUT) -> None:
+    """A partial render leaves marketing/output mixed, so it no longer vouches for one build."""
+    path = os.path.join(output, STAMP)
+    if os.path.exists(path):
+        os.remove(path)
+        print("Cleared the render stamp: run refresh before release.py submit (or submit with --accept-media).")
+
+
 # MARK: - videos
 
 
@@ -1087,6 +1132,7 @@ def main(argv: list[str] | None = None) -> int:
         write_config(config)
         print(f"Refreshed {count} titles in {os.path.relpath(TITLES, ROOT)}.")
     elif args.command in ("screenshots", "frame"):
+        clear_render_stamp()
         everything = CAPTURE_DEVICES if args.command == "screenshots" else list(DEVICES)
         devices = everything if args.device == "all" else [args.device]
         appearances = list(APPEARANCES) if args.appearance == "all" else [args.appearance]
@@ -1105,9 +1151,11 @@ def main(argv: list[str] | None = None) -> int:
         write_metadata(load_config())
         if args.videos:
             record_tour("iphone", "dark", 720)
+        write_render_stamp(load_config())
     elif args.command == "event":
         render_jobs(event_jobs(event_art_sources(load_config())))
     elif args.command == "header":
+        clear_render_stamp()
         appearances = list(APPEARANCES) if args.appearance == "all" else [args.appearance]
         config = load_config()
         jobs = banner_jobs(config, appearances)
