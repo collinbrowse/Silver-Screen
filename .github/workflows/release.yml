@@ -152,7 +152,9 @@ jobs:
           fi
 
       # Upload returns before App Store Connect registers the build, so poll.
+      # Allowed to fail so dSYMs still upload; the last step turns the run red.
       - name: TestFlight notes
+        id: notes
         if: env.UPLOAD == 'true'
         run: python3 scripts/release.py tf-notes --wait 900
         continue-on-error: true
@@ -180,6 +182,12 @@ jobs:
             --org "$SENTRY_ORG" \
             --project "$SENTRY_PROJECT" \
             build/SilverScreen.xcarchive/dSYMs
+
+      - name: Fail if TestFlight notes did not sync
+        if: steps.notes.outcome == 'failure'
+        run: |
+          echo "::error::The build uploaded, but What to Test was not set. Run python3 scripts/release.py tf-notes from main."
+          exit 1
 
       - name: Remove signing keychain
         if: always() && env.SIGNING_KEYCHAIN != ''

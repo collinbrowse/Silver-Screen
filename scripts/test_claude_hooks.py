@@ -128,11 +128,23 @@ class ReleaseGateTests(unittest.TestCase):
         return decision(run_hook("gate-release-actions.sh", {"tool_name": "Bash", "tool_input": {"command": command}}))
 
     def test_releaseGate_cutAndUpload_askTheHuman(self):
-        for command in ("python3 scripts/release.py cut", "python3 scripts/release.py archive --upload", "python3 scripts/release.py promote"):
+        for command in (
+            "python3 scripts/release.py cut",
+            "python3 scripts/release.py archive --upload",
+            "python3 scripts/release.py promote",
+            "python3 scripts/release.py submit --build 13 --rollout phased",
+            "python3 scripts/release.py rollout --halt",
+            "python3 scripts/release.py submit --build 13 --rollout phased --dry-run && python3 scripts/release.py submit --build 13 --rollout phased",
+        ):
             self.assertEqual(self.gate(command), "ask", command)
 
     def test_releaseGate_readOnlyReleaseCommands_returnNoDecision(self):
-        for command in ("python3 scripts/release.py status", "python3 scripts/release.py check", "python3 scripts/release.py archive"):
+        for command in (
+            "python3 scripts/release.py status",
+            "python3 scripts/release.py check",
+            "python3 scripts/release.py archive",
+            "python3 scripts/release.py submit --build 13 --rollout phased --dry-run",
+        ):
             self.assertIsNone(self.gate(command), command)
 
     def test_releaseGate_releaseTagsAndMain_askTheHuman(self):

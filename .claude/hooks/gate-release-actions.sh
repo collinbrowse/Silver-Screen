@@ -37,8 +37,14 @@ def ask(message):
 RELEASE = "Releases are human-gated: "
 
 # release.py subcommands that change versions, tags, uploads, or App Store state.
-if re.search(r"\brelease\.py\s+(cut|bump|promote|media\s+.*--apply)\b", normalized) or re.search(
-    r"\brelease\.py\s+archive\b.*--upload", normalized
+if (
+    re.search(r"\brelease\.py\s+(cut|bump|promote|rollout|media\s+.*--apply)\b", normalized)
+    or re.search(r"\brelease\.py\s+archive\b.*--upload", normalized)
+    # submit changes App Store Connect; its --dry-run only reads.
+    or any(
+        re.search(r"\brelease\.py\s+submit\b", part) and "--dry-run" not in part
+        for part in re.split(r"&&|\|\||;|\|", normalized)
+    )
 ):
     ask(RELEASE + "approve this release.py step.")
 
