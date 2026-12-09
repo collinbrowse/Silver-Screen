@@ -8,6 +8,7 @@ import io
 import os
 import sys
 import tempfile
+from contextlib import redirect_stdout
 import unittest
 
 sys.path.insert(0, os.path.dirname(__file__))
@@ -510,6 +511,24 @@ class ClipRecorderTests(unittest.TestCase):
             recorder.poll()
 
         self.assertEqual(events, [("start", "rate"), ("stop", "rate")])
+
+
+class PruneFramesTests(unittest.TestCase):
+    def test_removes_only_unwritten_pngs_in_written_folders(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = os.path.join(tmp, "iphone", "dark")
+            other = os.path.join(tmp, "duo", "dark")
+            os.makedirs(folder)
+            os.makedirs(other)
+            for name in ("03-awards.png", "04-awards.png", "notes.txt"):
+                open(os.path.join(folder, name), "w").close()
+            open(os.path.join(other, "03-awards.png"), "w").close()
+            jobs = [{"output": os.path.join(folder, "04-awards.png")}]
+            with redirect_stdout(io.StringIO()):
+                removed = marketing.prune_frames(jobs)
+            self.assertEqual(removed, [os.path.join(folder, "03-awards.png")])
+            self.assertEqual(sorted(os.listdir(folder)), ["04-awards.png", "notes.txt"])
+            self.assertTrue(os.path.exists(os.path.join(other, "03-awards.png")))
 
 
 if __name__ == "__main__":

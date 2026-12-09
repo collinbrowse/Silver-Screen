@@ -559,6 +559,28 @@ def frame(config: dict, devices: list[str], appearances: list[str]) -> None:
     if not jobs:
         sys.exit("No raw screenshots yet. Run `marketing.py screenshots` first.")
     render_jobs(jobs)
+    prune_frames(jobs)
+
+
+def prune_frames(jobs: list[dict]) -> list[str]:
+    """Remove framed PNGs this run didn't write from the folders it wrote to.
+
+    Names carry the shot's position, so adding, removing, or reordering a shot in
+    titles.json leaves the old names behind, and the App Store sync uploads every PNG
+    in a folder. Returns the removed paths.
+    """
+    written: dict[str, set[str]] = {}
+    for job in jobs:
+        written.setdefault(os.path.dirname(job["output"]), set()).add(os.path.basename(job["output"]))
+    removed = []
+    for folder, names in written.items():
+        for name in sorted(os.listdir(folder)):
+            if name.endswith(".png") and name not in names:
+                os.remove(os.path.join(folder, name))
+                removed.append(os.path.join(folder, name))
+    for path in removed:
+        print(f"removed stale {os.path.relpath(path, ROOT)}", flush=True)
+    return removed
 
 
 def banner_jobs(config: dict, appearances: list[str]) -> list[dict]:
