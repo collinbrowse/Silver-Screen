@@ -14,6 +14,7 @@ Run from the repo root: python3 scripts/release.py status
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import plistlib
 import re
@@ -528,6 +529,18 @@ def version_at(root: Path, rev: str) -> Version:
     return parse_version(show.stdout)
 
 
+def build_tag(root: Path, build: int) -> tuple[Version, str]:
+    """(version, commit) of the TestFlight cut for `build`, from its tag."""
+    tags = recent_tags(root, f"testflight/*+{build}")
+    if not tags:
+        raise ReleaseError(f"No testflight/*+{build} tag. Pass a build that was cut.")
+    commit = tag_commit(root, tags[0])
+    version = version_at(root, tags[0])
+    if commit is None or version.build != build:
+        raise ReleaseError(f"{tags[0]} does not hold build {build} in Version.xcconfig.")
+    return version, commit
+
+
 def recent_tags(root: Path, pattern: str) -> list[str]:
     result = git(root, "tag", "-l", pattern, "--sort=-creatordate")
     return [line for line in result.stdout.splitlines() if line]
@@ -789,12 +802,19 @@ def cmd_cut(root: Path, branch: str, today: str) -> str:
     ) + missing_notes_warning(collected.missing)
 
 
-def cmd_promote(root: Path, retarget: bool) -> str:
-    """Point the App Store tag at the current TestFlight commit. Does not archive."""
+def cmd_promote(root: Path, retarget: bool, build: int | None = None) -> str:
+    """Point the App Store tag at a TestFlight commit. Does not archive.
+
+    With `build`, tags that build's cut commit from wherever you are (main, say).
+    Without it, HEAD must be checked out at the current version's TestFlight tag.
+    """
     require_valid(root)
-    ensure_clean(root)
-    _, version = load_version(root)
-    head = ensure_testflight_head(root, version)
+    if build is None:
+        ensure_clean(root)
+        _, version = load_version(root)
+        head = ensure_testflight_head(root, version)
+    else:
+        version, head = build_tag(root, build)
     existing = tag_commit(root, version.appstore_tag)
 
     if existing == head:
@@ -827,7 +847,7 @@ def cmd_promote(root: Path, retarget: bool) -> str:
         f"Same commit as {version.testflight_tag}. "
         "Submit that build in App Store Connect."
     )
-    tagged = git(root, "tag", "-a", version.appstore_tag, "-m", message, check=False)
+    tagged = git(root, "tag", "-a", version.appstore_tag, "-m", message, head, check=False)
     if tagged.returncode != 0:
         raise ReleaseError(tagged.stderr.strip() or "git tag failed.")
 
@@ -1116,6 +1136,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="Move the local v tag onto a newer TestFlight build of the same marketing version.",
     )
     promote.add_argument(
+        "--build",
+        type=int,
+        help="Tag this build's TestFlight commit without checking it out (from main, say).",
+    )
+    promote.add_argument(
         "--no-media",
         action="store_true",
         help="Skip uploading marketing/output to App Store Connect after tagging.",
@@ -1173,12 +1198,35 @@ def build_parser() -> argparse.ArgumentParser:
     rollout_group.add_argument(
         "--start",
         action="store_true",
-        help="Start or resume phased release (ACTIVE).",
+        help="Resume a paused phased release (ACTIVE).",
     )
     rollout_group.add_argument(
         "--halt",
         action="store_true",
         help="Pause phased release (PAUSED).",
+    )
+    rollout_group.add_argument(
+        "--complete",
+        action="store_true",
+        help="Release to everyone now (COMPLETE).",
+    )
+
+    submit = sub.add_parser(
+        "submit",
+        help="Preflight, tag, upload media and store copy, attach the build, set the rollout, and submit for review.",
+    )
+    submit.add_argument("--build", type=int, required=True, help="TestFlight build number to submit.")
+    submit.add_argument(
+        "--rollout",
+        choices=ROLLOUTS,
+        required=True,
+        help="phased (7 days from approval), immediate (everyone on approval), or manual (you release it). No default.",
+    )
+    submit.add_argument("--dry-run", action="store_true", help="Run the checks and print the plan only.")
+    submit.add_argument(
+        "--accept-media",
+        action="store_true",
+        help="Skip the check that marketing/output was rendered from this build.",
     )
     return parser
 
@@ -1224,13 +1272,17 @@ def cmd_tf_notes(root: Path, locale: str, wait: float = 0) -> str:
     return f"Updated TestFlight What to Test for {version.label()} ({locale}).\n"
 
 
-def cmd_rollout(root: Path, start: bool) -> str:
-    """Start or pause App Store phased release for the marketing version on HEAD."""
+def cmd_rollout(root: Path, start: bool, complete: bool = False) -> str:
+    """Resume, pause, or finish App Store phased release for the marketing version on HEAD.
+
+    The phased release itself is set up by `submit --rollout phased`, before review,
+    because Apple can't add one to a version that is already live.
+    """
     from asc_api import ASCClient, ASCError, load_credentials
 
     require_valid(root)
     _, version = load_version(root)
-    state = "ACTIVE" if start else "PAUSED"
+    state = "COMPLETE" if complete else "ACTIVE" if start else "PAUSED"
     try:
         client = ASCClient(load_credentials())
         app_id = client.app_id()
@@ -1238,8 +1290,8 @@ def cmd_rollout(root: Path, start: bool) -> str:
         client.set_phased_release(version_id, state)
     except ASCError as error:
         raise ReleaseError(str(error)) from error
-    verb = "Started" if start else "Paused"
-    return f"{verb} phased release for {version.marketing} ({state}).\n"
+    verb = {"COMPLETE": "Released to everyone", "ACTIVE": "Resumed", "PAUSED": "Paused"}[state]
+    return f"{verb}: phased release for {version.marketing} ({state}).\n"
 
 
 def cmd_media(
@@ -1251,8 +1303,9 @@ def cmd_media(
     live: bool = False,
     client=None,
     log=print,
+    marketing: str | None = None,
 ) -> str:
-    """Sync marketing/output/ to the App Store version for Version.xcconfig's marketing version.
+    """Sync marketing/output/ to the App Store version for `marketing` (default: Version.xcconfig's).
 
     Without apply it reads App Store Connect and prints the plan. See asc_media.py.
     """
@@ -1260,7 +1313,8 @@ def cmd_media(
     from asc_media import MediaError, MediaSync, collect_slots
 
     require_valid(root)
-    _, version = load_version(root)
+    if marketing is None:
+        marketing = load_version(root)[1].marketing
     output = root / "marketing" / "output"
     if not (output / "appstore").is_dir():
         raise ReleaseError(
@@ -1272,7 +1326,7 @@ def cmd_media(
             log(note)
         sync = MediaSync(client or ASCClient(load_credentials()), apply=apply, log=log)
         app_id = sync.client.app_id()
-        sync.run(app_id, version.marketing, slots, locale=locale, live=live)
+        sync.run(app_id, marketing, slots, locale=locale, live=live)
     except (ASCError, MediaError) as error:
         raise ReleaseError(str(error)) from error
     if sync.failures:
@@ -1284,7 +1338,7 @@ def cmd_media(
     return f"Synced {sync.changes} change(s) to App Store Connect.\n"
 
 
-def media_after_promote(root: Path, run=cmd_media, log=print) -> str:
+def media_after_promote(root: Path, run=cmd_media, log=print, marketing: str | None = None) -> str:
     """The media step `promote` runs once the v tag exists, before you submit for review.
 
     TestFlight cuts do not touch the store listing; only an App Store push does.
@@ -1300,12 +1354,183 @@ def media_after_promote(root: Path, run=cmd_media, log=print) -> str:
             "before you submit.\n"
         )
     try:
-        return run(root, apply=True, log=log)
+        return run(root, apply=True, log=log, marketing=marketing)
     except Exception as error:  # noqa: BLE001 — any failure, including an unexpected API shape, must stop the submit.
         raise ReleaseError(
             f"App Store media did not finish: {error}\n"
             "Tagging is done. Fix that, then rerun promote before you submit for review."
         ) from error
+
+
+# MARK: - Submit
+
+# How the approved version reaches people. Claude asks which one every time.
+ROLLOUTS = ("phased", "immediate", "manual")
+ROLLOUT_LABELS = {
+    "phased": "7-day phased release, starting as soon as Apple approves",
+    "immediate": "everyone at once, as soon as Apple approves",
+    "manual": "held after approval until you release it in App Store Connect",
+}
+
+
+def media_problems(root: Path, commit: str, accept_media: bool = False) -> list[str]:
+    """Whether marketing/output was drawn from this build's app code and today's titles.json.
+
+    marketing/output is gitignored and per-checkout, so an old render would otherwise
+    upload silently. `marketing.py refresh` writes the stamp; partial renders clear it.
+    """
+    if accept_media:
+        return []
+    import marketing
+
+    output = root / "marketing" / "output"
+    if not (output / "appstore").is_dir():
+        return ["No marketing/output/appstore here. Run python3 scripts/marketing.py refresh."]
+    stamp_path = output / marketing.STAMP
+    if not stamp_path.is_file():
+        return [
+            "marketing/output has no render stamp (an older render, or a partial one since the last refresh). "
+            "Run python3 scripts/marketing.py refresh, or pass --accept-media after checking it by eye."
+        ]
+    stamp = json.loads(stamp_path.read_text(encoding="utf-8"))
+    problems = []
+    build_tree = git(root, "rev-parse", f"{commit}:SilverScreen").stdout.strip()
+    if stamp.get("appTree") != build_tree or stamp.get("appDirty"):
+        problems.append(
+            f"Screenshots were drawn from {str(stamp.get('commit'))[:7]}, whose app code differs from this build. "
+            "Check out the build's tag and run marketing.py refresh, or pass --accept-media."
+        )
+    config = json.loads((root / "marketing" / "titles.json").read_text(encoding="utf-8"))
+    if stamp.get("config") != marketing.media_config_digest(config):
+        problems.append("titles.json changed since the last refresh. Run marketing.py refresh again.")
+    return problems
+
+
+def store_copy(root: Path) -> dict[str, str]:
+    """The store text from titles.json, rendered and checked like marketing.py metadata."""
+    import marketing
+
+    config = json.loads((root / "marketing" / "titles.json").read_text(encoding="utf-8"))
+    return marketing.render_metadata(config)
+
+
+def whats_new_problems(root: Path, marketing_version: str, whats_new: str) -> list[str]:
+    """What's New must be rewritten for each marketing version."""
+    for tag in recent_tags(root, "v*"):
+        if tag == f"v{marketing_version}":
+            continue
+        shown = git(root, "show", f"{tag}:marketing/titles.json", check=False)
+        if shown.returncode != 0:
+            return []
+        previous = (json.loads(shown.stdout).get("metadata") or {}).get("whatsNew", "")
+        if previous and previous.strip() == whats_new.strip():
+            return [f"metadata.whatsNew in titles.json is the same as {tag}'s. Write it for {marketing_version}."]
+        return []
+    return []
+
+
+def review_notes(root: Path) -> str:
+    """Optional App Review notes for this version, from titles.json `metadata.reviewNotes`."""
+    config = json.loads((root / "marketing" / "titles.json").read_text(encoding="utf-8"))
+    return str((config.get("metadata") or {}).get("reviewNotes") or "").strip()
+
+
+def cmd_submit(
+    root: Path,
+    build: int,
+    rollout: str,
+    dry_run: bool = False,
+    accept_media: bool = False,
+    client=None,
+    log=print,
+    media=cmd_media,
+) -> str:
+    """Ship a TestFlight build to App Review in one step.
+
+    Checks everything first (the build has processed, marketing/output matches it, the
+    store copy passes, What's New is new), then tags it, uploads the media, writes the
+    store copy, attaches the build, sets the rollout, and submits. `rollout` has no
+    default on purpose: phased, immediate, or manual is decided each release.
+    """
+    from asc_api import ASCClient, ASCError, load_credentials
+
+    if rollout not in ROLLOUTS:
+        raise ReleaseError(f"--rollout must be one of {', '.join(ROLLOUTS)}.")
+    require_valid(root)
+    version, commit = build_tag(root, build)
+
+    problems = media_problems(root, commit, accept_media)
+    fields = store_copy(root)
+    import marketing
+
+    problems += [f"Store copy: {problem}" for problem in marketing.metadata_problems(fields)]
+    problems += whats_new_problems(root, version.marketing, fields["whatsNew"])
+    existing_tag = tag_commit(root, version.appstore_tag)
+    if existing_tag is not None and existing_tag != commit:
+        problems.append(
+            f"{version.appstore_tag} already points at another build. Run promote --retarget --build {build} first."
+        )
+
+    try:
+        client = client or ASCClient(load_credentials())
+        app_id = client.app_id()
+        build_id = client.find_build_id(app_id, version.marketing, str(build))
+        if build_id is None:
+            problems.append(f"App Store Connect has no build {version.label()}.")
+        else:
+            state = client.build_processing_state(build_id)
+            if state != "VALID":
+                problems.append(f"Build {version.label()} is {state or 'not processed'} in App Store Connect, not VALID.")
+    except ASCError as error:
+        raise ReleaseError(str(error)) from error
+
+    if problems:
+        raise ReleaseError("Not ready to submit:\n  - " + "\n  - ".join(problems))
+
+    plan = (
+        f"Submit {version.label()} ({version.appstore_tag}) for review.\n"
+        f"Rollout: {ROLLOUT_LABELS[rollout]}.\n"
+    )
+    if dry_run:
+        return "Preflight passed.\n" + plan + "Run again without --dry-run to submit.\n"
+
+    log(plan.rstrip())
+    log(cmd_promote(root, retarget=False, build=build).rstrip())
+    log(media(root, apply=True, log=log, marketing=version.marketing).rstrip())
+    try:
+        version_id = client.app_store_version_id(app_id, version.marketing)
+        localization = client.version_localization_id(version_id)
+        client.set_version_localization(
+            localization,
+            {
+                "description": fields["description"],
+                "keywords": fields["keywords"],
+                "promotionalText": fields["promotionalText"],
+                "whatsNew": fields["whatsNew"],
+            },
+        )
+        client.set_app_info_localization(
+            client.editable_app_info_id(app_id),
+            {"name": fields["name"], "subtitle": fields["subtitle"]},
+        )
+        log("Wrote the store copy from titles.json.")
+        client.attach_build(version_id, build_id)
+        log(f"Attached build {build}.")
+        client.set_release_type(version_id, "MANUAL" if rollout == "manual" else "AFTER_APPROVAL")
+        client.plan_phased_release(version_id, phased=rollout == "phased")
+        log(f"Rollout set: {ROLLOUT_LABELS[rollout]}.")
+        notes = review_notes(root)
+        if notes and not client.set_review_notes(version_id, notes):
+            log("No App Review details on this version yet; add contact info and notes in App Store Connect.")
+        client.submit_for_review(app_id, version_id)
+    except ASCError as error:
+        raise ReleaseError(
+            f"{error}\nThe tag and media are in place; fix that and run submit again."
+        ) from error
+    return (
+        f"Submitted {version.label()} for App Review ({ROLLOUT_LABELS[rollout]}).\n"
+        f"Push the tag: git push origin {version.appstore_tag}\n"
+    )
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -1333,9 +1558,10 @@ def main(argv: list[str] | None = None) -> int:
 
             print(cmd_cut(root, args.branch, date.today().isoformat()), end="")
         elif args.command == "promote":
-            print(cmd_promote(root, args.retarget), end="", flush=True)
+            print(cmd_promote(root, args.retarget, build=args.build), end="", flush=True)
             if not args.no_media:
-                print(media_after_promote(root), end="")
+                marketing = build_tag(root, args.build)[0].marketing if args.build else None
+                print(media_after_promote(root, marketing=marketing), end="")
         elif args.command == "archive":
             print(cmd_archive(root, args.upload), end="")
         elif args.command == "tf-notes":
@@ -1353,7 +1579,18 @@ def main(argv: list[str] | None = None) -> int:
                 end="",
             )
         elif args.command == "rollout":
-            print(cmd_rollout(root, start=args.start), end="")
+            print(cmd_rollout(root, start=args.start, complete=args.complete), end="")
+        elif args.command == "submit":
+            print(
+                cmd_submit(
+                    root,
+                    args.build,
+                    args.rollout,
+                    dry_run=args.dry_run,
+                    accept_media=args.accept_media,
+                ),
+                end="",
+            )
         else:
             parser.error(f"unknown command {args.command}")
     except ReleaseError as error:

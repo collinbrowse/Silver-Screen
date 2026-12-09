@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import io
+import json
 import subprocess
 import tempfile
 import unittest
@@ -523,7 +524,7 @@ class ReleaseMediaTests(unittest.TestCase):
         self.add_output()
         applied: list[bool] = []
 
-        def sync(root, apply, log):
+        def sync(root, apply, log, marketing=None):
             applied.append(apply)
             return "Synced 2 change(s) to App Store Connect.\n"
 
@@ -533,7 +534,7 @@ class ReleaseMediaTests(unittest.TestCase):
     def test_media_failure_stops_promote(self) -> None:
         self.add_output()
 
-        def boom(root, apply, log):
+        def boom(root, apply, log, marketing=None):
             raise release.ReleaseError("App Store Connect's version in preparation is 1.0, not 0.1.1.")
 
         with self.assertRaises(release.ReleaseError) as caught:
@@ -544,7 +545,7 @@ class ReleaseMediaTests(unittest.TestCase):
     def test_unexpected_media_error_also_stops_promote(self) -> None:
         self.add_output()
 
-        def boom(root, apply, log):
+        def boom(root, apply, log, marketing=None):
             raise KeyError("id")
 
         with self.assertRaises(release.ReleaseError) as caught:
@@ -589,6 +590,174 @@ class ReleaseMediaTests(unittest.TestCase):
         args = parser.parse_args(["media"])
         self.assertFalse(args.apply)
         self.assertEqual(args.appearance, "dark")
+
+
+STORE_COPY = {
+    "name": "Silver Screen",
+    "subtitle": "Track & rate movies and TV",
+    "promotionalText": "Rate what you watch.",
+    "description": "Keeps track of what you watch.\n\nThis product uses the TMDB API but is not endorsed or certified by TMDB.",
+    "keywords": ["watchlist", "film"],
+    "whatsNew": "Watch guides.\n• Bug fixes and other improvements",
+    "reviewNotes": "Watch guides are in Browse.",
+}
+
+
+class FakeSubmitClient:
+    """Records App Store Connect writes; reads return a processed build and a version."""
+
+    def __init__(self, build_state: str = "VALID") -> None:
+        self.build_state = build_state
+        self.calls: list[tuple] = []
+
+    def app_id(self):
+        return "app"
+
+    def find_build_id(self, app_id, version, build):
+        return f"build-{build}"
+
+    def build_processing_state(self, build_id):
+        return self.build_state
+
+    def app_store_version_id(self, app_id, marketing):
+        return "ver"
+
+    def version_localization_id(self, version_id, locale="en-US"):
+        return "loc"
+
+    def editable_app_info_id(self, app_id):
+        return "info"
+
+    def __getattr__(self, name):
+        def record(*args, **kwargs):
+            self.calls.append((name, args, kwargs))
+            return True
+        return record
+
+
+class SubmitTests(unittest.TestCase):
+    def setUp(self) -> None:
+        import marketing
+
+        self.marketing = marketing
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        make_repo(self.root)
+        (self.root / "SilverScreen").mkdir()
+        (self.root / "SilverScreen" / "App.swift").write_text("// app\n", encoding="utf-8")
+        (self.root / "marketing").mkdir()
+        self.write_titles(STORE_COPY)
+        subprocess.run(["git", "add", "."], cwd=self.root, check=True)
+        subprocess.run(["git", "commit", "-m", "app"], cwd=self.root, check=True, capture_output=True)
+        release.cmd_cut(self.root, "main", "2026-12-01")
+        self.stamp()
+        self.media_calls: list[str] = []
+
+    def tearDown(self) -> None:
+        self.tmp.cleanup()
+
+    def write_titles(self, metadata: dict) -> None:
+        config = {"shots": [{"id": "browse"}], "metadata": metadata}
+        (self.root / "marketing" / "titles.json").write_text(json.dumps(config), encoding="utf-8")
+
+    def stamp(self, app_tree: str | None = None) -> None:
+        output = self.root / "marketing" / "output"
+        (output / "appstore").mkdir(parents=True, exist_ok=True)
+        config = json.loads((self.root / "marketing" / "titles.json").read_text(encoding="utf-8"))
+        tree = app_tree or git(self.root, "rev-parse", "testflight/0.1.1+2:SilverScreen")
+        stamp = {"commit": "abc1234", "appTree": tree, "appDirty": False, "config": self.marketing.media_config_digest(config)}
+        (output / self.marketing.STAMP).write_text(json.dumps(stamp), encoding="utf-8")
+
+    def media(self, root, apply, log, marketing=None):
+        self.media_calls.append(marketing)
+        return "Synced media.\n"
+
+    def submit(self, client, rollout="phased", **kwargs):
+        return release.cmd_submit(self.root, 2, rollout, client=client, log=lambda _: None, media=self.media, **kwargs)
+
+    def test_dry_run_checks_and_changes_nothing(self) -> None:
+        client = FakeSubmitClient()
+        output = self.submit(client, dry_run=True)
+        self.assertIn("Preflight passed", output)
+        self.assertIn("7-day phased release", output)
+        self.assertEqual(client.calls, [])
+        self.assertEqual(self.media_calls, [])
+        self.assertIsNone(release.tag_commit(self.root, "v0.1.1"))
+
+    def test_phased_submit_tags_syncs_and_submits_in_order(self) -> None:
+        client = FakeSubmitClient()
+        output = self.submit(client)
+        self.assertIn("git push origin v0.1.1", output)
+        self.assertEqual(release.tag_commit(self.root, "v0.1.1"), release.tag_commit(self.root, "testflight/0.1.1+2"))
+        self.assertEqual(self.media_calls, ["0.1.1"])
+        names = [call[0] for call in client.calls]
+        self.assertEqual(
+            names,
+            [
+                "set_version_localization",
+                "set_app_info_localization",
+                "attach_build",
+                "set_release_type",
+                "plan_phased_release",
+                "set_review_notes",
+                "submit_for_review",
+            ],
+        )
+        calls = {call[0]: call for call in client.calls}
+        self.assertEqual(calls["set_version_localization"][1][1]["whatsNew"], STORE_COPY["whatsNew"])
+        self.assertEqual(calls["attach_build"][1], ("ver", "build-2"))
+        self.assertEqual(calls["set_release_type"][1], ("ver", "AFTER_APPROVAL"))
+        self.assertEqual(calls["plan_phased_release"][2], {"phased": True})
+        self.assertEqual(calls["set_review_notes"][1], ("ver", "Watch guides are in Browse."))
+
+    def test_manual_rollout_holds_release_without_phasing(self) -> None:
+        client = FakeSubmitClient()
+        self.submit(client, rollout="manual")
+        calls = {call[0]: call for call in client.calls}
+        self.assertEqual(calls["set_release_type"][1], ("ver", "MANUAL"))
+        self.assertEqual(calls["plan_phased_release"][2], {"phased": False})
+
+    def test_rollout_has_no_default(self) -> None:
+        with self.assertRaises(SystemExit), redirect_stderr(io.StringIO()):
+            release.build_parser().parse_args(["submit", "--build", "2"])
+        with self.assertRaises(release.ReleaseError):
+            self.submit(FakeSubmitClient(), rollout="soon")
+
+    def test_preflight_lists_every_problem_and_tags_nothing(self) -> None:
+        # The last App Store version shipped this same What's New.
+        subprocess.run(["git", "tag", "-a", "v0.1.0", "-m", "old", "HEAD"], cwd=self.root, check=True)
+        self.stamp(app_tree="0" * 40)
+        with self.assertRaises(release.ReleaseError) as caught:
+            self.submit(FakeSubmitClient(build_state="PROCESSING"))
+        message = str(caught.exception)
+        self.assertIn("app code differs from this build", message)
+        self.assertIn("same as v0.1.0", message)
+        self.assertIn("PROCESSING", message)
+        self.assertIsNone(release.tag_commit(self.root, "v0.1.1"))
+        self.assertEqual(self.media_calls, [])
+
+    def test_missing_stamp_or_changed_titles_blocks_unless_accepted(self) -> None:
+        (self.root / "marketing" / "output" / self.marketing.STAMP).unlink()
+        with self.assertRaises(release.ReleaseError) as caught:
+            self.submit(FakeSubmitClient(), dry_run=True)
+        self.assertIn("no render stamp", str(caught.exception))
+        self.assertIn("Preflight passed", self.submit(FakeSubmitClient(), dry_run=True, accept_media=True))
+
+        self.stamp()
+        self.write_titles({**STORE_COPY})
+        config = json.loads((self.root / "marketing" / "titles.json").read_text(encoding="utf-8"))
+        config["shots"].append({"id": "new"})
+        (self.root / "marketing" / "titles.json").write_text(json.dumps(config), encoding="utf-8")
+        with self.assertRaises(release.ReleaseError) as caught:
+            self.submit(FakeSubmitClient(), dry_run=True)
+        self.assertIn("titles.json changed since the last refresh", str(caught.exception))
+
+    def test_promote_by_build_tags_from_main_without_checkout(self) -> None:
+        merge_pr(self.root, 30, "feature/next", "Next thing", {"next.txt": "n\n"})
+        output = release.cmd_promote(self.root, retarget=False, build=2)
+        self.assertIn("v0.1.1", output)
+        self.assertEqual(release.current_branch(self.root), "main")
+        self.assertEqual(release.tag_commit(self.root, "v0.1.1"), release.tag_commit(self.root, "testflight/0.1.1+2"))
 
 
 if __name__ == "__main__":

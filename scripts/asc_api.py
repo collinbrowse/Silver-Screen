@@ -404,6 +404,182 @@ class ASCClient:
             },
         )
 
+    # MARK: - App Store submission
+
+    def build_processing_state(self, build_id):
+        """VALID once App Store Connect has processed the build and it can be submitted."""
+        data = self.request("GET", f"/v1/builds/{build_id}")
+        return ((data.get("data") or {}).get("attributes") or {}).get("processingState") or ""
+
+    def version_localization_id(self, version_id, locale="en-US"):
+        rows, _ = self.get_all(
+            f"/v1/appStoreVersions/{version_id}/appStoreVersionLocalizations", {"limit": "50"}
+        )
+        for row in rows:
+            if (row.get("attributes") or {}).get("locale") == locale:
+                return str(row["id"])
+        raise ASCError(f"App Store version {version_id} has no {locale} localization.")
+
+    def set_version_localization(self, localization_id, attributes):
+        """Store copy on the version: description, keywords, promotionalText, whatsNew."""
+        self.request(
+            "PATCH",
+            f"/v1/appStoreVersionLocalizations/{localization_id}",
+            payload={
+                "data": {
+                    "type": "appStoreVersionLocalizations",
+                    "id": localization_id,
+                    "attributes": attributes,
+                }
+            },
+        )
+
+    def editable_app_info_id(self, app_id):
+        """The app info that goes out with the next version (name and subtitle live there)."""
+        rows, _ = self.get_all(f"/v1/apps/{app_id}/appInfos", {"limit": "10"})
+        live = {"READY_FOR_SALE", "READY_FOR_DISTRIBUTION"}
+        for row in rows:
+            attributes = row.get("attributes") or {}
+            state = attributes.get("state") or attributes.get("appStoreState") or ""
+            if state not in live:
+                return str(row["id"])
+        raise ASCError("No editable app info. Create the App Store version first.")
+
+    def set_app_info_localization(self, app_info_id, attributes, locale="en-US"):
+        """Name and subtitle for the next version."""
+        rows, _ = self.get_all(f"/v1/appInfos/{app_info_id}/appInfoLocalizations", {"limit": "50"})
+        for row in rows:
+            if (row.get("attributes") or {}).get("locale") == locale:
+                self.request(
+                    "PATCH",
+                    f"/v1/appInfoLocalizations/{row['id']}",
+                    payload={
+                        "data": {
+                            "type": "appInfoLocalizations",
+                            "id": str(row["id"]),
+                            "attributes": attributes,
+                        }
+                    },
+                )
+                return
+        raise ASCError(f"App info has no {locale} localization.")
+
+    def attach_build(self, version_id, build_id):
+        self.request(
+            "PATCH",
+            f"/v1/appStoreVersions/{version_id}/relationships/build",
+            payload={"data": {"type": "builds", "id": build_id}},
+        )
+
+    def set_release_type(self, version_id, release_type):
+        """AFTER_APPROVAL releases as soon as Apple approves; MANUAL waits for you."""
+        self.request(
+            "PATCH",
+            f"/v1/appStoreVersions/{version_id}",
+            payload={
+                "data": {
+                    "type": "appStoreVersions",
+                    "id": version_id,
+                    "attributes": {"releaseType": release_type},
+                }
+            },
+        )
+
+    def phased_release_id(self, version_id):
+        data = self.request("GET", f"/v1/appStoreVersions/{version_id}/appStoreVersionPhasedRelease")
+        rows = data.get("data")
+        if not rows:
+            return None
+        return str(rows["id"] if isinstance(rows, dict) else rows[0]["id"])
+
+    def plan_phased_release(self, version_id, phased):
+        """Before submission: phased means a 7-day rollout that starts on release; off
+        removes it so the release reaches everyone at once. Apple can't add a phased
+        release once a version is live, which is why this happens at submit time."""
+        existing = self.phased_release_id(version_id)
+        if phased and existing is None:
+            self.request(
+                "POST",
+                "/v1/appStoreVersionPhasedReleases",
+                payload={
+                    "data": {
+                        "type": "appStoreVersionPhasedReleases",
+                        "attributes": {"phasedReleaseState": "INACTIVE"},
+                        "relationships": {
+                            "appStoreVersion": {"data": {"type": "appStoreVersions", "id": version_id}}
+                        },
+                    }
+                },
+            )
+        elif not phased and existing is not None:
+            self.request("DELETE", f"/v1/appStoreVersionPhasedReleases/{existing}")
+
+    def set_review_notes(self, version_id, notes):
+        """App Review notes on the version. Returns False when the version has no review
+        details yet (contact info is filled in once, in App Store Connect)."""
+        data = self.request("GET", f"/v1/appStoreVersions/{version_id}/appStoreReviewDetail")
+        row = data.get("data")
+        if not row:
+            return False
+        detail_id = str(row["id"])
+        self.request(
+            "PATCH",
+            f"/v1/appStoreReviewDetails/{detail_id}",
+            payload={"data": {"type": "appStoreReviewDetails", "id": detail_id, "attributes": {"notes": notes}}},
+        )
+        return True
+
+    def submit_for_review(self, app_id, version_id):
+        """Adds the version to the app's open review submission (one with an In-App Event
+        waiting, say) or a new one, then submits it. Returns the submission id."""
+        data = self.request(
+            "GET",
+            "/v1/reviewSubmissions",
+            query={"filter[app]": app_id, "filter[platform]": "IOS", "filter[state]": "READY_FOR_REVIEW"},
+        )
+        rows = data.get("data") or []
+        if rows:
+            submission_id = str(rows[0]["id"])
+        else:
+            created = self.request(
+                "POST",
+                "/v1/reviewSubmissions",
+                payload={
+                    "data": {
+                        "type": "reviewSubmissions",
+                        "attributes": {"platform": "IOS"},
+                        "relationships": {"app": {"data": {"type": "apps", "id": app_id}}},
+                    }
+                },
+            )
+            submission_id = str(created["data"]["id"])
+        items, _ = self.get_all(f"/v1/reviewSubmissions/{submission_id}/items", {"include": "appStoreVersion"})
+        def version_of(item):
+            linked = ((item.get("relationships") or {}).get("appStoreVersion") or {}).get("data") or {}
+            return str(linked.get("id") or "")
+
+        already = any(version_of(item) == version_id for item in items)
+        if not already:
+            self.request(
+                "POST",
+                "/v1/reviewSubmissionItems",
+                payload={
+                    "data": {
+                        "type": "reviewSubmissionItems",
+                        "relationships": {
+                            "reviewSubmission": {"data": {"type": "reviewSubmissions", "id": submission_id}},
+                            "appStoreVersion": {"data": {"type": "appStoreVersions", "id": version_id}},
+                        },
+                    }
+                },
+            )
+        self.request(
+            "PATCH",
+            f"/v1/reviewSubmissions/{submission_id}",
+            payload={"data": {"type": "reviewSubmissions", "id": submission_id, "attributes": {"submitted": True}}},
+        )
+        return submission_id
+
     def sales_report(self, vendor_number, report_date, frequency="WEEKLY"):
         """Sales summary as tab-separated text, or None when Apple has no report.
 
