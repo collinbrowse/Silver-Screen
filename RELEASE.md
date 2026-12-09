@@ -57,9 +57,9 @@ python3 scripts/release.py archive
 python3 scripts/release.py archive --upload
 python3 scripts/release.py tf-notes
 python3 scripts/release.py media [--apply]
-python3 scripts/release.py promote
-python3 scripts/release.py rollout --start
-python3 scripts/release.py rollout --halt
+python3 scripts/release.py submit --build <n> --rollout phased|immediate|manual [--dry-run]
+python3 scripts/release.py promote [--build <n>]
+python3 scripts/release.py rollout --halt|--start|--complete
 ```
 
 `check` runs in CI. It fails if the app target hardcodes a version, if
@@ -161,26 +161,48 @@ sync media.
 ### App Store
 
 1. Install the TestFlight build and decide it is the one to ship.
-2. Check out that `testflight/` tag.
-3. `python3 scripts/release.py promote`
-4. Push the `v` tag it prints.
-5. In App Store Connect, select **that build** and submit it for review.
-6. After approval, start phased release with
-   `python3 scripts/release.py rollout --start`. Halt with
-   `python3 scripts/release.py rollout --halt` if Sentry release health looks bad
-   (see [`OBSERVABILITY.md`](OBSERVABILITY.md)).
+2. Render the store media: `python3 scripts/marketing.py refresh`. From `main` is
+   fine while its app code matches the build's; if `submit` says it differs, check
+   out the build's tag, refresh there, and come back to `main`.
+3. Update `metadata.whatsNew` (and `reviewNotes`, if App Review needs pointers) in
+   `marketing/titles.json` for this version.
+4. Choose the rollout. There is no default; Claude asks each time.
+   - `phased`: a 7-day phased release that starts when Apple approves.
+   - `immediate`: everyone, as soon as Apple approves.
+   - `manual`: held after approval until you press Release in App Store Connect.
+5. Check: `python3 scripts/release.py submit --build <build> --rollout <choice> --dry-run`
+6. Submit: `python3 scripts/release.py submit --build <build> --rollout <choice>`
+7. Push the `v` tag it prints.
 
-After tagging, `promote` uploads the App Store media in `marketing/output/` to
-that marketing version (see [App Store media](#app-store-media)). App Store
-Connect locks screenshots once the version is in review, so a failed sync stops
-`promote` with an error. The `v` tag is still local: fix the cause and rerun
-`promote`, which only reruns the sync on a commit it already tagged. Pass
-`--no-media` to skip it.
+`submit` stops before changing anything if any preflight check fails, and lists
+every problem:
 
-`promote` does not change version numbers and does not archive. If App Review
-rejects the binary, fix it, `cut` again, upload the new build, and run
-`python3 scripts/release.py promote --retarget`. That moves the local `v` tag
-onto the newer TestFlight commit. Pushing it replaces the remote tag.
+- App Store Connect has processed the build (`VALID`).
+- `marketing/output` has a render stamp from `marketing.py refresh`, drawn from
+  this build's app code and the current `titles.json`. Partial renders
+  (`screenshots`, `frame`, `header`) clear the stamp. `--accept-media` skips this
+  check once you've looked at the files yourself.
+- The store copy passes the same checks as `marketing.py metadata`.
+- What's New differs from the last App Store version's.
+- The `v` tag isn't already on another build.
+
+Then it tags the build's commit (no checkout needed), uploads the media (as
+`promote` does), writes name, subtitle, promotional text, description, keywords,
+and What's New from `titles.json`, attaches the build, sets the release type and
+phased release, adds the review notes, and submits. A review submission that's
+already open (an In-App Event waiting for review, say) is reused, so the event and
+the version go to App Review together.
+
+Phased release has to be set before review: Apple can't add it to a version that
+is already live. After release, `python3 scripts/release.py rollout --halt` pauses
+it if Sentry release health looks bad (see [`OBSERVABILITY.md`](OBSERVABILITY.md)),
+`--start` resumes it, and `--complete` releases to everyone.
+
+`promote` still exists for tagging and media on their own. `promote --build <n>`
+tags that build from `main` without checking it out. `promote` does not change
+version numbers and does not archive. If App Review rejects the binary, fix it,
+`cut` again, upload the new build, run `promote --retarget --build <n>`, and
+submit the new build.
 
 ### Next marketing version
 

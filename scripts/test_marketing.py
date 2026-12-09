@@ -460,6 +460,24 @@ class MetadataTests(unittest.TestCase):
         self.assertEqual(marketing.metadata_problems(fields), [])
 
 
+class RenderStampTests(unittest.TestCase):
+    def test_digest_ignores_store_copy_but_not_shots(self):
+        base = {"shots": [{"id": "a"}], "metadata": {"whatsNew": "x"}, "refreshed": "2026-01-01"}
+        copy_edit = {**base, "metadata": {"whatsNew": "y"}, "refreshed": "2026-02-02"}
+        shot_edit = {**base, "shots": [{"id": "b"}]}
+        self.assertEqual(marketing.media_config_digest(base), marketing.media_config_digest(copy_edit))
+        self.assertNotEqual(marketing.media_config_digest(base), marketing.media_config_digest(shot_edit))
+
+    def test_stamp_records_the_app_tree_and_clear_removes_it(self):
+        with tempfile.TemporaryDirectory() as output:
+            stamp = marketing.write_render_stamp({"shots": []}, output=output)
+            self.assertEqual(stamp["appTree"], marketing.git_out("rev-parse", "HEAD:SilverScreen"))
+            self.assertTrue(os.path.exists(os.path.join(output, marketing.STAMP)))
+            with contextlib.redirect_stdout(io.StringIO()):
+                marketing.clear_render_stamp(output=output)
+            self.assertFalse(os.path.exists(os.path.join(output, marketing.STAMP)))
+
+
 class FreezeTests(unittest.TestCase):
     def test_keep_ranges_trims_each_freeze_to_the_hold(self):
         spans = marketing.keep_ranges(20.0, [(2.0, 10.0), (12.0, 12.5), (15.0, 20.0)], hold=0.8)
