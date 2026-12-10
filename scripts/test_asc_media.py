@@ -40,6 +40,7 @@ class FakeASC:
         ]
         self.screenshot_sets: list[dict] = []
         self.screenshots: dict[str, list[dict]] = {}
+        self.previews: dict[str, list[dict]] = {}
         self.preview_sets: list[dict] = []
         self.library_images: list[dict] = []
         self.library_videos: list[dict] = []
@@ -93,6 +94,8 @@ class FakeASC:
             return 200, {"data": self.preview_sets}
         if method == "GET" and parts[0] == "appScreenshotSets" and parts[-1] == "appScreenshots":
             return 200, {"data": self.screenshots.get(parts[1], [])}
+        if method == "GET" and parts[0] == "appPreviewSets" and parts[-1] == "appPreviews":
+            return 200, {"data": self.previews.get(parts[1], [])}
         if method == "POST" and parts == ["appScreenshotSets"]:
             row = {"id": self.new_id("set"), "attributes": payload["data"]["attributes"]}
             self.screenshot_sets.append(row)
@@ -182,6 +185,12 @@ class MediaTestCase(unittest.TestCase):
 
 
 class CollectSlotsTests(MediaTestCase):
+    def test_app_preview_off_leaves_an_empty_preview_slot(self) -> None:
+        self.make_output(duo=True)
+        slots, _ = asc_media.collect_slots(self.output, "dark", app_preview=False)
+        preview = [slot for slot in slots if slot.kind == "previews"]
+        self.assertEqual([(slot.key, slot.files) for slot in preview], [("IPHONE_67", [])])
+
     def test_collects_every_slot_in_upload_order(self) -> None:
         self.make_output(duo=True)
         slots, notes = asc_media.collect_slots(self.output, "dark")
@@ -284,6 +293,28 @@ class MediaSyncTests(MediaTestCase):
         self.assertEqual(len(fake.uploads), 2)
         self.assertEqual(fake.uploads[0][1], {"Content-Type": "image/png"})
         self.assertEqual(fake.uploads[0][2], iphone.files[0].path.read_bytes())
+
+    def test_turned_off_app_preview_is_deleted_and_nothing_uploaded(self) -> None:
+        self.make_output()
+        slots, _ = asc_media.collect_slots(self.output, "dark", app_preview=False)
+        preview = next(slot for slot in slots if slot.kind == "previews")
+        fake = FakeASC()
+        fake.preview_sets = [{"id": "pset-a", "attributes": {"previewType": "IPHONE_67"}}]
+        fake.previews["pset-a"] = [{"id": "old-preview", "attributes": {"sourceFileChecksum": "x"}}]
+        self.sync(fake, apply=True).sync_classic("loc-1", preview)
+        self.assertEqual(
+            [(method, path) for method, path, _ in fake.writes], [("DELETE", "/v1/appPreviews/old-preview")]
+        )
+
+    def test_turned_off_app_preview_with_none_on_the_store_is_unchanged(self) -> None:
+        self.make_output()
+        slots, _ = asc_media.collect_slots(self.output, "dark", app_preview=False)
+        preview = next(slot for slot in slots if slot.kind == "previews")
+        fake = FakeASC()
+        sync = self.sync(fake, apply=True)
+        sync.sync_classic("loc-1", preview)
+        self.assertEqual(fake.writes, [])
+        self.assertEqual(sync.changes, 0)
 
     def test_missing_screenshot_set_is_created(self) -> None:
         self.make_output()

@@ -136,7 +136,7 @@ sync media.
 | iPhone 6.9" screenshots | `appstore/iphone/<appearance>/` | screenshot set `APP_IPHONE_67` |
 | iPhone 6.3" screenshots | `appstore/iphone-6.3/<appearance>/` | screenshot set `APP_IPHONE_61` |
 | 13" iPad screenshots | `appstore/ipad/<appearance>/` | screenshot set `APP_IPAD_PRO_3GEN_129` |
-| App preview | `video/iphone/dark/appstore-preview.mp4` | preview set `IPHONE_67` |
+| App preview | `video/iphone/dark/appstore-preview.mp4` | preview set `IPHONE_67`; deleted while `appPreview` is false in `titles.json` |
 | iPhone Duo screenshots | `appstore/duo-outer/<appearance>/` (`--duo inner` for `duo/`) | Asset Library, `APP_SCREENSHOT` in `IPHONE_DUO_PROFILE` |
 | Product page header | `appstore/header/header-motion-<appearance>.mp4`, else `header-<appearance>.png` | Asset Library, `PRODUCT_PAGE_HEADER_ASSET` |
 | Search results art | `appstore/header/search-<appearance>.png` | Asset Library, `APP_STORE_SEARCH_RESULTS_ASSET` |

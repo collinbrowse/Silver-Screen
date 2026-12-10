@@ -136,8 +136,13 @@ def _pngs(folder: Path) -> list[Path]:
     return sorted(path for path in folder.glob("*.png") if path.is_file()) if folder.is_dir() else []
 
 
-def collect_slots(output: Path, appearance: str, duo: str = "outer") -> tuple[list[Slot], list[str]]:
+def collect_slots(
+    output: Path, appearance: str, duo: str = "outer", app_preview: bool = True
+) -> tuple[list[Slot], list[str]]:
     """Read marketing/output into slots. Returns (slots, notes about skipped slots).
+
+    With app_preview False the preview slot is empty, so the sync deletes the
+    version's app preview instead of uploading or keeping one.
 
     A file with the wrong pixel size, or a set over Apple's ten-screenshot limit, is
     a MediaError before anything is uploaded.
@@ -165,7 +170,9 @@ def collect_slots(output: Path, appearance: str, duo: str = "outer") -> tuple[li
         slots.append(Slot("screenshots", display_type, f"Screenshots {display_type}", [MediaFile.read(p) for p in paths]))
 
     preview = output / PREVIEW_PATH
-    if preview.is_file():
+    if not app_preview:
+        slots.append(Slot("previews", PREVIEW_TYPE, f"App preview {PREVIEW_TYPE}", []))
+    elif preview.is_file():
         slots.append(Slot("previews", PREVIEW_TYPE, f"App preview {PREVIEW_TYPE}", [MediaFile.read(preview)]))
     else:
         notes.append(f"No {PREVIEW_PATH}; the app preview is left as it is.")
