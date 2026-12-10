@@ -852,7 +852,7 @@ def write_metadata(config: dict) -> str:
 
 STAMP = "RENDERED.json"
 # Store copy is synced as text, not drawn, so it doesn't make the images stale.
-UNDRAWN_KEYS = ("metadata", "_readme", "refreshed")
+UNDRAWN_KEYS = ("metadata", "_readme", "refreshed", "appPreview")
 
 
 def media_config_digest(config: dict) -> str:

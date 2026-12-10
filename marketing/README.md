@@ -35,7 +35,7 @@ Everything lands in `marketing/output/` (gitignored):
 | `appstore/metadata/*.txt` | Subtitle, promotional text, description, keywords; `metadata.md` shows them all with character counts | Paste into App Store Connect (not uploaded by `release.py media`) |
 | `raw/` | Unframed simulator captures | Website, press kit, README |
 | `video/iphone/dark/<clip>.mp4`, `.webm`, `.jpg` | Muted, looping, 720 px wide | Website |
-| `video/iphone/dark/appstore-preview.mp4` | 886×1920, 30 fps, ≤ 30 s | App Store Connect app preview |
+| `video/iphone/dark/appstore-preview.mp4` | 886×1920, 30 fps, ≤ 30 s | App Store Connect app preview, unless `appPreview` is false |
 | `logs/` | Full `xcodebuild` output | Debugging a failed capture |
 
 Needs Xcode, the gitignored `Secrets.xcconfig` (the app loads live TMDB data), and
@@ -205,3 +205,13 @@ CSS rather than baking it into the video:
   .phone video { width: 100%; height: 100%; border-radius: 44px; display: block; }
 </style>
 ```
+
+## App preview
+
+`"appPreview": false` in `titles.json` keeps the App Store free of an app preview:
+the next media sync (`release.py submit`, `promote`, or `media --apply`) deletes the
+version's preview and uploads none. It is off because simulator recordings are uneven
+(frames arrive in bursts, with stalls of up to a few seconds), which reads as glitchy
+and plays ahead of the screenshots. Turn it back on only with a smooth recording, such
+as a screen recording from a real iPhone, cut to 15–30 seconds. Website clips are not
+affected.

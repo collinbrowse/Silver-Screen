@@ -1321,7 +1321,10 @@ def cmd_media(
             f"No {output / 'appstore'}. Run python3 scripts/marketing.py refresh on the Mac first."
         )
     try:
-        slots, notes = collect_slots(output, appearance, duo)
+        config = json.loads((root / "marketing" / "titles.json").read_text(encoding="utf-8"))
+        # The simulator records unevenly, so the App Store gets no app preview
+        # until there is a smooth one; see "App preview" in marketing/README.md.
+        slots, notes = collect_slots(output, appearance, duo, app_preview=config.get("appPreview", True))
         for note in notes:
             log(note)
         sync = MediaSync(client or ASCClient(load_credentials()), apply=apply, log=log)
