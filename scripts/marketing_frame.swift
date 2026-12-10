@@ -518,14 +518,17 @@ struct SearchArt: View {
                     .lineSpacing(-10 * unit)
                     .foregroundStyle(isDark ? Color.white : Palette.tealDeep)
                 if let subcaption = job.subcaption, !subcaption.isEmpty {
+                    // The store shows this art as a card about 350 points wide on an
+                    // iPhone, a tenth of its size, so this is about the smallest that
+                    // stays readable there. Keep the subcaption to a short phrase.
                     Text(subcaption)
-                        .font(.system(size: 84 * unit, weight: .medium))
-                        .foregroundStyle(isDark ? Color.white.opacity(0.75) : Palette.teal)
-                        .frame(width: 1600 * unit, alignment: .leading)
+                        .font(.system(size: 150 * unit, weight: .semibold))
+                        .foregroundStyle(isDark ? Color.white.opacity(0.85) : Palette.teal)
+                        .frame(width: 1850 * unit, alignment: .leading)
                 }
             }
             .padding(.leading, 300 * unit)
-            .padding(.top, 520 * unit)
+            .padding(.top, 460 * unit)
 
             PhoneFrame(
                 screenshot: screenshot,
