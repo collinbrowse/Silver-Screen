@@ -509,6 +509,7 @@ def capture_screenshots(devices: list[str], appearances: list[str], only: str | 
     os.makedirs(STAGE, exist_ok=True)
     shutil.copyfile(TITLES, os.path.join(STAGE, "titles.json"))
     wanted = set(only.split(",")) if only else None
+    failed: list[str] = []
     for device in devices:
         udid = simulator_udid(device)
         if not ensure_screen(udid, device):
@@ -520,15 +521,88 @@ def capture_screenshots(devices: list[str], appearances: list[str], only: str | 
             out_dir = raw_dir(device, appearance)
             os.makedirs(out_dir, exist_ok=True)
             for shot in shots_for(config, device, wanted):
-                simctl("terminate", udid, bundle_id, check=False)
-                simctl("launch", udid, bundle_id, env=demo_environment(shot))
-                # Posters and backdrops load from TMDB; give them time to land.
-                time.sleep(shot.get("settle", 7))
-                path = os.path.join(out_dir, f"{shot['id']}.png")
-                simctl("io", udid, "screenshot", "--type=png", *screenshot_args(device), path)
-                print(f"  {device} {appearance} {shot['id']}", flush=True)
+                if not capture_shot(udid, bundle_id, device, appearance, shot, out_dir):
+                    failed.append(f"{device} {appearance} {shot['id']}")
             simctl("terminate", udid, bundle_id, check=False)
         shutdown_simulator(udid)
+    if failed:
+        sys.exit(
+            "Images never finished loading for: " + ", ".join(failed) + ". No screenshot was saved for them. "
+            "Check the network and TMDB, then run `marketing.py screenshots --only <ids>` for those shots."
+        )
+
+
+# Written by the app's ImageReadiness on demo launches, inside its data container.
+IMAGE_STATUS = os.path.join("tmp", "demo-images.json")
+# How long one launch may take to draw every image before it's retried.
+IMAGE_TIMEOUT = 45
+CAPTURE_ATTEMPTS = 3
+# Shortest wait after launch, so transitions and scroll positions finish even when
+# the images were cached.
+MIN_SETTLE = 3
+
+
+def capture_record_path(out_dir: str, shot_id: str) -> str:
+    return os.path.join(out_dir, f"{shot_id}.json")
+
+
+def read_image_status(path: str) -> dict | None:
+    try:
+        with open(path, encoding="utf-8") as handle:
+            return json.load(handle)
+    except (OSError, ValueError):
+        return None
+
+
+def wait_for_images(
+    status_path: str,
+    min_wait: float,
+    timeout: float = IMAGE_TIMEOUT,
+    clock=time.monotonic,
+    sleep=time.sleep,
+) -> dict | None:
+    """Polls the app's image status until every image on screen has drawn and
+    `min_wait` has passed. Returns the settled status, or None on timeout."""
+    start = clock()
+    while clock() - start < timeout:
+        status = read_image_status(status_path)
+        if status and status.get("settled") and clock() - start >= min_wait:
+            return status
+        sleep(0.5)
+    return None
+
+
+def capture_shot(udid: str, bundle_id: str, device: str, appearance: str, shot: dict, out_dir: str) -> bool:
+    """Launches one shot and saves it only once the app says every image has drawn.
+    Retries a launch whose images don't arrive; never saves a placeholder screen.
+    Writes `<id>.json` beside the PNG so the render stamp can vouch for it."""
+    path = os.path.join(out_dir, f"{shot['id']}.png")
+    record = capture_record_path(out_dir, shot["id"])
+    for stale in (path, record):
+        if os.path.exists(stale):
+            os.remove(stale)
+    container = subprocess.run(
+        ["xcrun", "simctl", "get_app_container", udid, bundle_id, "data"],
+        capture_output=True, text=True, timeout=60,
+    ).stdout.strip()
+    status_path = os.path.join(container, IMAGE_STATUS)
+    for attempt in range(1, CAPTURE_ATTEMPTS + 1):
+        simctl("terminate", udid, bundle_id, check=False)
+        if os.path.exists(status_path):
+            os.remove(status_path)
+        simctl("launch", udid, bundle_id, env=demo_environment(shot))
+        status = wait_for_images(status_path, shot.get("settle", MIN_SETTLE))
+        if status is None:
+            last = read_image_status(status_path) or {}
+            print(f"  {device} {appearance} {shot['id']}: {last.get('pending', '?')} image(s) still loading "
+                  f"after {IMAGE_TIMEOUT}s (attempt {attempt}/{CAPTURE_ATTEMPTS})", flush=True)
+            continue
+        simctl("io", udid, "screenshot", "--type=png", *screenshot_args(device), path)
+        with open(record, "w", encoding="utf-8") as handle:
+            json.dump({"imagesSettled": True, "shown": status.get("shown", 0)}, handle)
+        print(f"  {device} {appearance} {shot['id']} ({status.get('shown', 0)} images)", flush=True)
+        return True
+    return False
 
 
 def frame_jobs(config: dict, devices: list[str], appearances: list[str]) -> list[dict]:
@@ -877,12 +951,29 @@ def write_render_stamp(config: dict, output: str = OUTPUT) -> dict:
         "appDirty": bool(git_out("status", "--porcelain", "--", "SilverScreen")),
         "config": media_config_digest(config),
         "renderedAt": dt.datetime.now().isoformat(timespec="seconds"),
+        "unconfirmed": unconfirmed_captures(config),
     }
     os.makedirs(output, exist_ok=True)
     with open(os.path.join(output, STAMP), "w", encoding="utf-8") as handle:
         json.dump(stamp, handle, indent=2)
         handle.write("\n")
     return stamp
+
+
+def unconfirmed_captures(config: dict) -> list[str]:
+    """Raw captures that frames are drawn from but that weren't confirmed to have
+    every image loaded (`device/appearance/shot`). release.py submit refuses them."""
+    missing = []
+    for device in CAPTURE_DEVICES:
+        for appearance in APPEARANCES:
+            folder = raw_dir(device, appearance)
+            for shot in shots_for(config, device):
+                if not os.path.exists(os.path.join(folder, f"{shot['id']}.png")):
+                    continue
+                record = read_image_status(capture_record_path(folder, shot["id"])) or {}
+                if not record.get("imagesSettled"):
+                    missing.append(f"{device}/{appearance}/{shot['id']}")
+    return missing
 
 
 def clear_render_stamp(output: str = OUTPUT) -> None:
@@ -1167,6 +1258,7 @@ def main(argv: list[str] | None = None) -> int:
     elif args.command == "metadata":
         write_metadata(load_config())
     elif args.command == "refresh":
+        clear_render_stamp()
         capture_screenshots(CAPTURE_DEVICES, list(APPEARANCES), None)
         frame(load_config(), list(DEVICES), list(APPEARANCES))
         render_jobs(banner_jobs(load_config(), list(APPEARANCES)))
