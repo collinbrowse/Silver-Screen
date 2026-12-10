@@ -35,6 +35,7 @@ struct MoviePosterView: View {
         .frame(width: width, height: height)
         .clipShape(RoundedRectangle(cornerRadius: DesignRadius.poster, style: .continuous))
         .accessibilityHidden(true)
+        .reportsImageReadiness(expecting: posterPath != nil, loaded: image != nil)
         .task(id: posterPath) {
             await loadPoster()
         }

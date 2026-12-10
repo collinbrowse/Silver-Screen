@@ -1403,6 +1403,20 @@ def media_problems(root: Path, commit: str, accept_media: bool = False) -> list[
             f"Screenshots were drawn from {str(stamp.get('commit'))[:7]}, whose app code differs from this build. "
             "Check out the build's tag and run marketing.py refresh, or pass --accept-media."
         )
+    if "unconfirmed" not in stamp:
+        problems.append(
+            "The render predates the loaded-image check, so its screenshots may show placeholders. "
+            "Run marketing.py refresh again."
+        )
+    else:
+        # The inner Duo screen isn't uploaded (media syncs the outer one).
+        unconfirmed = [shot for shot in stamp["unconfirmed"] if not shot.startswith("duo/")]
+        if unconfirmed:
+            problems.append(
+                "These screenshots weren't confirmed to have every image loaded: "
+                + ", ".join(unconfirmed)
+                + ". Run marketing.py screenshots for them, then refresh."
+            )
     config = json.loads((root / "marketing" / "titles.json").read_text(encoding="utf-8"))
     if stamp.get("config") != marketing.media_config_digest(config):
         problems.append("titles.json changed since the last refresh. Run marketing.py refresh again.")

@@ -117,8 +117,10 @@
 		1C69D7A60CC97B64162AD21F /* TMDBConnection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 189830395701F435D007985C /* TMDBConnection.swift */; };
 		B100001E2788B823003D8011 /* MovieRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100001F2788B823003D8011 /* MovieRepository.swift */; };
 		B10000202788B823003D8011 /* ImageLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000212788B823003D8011 /* ImageLoader.swift */; };
+		B1A0C0012DEC0900AA000001 /* ImageReadiness.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1A0C0022DEC0900AA000001 /* ImageReadiness.swift */; };
 		B10000222788B823003D8011 /* MovieRepositoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000232788B823003D8011 /* MovieRepositoryTests.swift */; };
 		B10000262788B823003D8011 /* ImageLoaderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000272788B823003D8011 /* ImageLoaderTests.swift */; };
+		B1A0C0032DEC0900AA000001 /* ImageReadinessTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1A0C0042DEC0900AA000001 /* ImageReadinessTests.swift */; };
 		B10000282788B823003D8011 /* TestSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000292788B823003D8011 /* TestSupport.swift */; };
 		B10001022788B823003D8011 /* MovieGenreCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10001032788B823003D8011 /* MovieGenreCatalog.swift */; };
 		B10001202788B823003D8011 /* Route.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10001212788B823003D8011 /* Route.swift */; };
@@ -512,8 +514,10 @@
 		189830395701F435D007985C /* TMDBConnection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TMDBConnection.swift; sourceTree = "<group>"; };
 		B100001F2788B823003D8011 /* MovieRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovieRepository.swift; sourceTree = "<group>"; };
 		B10000212788B823003D8011 /* ImageLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageLoader.swift; sourceTree = "<group>"; };
+		B1A0C0022DEC0900AA000001 /* ImageReadiness.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageReadiness.swift; sourceTree = "<group>"; };
 		B10000232788B823003D8011 /* MovieRepositoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovieRepositoryTests.swift; sourceTree = "<group>"; };
 		B10000272788B823003D8011 /* ImageLoaderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageLoaderTests.swift; sourceTree = "<group>"; };
+		B1A0C0042DEC0900AA000001 /* ImageReadinessTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageReadinessTests.swift; sourceTree = "<group>"; };
 		B10000292788B823003D8011 /* TestSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestSupport.swift; sourceTree = "<group>"; };
 		B10001032788B823003D8011 /* MovieGenreCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovieGenreCatalog.swift; sourceTree = "<group>"; };
 		B10001212788B823003D8011 /* Route.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Route.swift; sourceTree = "<group>"; };
@@ -844,6 +848,7 @@
 				A10000052788B823003D8011 /* TMDBFixtures.swift */,
 				B10000292788B823003D8011 /* TestSupport.swift */,
 				B10000272788B823003D8011 /* ImageLoaderTests.swift */,
+				B1A0C0042DEC0900AA000001 /* ImageReadinessTests.swift */,
 				FE0000082788B823003D8011 /* SentryBootstrapTests.swift */,
 				C200000B2788B823003D8011 /* InMemoryAnnotationsStore.swift */,
 				TW00000D2788B823003D8011 /* InMemoryTVWatchStore.swift */,
@@ -1229,6 +1234,7 @@
 				B10000132788B823003D8011 /* AppLogging.swift */,
 				B10000152788B823003D8011 /* LoadState.swift */,
 				B10000212788B823003D8011 /* ImageLoader.swift */,
+				B1A0C0022DEC0900AA000001 /* ImageReadiness.swift */,
 				FE0000012788B823003D8011 /* SentryBootstrap.swift */,
 				ADF8A2920BBC37DFAB8305F5 /* Analytics.swift */,
 				D1A000122788B823003D8011 /* StreamingProviderLaunch.swift */,
@@ -1815,6 +1821,7 @@
 				1A5CD83CCF2485C8E923B7CD /* CatalogColumnsRow.swift in Sources */,
 				1A5CCD0EB71DE7414B95F5A7 /* AdaptiveLayout.swift in Sources */,
 				B10000202788B823003D8011 /* ImageLoader.swift in Sources */,
+				B1A0C0012DEC0900AA000001 /* ImageReadiness.swift in Sources */,
 				C77D45322788B821003D8011 /* AppDelegate.swift in Sources */,
 				L1B000012788B823003D8011 /* LibraryList.swift in Sources */,
 				L1B000032788B823003D8011 /* ListItemDraft.swift in Sources */,
@@ -1927,6 +1934,7 @@
 				C4E1A0012788B823003D8011 /* TMDBAccessTokenTests.swift in Sources */,
 				5637202A0F20EEA4357DEC80 /* TMDBRequestBuilderTests.swift in Sources */,
 				B10000262788B823003D8011 /* ImageLoaderTests.swift in Sources */,
+				B1A0C0032DEC0900AA000001 /* ImageReadinessTests.swift in Sources */,
 				FE0000092788B823003D8011 /* SentryBootstrapTests.swift in Sources */,
 				D1A000132788B823003D8011 /* StreamingProviderLaunchTests.swift in Sources */,
 				B10000282788B823003D8011 /* TestSupport.swift in Sources */,

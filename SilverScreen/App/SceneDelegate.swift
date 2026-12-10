@@ -121,6 +121,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             .environment(dependencies.diary)
             .environment(dependencies.network)
             .environment(\.watchGuideOpeningScope, demo?.guideScope ?? .all)
+            .environment(\.imageReadiness, demo.map { _ in ImageReadiness(statusURL: ImageReadiness.demoStatusURL()) })
             if let seedURL = demo?.seedURL {
                 // A demo launch holds the first frame until the seed is written, so
                 // screens never read an empty library and miss the seeded rows.

@@ -660,12 +660,20 @@ class SubmitTests(unittest.TestCase):
         config = {"shots": [{"id": "browse"}], "metadata": metadata}
         (self.root / "marketing" / "titles.json").write_text(json.dumps(config), encoding="utf-8")
 
-    def stamp(self, app_tree: str | None = None) -> None:
+    def stamp(self, app_tree: str | None = None, unconfirmed=None) -> None:
         output = self.root / "marketing" / "output"
         (output / "appstore").mkdir(parents=True, exist_ok=True)
         config = json.loads((self.root / "marketing" / "titles.json").read_text(encoding="utf-8"))
         tree = app_tree or git(self.root, "rev-parse", "testflight/0.1.1+2:SilverScreen")
-        stamp = {"commit": "abc1234", "appTree": tree, "appDirty": False, "config": self.marketing.media_config_digest(config)}
+        stamp = {
+            "commit": "abc1234",
+            "appTree": tree,
+            "appDirty": False,
+            "config": self.marketing.media_config_digest(config),
+            "unconfirmed": unconfirmed if unconfirmed is not None else [],
+        }
+        if unconfirmed == "absent":
+            del stamp["unconfirmed"]
         (output / self.marketing.STAMP).write_text(json.dumps(stamp), encoding="utf-8")
 
     def media(self, root, apply, log, marketing=None):
@@ -751,6 +759,23 @@ class SubmitTests(unittest.TestCase):
         with self.assertRaises(release.ReleaseError) as caught:
             self.submit(FakeSubmitClient(), dry_run=True)
         self.assertIn("titles.json changed since the last refresh", str(caught.exception))
+
+    def test_screenshots_with_unloaded_images_block_submit(self) -> None:
+        self.stamp(unconfirmed=["ipad/dark/best-picture", "duo/dark/browse"])
+        with self.assertRaises(release.ReleaseError) as caught:
+            self.submit(FakeSubmitClient(), dry_run=True)
+        message = str(caught.exception)
+        self.assertIn("ipad/dark/best-picture", message)
+        # The inner Duo set isn't uploaded, so it doesn't block.
+        self.assertNotIn("duo/dark/browse", message)
+
+        self.stamp(unconfirmed="absent")
+        with self.assertRaises(release.ReleaseError) as caught:
+            self.submit(FakeSubmitClient(), dry_run=True)
+        self.assertIn("predates the loaded-image check", str(caught.exception))
+
+        self.stamp(unconfirmed=["duo/light/series"])
+        self.assertIn("Preflight passed", self.submit(FakeSubmitClient(), dry_run=True))
 
     def test_promote_by_build_tags_from_main_without_checkout(self) -> None:
         merge_pr(self.root, 30, "feature/next", "Next thing", {"next.txt": "n\n"})

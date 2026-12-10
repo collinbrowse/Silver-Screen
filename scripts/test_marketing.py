@@ -9,7 +9,9 @@ import os
 import sys
 import tempfile
 from contextlib import redirect_stdout
+import json
 import unittest
+from unittest import mock
 
 sys.path.insert(0, os.path.dirname(__file__))
 import marketing  # noqa: E402
@@ -529,6 +531,56 @@ class PruneFramesTests(unittest.TestCase):
             self.assertEqual(removed, [os.path.join(folder, "03-awards.png")])
             self.assertEqual(sorted(os.listdir(folder)), ["04-awards.png", "notes.txt"])
             self.assertTrue(os.path.exists(os.path.join(other, "03-awards.png")))
+
+
+class WaitForImagesTests(unittest.TestCase):
+    def run_wait(self, statuses: list, min_wait: float = 0, timeout: float = 5):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "status.json")
+            ticks = {"now": 0.0}
+
+            def sleep(seconds):
+                ticks["now"] += seconds
+                if statuses:
+                    status = statuses.pop(0)
+                    if status is None:
+                        if os.path.exists(path):
+                            os.remove(path)
+                    else:
+                        with open(path, "w") as handle:
+                            json.dump(status, handle)
+
+            return marketing.wait_for_images(path, min_wait, timeout=timeout, clock=lambda: ticks["now"], sleep=sleep)
+
+    def test_returns_once_settled(self) -> None:
+        status = self.run_wait([None, {"pending": 2, "shown": 1, "settled": False}, {"pending": 0, "shown": 3, "settled": True}])
+        self.assertEqual(status["shown"], 3)
+
+    def test_times_out_while_images_are_pending(self) -> None:
+        self.assertIsNone(self.run_wait([{"pending": 1, "shown": 4, "settled": False}] * 20, timeout=3))
+
+    def test_waits_for_the_minimum_even_when_settled(self) -> None:
+        settled = {"pending": 0, "shown": 1, "settled": True}
+        self.assertIsNotNone(self.run_wait([settled] * 20, min_wait=2))
+        self.assertIsNone(self.run_wait([settled] * 20, min_wait=4, timeout=3))
+
+
+class UnconfirmedCapturesTests(unittest.TestCase):
+    def test_lists_raws_without_a_settled_record(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            config = {"shots": [{"id": "browse"}, {"id": "awards"}]}
+            with mock.patch.object(marketing, "raw_dir", lambda device, appearance: os.path.join(tmp, device, appearance)):
+                for device in marketing.CAPTURE_DEVICES:
+                    for appearance in marketing.APPEARANCES:
+                        folder = os.path.join(tmp, device, appearance)
+                        os.makedirs(folder)
+                        for shot in ("browse", "awards"):
+                            open(os.path.join(folder, f"{shot}.png"), "w").close()
+                            with open(os.path.join(folder, f"{shot}.json"), "w") as handle:
+                                json.dump({"imagesSettled": True}, handle)
+                os.remove(os.path.join(tmp, "ipad", "dark", "awards.json"))
+                with mock.patch.object(marketing, "shots_for", lambda config, device: config["shots"]):
+                    self.assertEqual(marketing.unconfirmed_captures(config), ["ipad/dark/awards"])
 
 
 if __name__ == "__main__":
