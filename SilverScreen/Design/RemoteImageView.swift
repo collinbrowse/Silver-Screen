@@ -40,6 +40,7 @@ struct RemoteImageView: View {
         .frame(width: width, height: height)
         .clipShape(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
         .accessibilityHidden(true)
+        .reportsImageReadiness(expecting: path != nil, loaded: image != nil)
         .task(id: path) {
             await load()
         }

@@ -112,6 +112,7 @@ private struct StreamingProviderAppIcon: View {
         }
         .shadow(color: .black.opacity(0.14), radius: 4, y: 2)
         .accessibilityHidden(true)
+        .reportsImageReadiness(expecting: path != nil, loaded: image != nil)
         .task(id: path) {
             await load()
         }
