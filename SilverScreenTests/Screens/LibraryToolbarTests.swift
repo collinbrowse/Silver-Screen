@@ -37,19 +37,19 @@ final class LibraryToolbarTests: XCTestCase {
         let lists = ListsRepository.empty()
         _ = try await lists.createList(name: "Friday", segment: .moviesAndTV)
         try await hostLibrary(lists: lists)
-        await settle { self.item(labeled: "Reorder lists") != nil }
-        let edit = try XCTUnwrap(item(labeled: "Reorder lists"))
+        await settle { self.item(titled: "Edit") != nil }
+        let edit = try XCTUnwrap(item(titled: "Edit"))
         _ = try XCTUnwrap(edit.target).perform(try XCTUnwrap(edit.action), with: edit)
-        await settle { self.item(labeled: "Done reordering") != nil }
-        XCTAssertNotNil(item(labeled: "Done reordering"))
+        await settle { self.item(titled: "Done") != nil }
+        XCTAssertNotNil(item(titled: "Done"))
 
         router.push(.diary)
         await settle { self.libraryHasDisappeared }
         XCTAssertTrue(libraryHasDisappeared)
         router.path.removeAll()
-        await settle { self.item(labeled: "Reorder lists") != nil }
+        await settle { self.item(titled: "Edit") != nil }
 
-        XCTAssertNotNil(item(labeled: "Reorder lists"))
+        XCTAssertNotNil(item(titled: "Edit"))
     }
 
     private func hostLibrary(lists: ListsRepository) async throws {
@@ -82,8 +82,10 @@ final class LibraryToolbarTests: XCTestCase {
         navigationItem(in: window?.rootViewController)?.trailingItemGroups.flatMap(\.barButtonItems) ?? []
     }
 
-    private func item(labeled label: String) -> UIBarButtonItem? {
-        trailingItems.first { $0.accessibilityLabel == label }
+    /// Looks up by title: SwiftUI fills in accessibility labels only while an assistive
+    /// technology is on, which it isn't on a fresh simulator.
+    private func item(titled title: String) -> UIBarButtonItem? {
+        trailingItems.first { $0.title == title }
     }
 
     private func navigationItem(in controller: UIViewController?) -> UINavigationItem? {
