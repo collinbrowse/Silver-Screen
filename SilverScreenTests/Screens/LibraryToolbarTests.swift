@@ -7,44 +7,85 @@ import SwiftUI
 import XCTest
 @testable import SilverScreen
 
-/// Where the Library's bar buttons sit, read from the hosted navigation bar.
+/// The Library's bar buttons, read from the hosted navigation bar.
 @MainActor
 final class LibraryToolbarTests: XCTestCase {
+    private let router = NavigationRouter()
+    private var window: UIWindow?
+    private var libraryHasDisappeared = false
+
+    override func tearDown() async throws {
+        window?.isHidden = true
+        window = nil
+        UIView.setAnimationsEnabled(true)
+    }
+
     /// A leading item under a large inline title turns into a "…" button that does
     /// nothing on iOS 26, and on iOS 27 for builds made with the iOS 26 SDK.
     func test_toolbar_settingsAndOtherButtons_areAllTrailing() async throws {
-        let item = try await hostedNavigationItem()
+        try await hostLibrary(lists: .empty())
 
-        XCTAssertEqual(item.leadingItemGroups.flatMap(\.barButtonItems).count, 0)
+        await settle { self.trailingItems.count == 3 }
+
         // Settings, Diary, and New list. Edit needs a custom list.
-        XCTAssertEqual(item.trailingItemGroups.flatMap(\.barButtonItems).count, 3)
+        XCTAssertEqual(trailingItems.count, 3)
+        XCTAssertEqual(navigationItem(in: window?.rootViewController)?.leadingItemGroups.count, 0)
     }
 
-    private func hostedNavigationItem() async throws -> UINavigationItem {
-        let viewModel = LibraryHomeViewModel(lists: .empty())
+    /// Edit mode left on makes list and guide rows ignore taps when the person comes back.
+    func test_editMode_afterLeavingAndReturning_isOff() async throws {
+        let lists = ListsRepository.empty()
+        _ = try await lists.createList(name: "Friday", segment: .moviesAndTV)
+        try await hostLibrary(lists: lists)
+        await settle { self.item(titled: "Edit") != nil }
+        let edit = try XCTUnwrap(item(titled: "Edit"))
+        _ = try XCTUnwrap(edit.target).perform(try XCTUnwrap(edit.action), with: edit)
+        await settle { self.item(titled: "Done") != nil }
+        XCTAssertNotNil(item(titled: "Done"))
+
+        router.push(.diary)
+        await settle { self.libraryHasDisappeared }
+        XCTAssertTrue(libraryHasDisappeared)
+        router.path.removeAll()
+        await settle { self.item(titled: "Edit") != nil }
+
+        XCTAssertNotNil(item(titled: "Edit"))
+    }
+
+    private func hostLibrary(lists: ListsRepository) async throws {
+        let viewModel = LibraryHomeViewModel(lists: lists)
         await viewModel.load()
         let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
         let window = UIWindow(windowScene: scene)
-        defer { window.isHidden = true }
-        window.rootViewController = UIHostingController(rootView: NavigationStack {
-            LibraryHomeView(
+        UIView.setAnimationsEnabled(false)
+        window.rootViewController = UIHostingController(
+            rootView: HostedLibrary(
+                router: router,
                 viewModel: viewModel,
-                imageLoader: .test(client: FakeHTTPClient(result: .failure(URLError(.notConnectedToInternet)))),
-                router: NavigationRouter(),
                 settings: makeSettings(),
-                onGetStarted: {}
+                onLibraryDisappear: { self.libraryHasDisappeared = true }
             )
-        })
+        )
         window.isHidden = false
-        window.layoutIfNeeded()
-        // SwiftUI hands its toolbar to UIKit after the first layout pass.
-        for _ in 0..<200 {
-            if let item = navigationItem(in: window.rootViewController),
-               !item.trailingItemGroups.isEmpty { return item }
+        self.window = window
+    }
+
+    /// SwiftUI hands toolbar changes to UIKit over a few layout passes.
+    private func settle(until done: () -> Bool) async {
+        for _ in 0..<500 where !done() {
+            window?.layoutIfNeeded()
             await Task.yield()
-            window.layoutIfNeeded()
         }
-        return try XCTUnwrap(navigationItem(in: window.rootViewController))
+    }
+
+    private var trailingItems: [UIBarButtonItem] {
+        navigationItem(in: window?.rootViewController)?.trailingItemGroups.flatMap(\.barButtonItems) ?? []
+    }
+
+    /// Looks up by title: SwiftUI fills in accessibility labels only while an assistive
+    /// technology is on, which it isn't on a fresh simulator.
+    private func item(titled title: String) -> UIBarButtonItem? {
+        trailingItems.first { $0.title == title }
     }
 
     private func navigationItem(in controller: UIViewController?) -> UINavigationItem? {
@@ -90,5 +131,27 @@ final class LibraryToolbarTests: XCTestCase {
             ),
             didImport: {}
         )
+    }
+}
+
+/// The Library in its own stack, with a stand-in for every pushed screen.
+private struct HostedLibrary: View {
+    @Bindable var router: NavigationRouter
+    let viewModel: LibraryHomeViewModel
+    let settings: SettingsContext
+    let onLibraryDisappear: () -> Void
+
+    var body: some View {
+        NavigationStack(path: $router.path) {
+            LibraryHomeView(
+                viewModel: viewModel,
+                imageLoader: .test(client: FakeHTTPClient(result: .failure(URLError(.notConnectedToInternet)))),
+                router: router,
+                settings: settings,
+                onGetStarted: {}
+            )
+            .onDisappear(perform: onLibraryDisappear)
+            .navigationDestination(for: Route.self) { _ in Text(verbatim: "Pushed") }
+        }
     }
 }
