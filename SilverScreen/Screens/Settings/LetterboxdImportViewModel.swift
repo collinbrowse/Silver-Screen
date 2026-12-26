@@ -2,8 +2,8 @@
 //  LetterboxdImportViewModel.swift
 //  SilverScreen
 //
-//  Drives Settings → Import from Letterboxd: read the picked export, match films on
-//  TMDB, show what matched, then write it.
+//  Drives Import from Letterboxd, in Settings and in onboarding: read the picked
+//  export, match films on TMDB, show what matched, then write it.
 //
 
 import Foundation
@@ -35,6 +35,8 @@ final class LetterboxdImportViewModel {
     private let didImport: @MainActor () -> Void
     private var matches: [LetterboxdMatch] = []
     private var lists: [LetterboxdList] = []
+    /// The TMDB search in flight, kept so `cancelMatching` can stop it.
+    @ObservationIgnored private var matching: Task<[LetterboxdMatch], any Error>?
 
     init(importer: LetterboxdImporter, didImport: @escaping @MainActor () -> Void = {}) {
         self.importer = importer
@@ -58,10 +60,23 @@ final class LetterboxdImportViewModel {
             return
         }
         phase = .matching(done: 0, total: plans.count)
-        do {
-            matches = try await importer.match(plans) { [weak self] done in
-                await self?.setPhase(.matching(done: done, total: plans.count))
+        let search = Task { [importer] in
+            try await importer.match(plans) { [weak self] done in
+                await self?.noteMatched(done, of: plans.count)
             }
+        }
+        matching = search
+        let result = await withTaskCancellationHandler {
+            await search.result
+        } onCancel: {
+            search.cancel()
+        }
+        // Cancelled by `cancelMatching`, which already reset the phase. Another export
+        // may be matching by now, so leave everything alone.
+        guard matching == search else { return }
+        matching = nil
+        do {
+            matches = try result.get()
             phase = .review(LetterboxdImportReview(matches: matches, lists: lists))
         } catch is CancellationError {
             phase = .choosing
@@ -94,11 +109,27 @@ final class LetterboxdImportViewModel {
         }
     }
 
+    /// Stops the TMDB search, for a screen the person can leave while it runs. A big
+    /// export otherwise keeps using most of the proxy's request limit for minutes.
+    /// Does nothing in any other phase.
+    func cancelMatching() {
+        guard let search = matching else { return }
+        matching = nil
+        search.cancel()
+        reset()
+    }
+
     /// Back to the picker, dropping any matches.
     func reset() {
         matches = []
         lists = []
         phase = .choosing
+    }
+
+    /// Progress from the search; ignored once it was cancelled.
+    private func noteMatched(_ done: Int, of total: Int) {
+        guard matching?.isCancelled == false, case .matching = phase else { return }
+        phase = .matching(done: done, total: total)
     }
 
     private func setPhase(_ next: Phase) {

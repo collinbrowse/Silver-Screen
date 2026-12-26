@@ -352,6 +352,7 @@
 		A1D480E0A0A95F1F107B458F /* OnboardingWatchlistViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EED5EF7B86855F05C3FBAE5 /* OnboardingWatchlistViewModel.swift */; };
 		E40D4116DC3B911BF1BC1767 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D8EC7F362DE642FA549FB89 /* OnboardingView.swift */; };
 		C9AB747C12ED77F07710765B /* OnboardingWelcomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBFB61301C7E9A966551157C /* OnboardingWelcomeView.swift */; };
+		7A31C0D25E8F4B1692D4E602 /* OnboardingImportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A31C0D25E8F4B1692D4E601 /* OnboardingImportView.swift */; };
 		D06940546F4E43C73F824FF5 /* OnboardingSeenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD5DF691175B3172F8E798D5 /* OnboardingSeenView.swift */; };
 		0D8A5FAF687D438E159132D5 /* OnboardingWatchlistView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD59D1044A561E4642E6FBD1 /* OnboardingWatchlistView.swift */; };
 		D9AAEB38B9575E7EE53CAC13 /* OnboardingPosterGrid.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7834615002F9C0EE2AF61AC /* OnboardingPosterGrid.swift */; };
@@ -359,6 +360,7 @@
 		8F543ADC1418B683A31E1F96 /* OnboardingRateChip.swift in Sources */ = {isa = PBXBuildFile; fileRef = 789E07A305CB1DF0C6690E82 /* OnboardingRateChip.swift */; };
 		79BA7F5E1DD41D4C78B629AD /* OnboardingBottomBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61A047A3BAE45588A293A460 /* OnboardingBottomBar.swift */; };
 		A5A5B581C94A0BEFBCA2A198 /* OnboardingGateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6566A7951ECEEFB2FE83AB8 /* OnboardingGateTests.swift */; };
+		7A31C0D25E8F4B1692D4E604 /* OnboardingImportTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A31C0D25E8F4B1692D4E603 /* OnboardingImportTests.swift */; };
 		D3492BE0A930888280D22674 /* OnboardingSeenViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23625CCE0E543A6DC7F5E17A /* OnboardingSeenViewModelTests.swift */; };
 		BE80998215FE97031C214DD1 /* OnboardingWatchlistViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B862E00F8FC703BEAB76371F /* OnboardingWatchlistViewModelTests.swift */; };
 		54187C9215ACB5D31F52E02A /* OnboardingCatalogTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04EFF01621A4E2250D8C6367 /* OnboardingCatalogTests.swift */; };
@@ -750,6 +752,7 @@
 		1EED5EF7B86855F05C3FBAE5 /* OnboardingWatchlistViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingWatchlistViewModel.swift; sourceTree = "<group>"; };
 		7D8EC7F362DE642FA549FB89 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		BBFB61301C7E9A966551157C /* OnboardingWelcomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingWelcomeView.swift; sourceTree = "<group>"; };
+		7A31C0D25E8F4B1692D4E601 /* OnboardingImportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingImportView.swift; sourceTree = "<group>"; };
 		AD5DF691175B3172F8E798D5 /* OnboardingSeenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingSeenView.swift; sourceTree = "<group>"; };
 		BD59D1044A561E4642E6FBD1 /* OnboardingWatchlistView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingWatchlistView.swift; sourceTree = "<group>"; };
 		A7834615002F9C0EE2AF61AC /* OnboardingPosterGrid.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingPosterGrid.swift; sourceTree = "<group>"; };
@@ -757,6 +760,7 @@
 		789E07A305CB1DF0C6690E82 /* OnboardingRateChip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingRateChip.swift; sourceTree = "<group>"; };
 		61A047A3BAE45588A293A460 /* OnboardingBottomBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingBottomBar.swift; sourceTree = "<group>"; };
 		D6566A7951ECEEFB2FE83AB8 /* OnboardingGateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingGateTests.swift; sourceTree = "<group>"; };
+		7A31C0D25E8F4B1692D4E603 /* OnboardingImportTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingImportTests.swift; sourceTree = "<group>"; };
 		23625CCE0E543A6DC7F5E17A /* OnboardingSeenViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingSeenViewModelTests.swift; sourceTree = "<group>"; };
 		B862E00F8FC703BEAB76371F /* OnboardingWatchlistViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingWatchlistViewModelTests.swift; sourceTree = "<group>"; };
 		04EFF01621A4E2250D8C6367 /* OnboardingCatalogTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingCatalogTests.swift; sourceTree = "<group>"; };
@@ -1325,6 +1329,7 @@
 				B862E00F8FC703BEAB76371F /* OnboardingWatchlistViewModelTests.swift */,
 				23625CCE0E543A6DC7F5E17A /* OnboardingSeenViewModelTests.swift */,
 				D6566A7951ECEEFB2FE83AB8 /* OnboardingGateTests.swift */,
+				7A31C0D25E8F4B1692D4E603 /* OnboardingImportTests.swift */,
 				6CFC32D1E81090C6E092F2DB /* FeedbackViewModelTests.swift */,
 				9FAA25938801AC12AB682A9A /* SettingsAssetsTests.swift */,
 				25BE0856C94DC04AB2131E91 /* ReelLoaderTests.swift */,
@@ -1423,6 +1428,7 @@
 				BD59D1044A561E4642E6FBD1 /* OnboardingWatchlistView.swift */,
 				AD5DF691175B3172F8E798D5 /* OnboardingSeenView.swift */,
 				BBFB61301C7E9A966551157C /* OnboardingWelcomeView.swift */,
+				7A31C0D25E8F4B1692D4E601 /* OnboardingImportView.swift */,
 				7D8EC7F362DE642FA549FB89 /* OnboardingView.swift */,
 				1EED5EF7B86855F05C3FBAE5 /* OnboardingWatchlistViewModel.swift */,
 				49775F1C4AAD813260273086 /* OnboardingSeenViewModel.swift */,
@@ -1620,6 +1626,7 @@
 				0D8A5FAF687D438E159132D5 /* OnboardingWatchlistView.swift in Sources */,
 				D06940546F4E43C73F824FF5 /* OnboardingSeenView.swift in Sources */,
 				C9AB747C12ED77F07710765B /* OnboardingWelcomeView.swift in Sources */,
+				7A31C0D25E8F4B1692D4E602 /* OnboardingImportView.swift in Sources */,
 				E40D4116DC3B911BF1BC1767 /* OnboardingView.swift in Sources */,
 				A1D480E0A0A95F1F107B458F /* OnboardingWatchlistViewModel.swift in Sources */,
 				9E7CAC99ED59BAFB3C75DAF9 /* OnboardingSeenViewModel.swift in Sources */,
@@ -1892,6 +1899,7 @@
 				BE80998215FE97031C214DD1 /* OnboardingWatchlistViewModelTests.swift in Sources */,
 				D3492BE0A930888280D22674 /* OnboardingSeenViewModelTests.swift in Sources */,
 				A5A5B581C94A0BEFBCA2A198 /* OnboardingGateTests.swift in Sources */,
+				7A31C0D25E8F4B1692D4E604 /* OnboardingImportTests.swift in Sources */,
 				D915A332BEE5149A1CABE619 /* FeedbackViewModelTests.swift in Sources */,
 				714A13F5C8850FBB61E21502 /* SettingsAssetsTests.swift in Sources */,
 				76C8B361912AA8368FD7E6B4 /* ReelLoaderTests.swift in Sources */,

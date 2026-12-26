@@ -311,7 +311,10 @@ enum OnboardingFixtures {
         )
     }
 
-    static func flow(gate: OnboardingGate) -> OnboardingViewModel {
+    static func flow(
+        gate: OnboardingGate,
+        letterboxdImport: LetterboxdImportViewModel? = nil
+    ) -> OnboardingViewModel {
         let client = FakeHTTPClient(stub: .failure(URLError(.notConnectedToInternet)))
         let lists = ListsRepository.empty()
         return OnboardingViewModel(
@@ -326,6 +329,8 @@ enum OnboardingFixtures {
                 logger: SilentLogger()
             ),
             awards: AwardsRepository(catalog: .empty),
+            letterboxdImport: letterboxdImport
+                ?? LetterboxdImportViewModel(importer: ImportHarness(searchPages: []).importer),
             gate: gate
         )
     }
