@@ -159,6 +159,15 @@ struct RootTabView: View {
                         tvWatch: tvWatch,
                         watches: watches,
                         awards: awards,
+                        letterboxdImport: LetterboxdImportViewModel(
+                            importer: settings.letterboxdImporter,
+                            didImport: {
+                                settings.didImport()
+                                // Skipping after an import closes the cover without the
+                                // reload a finish does, and the Library is still on screen.
+                                Task { await libraryHomeViewModel.load() }
+                            }
+                        ),
                         gate: onboarding
                     ),
                     imageLoader: imageLoader

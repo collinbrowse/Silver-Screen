@@ -2,13 +2,15 @@
 //  OnboardingWelcomeView.swift
 //  SilverScreen
 //
-//  First onboarding screen: the app icon and name, three promises, Get Started and Skip.
+//  First onboarding screen: the app icon and name, three promises, then Get Started,
+//  Import from Letterboxd, and Skip.
 //
 
 import SwiftUI
 
 struct OnboardingWelcomeView: View {
     let onGetStarted: () -> Void
+    let onImport: () -> Void
     let onSkip: () -> Void
 
     var body: some View {
@@ -66,6 +68,15 @@ struct OnboardingWelcomeView: View {
                 .buttonStyle(.borderedProminent)
                 .tint(DesignTheme.accent)
                 .foregroundStyle(DesignTheme.accentOnFill)
+
+                Button(action: onImport) {
+                    Text("Import from Letterboxd")
+                        .font(.headline)
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                }
+                .buttonStyle(.bordered)
+                .tint(DesignTheme.accent)
+                .foregroundStyle(DesignTheme.textPrimary)
 
                 Button("Skip", action: onSkip)
                     .frame(maxWidth: .infinity, minHeight: 44)

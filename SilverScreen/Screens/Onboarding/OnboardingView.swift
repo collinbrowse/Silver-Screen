@@ -23,7 +23,16 @@ struct OnboardingView: View {
                 case .welcome:
                     OnboardingWelcomeView(
                         onGetStarted: viewModel.getStarted,
+                        onImport: viewModel.importFromLetterboxd,
                         onSkip: viewModel.skip
+                    )
+                case .letterboxdImport:
+                    OnboardingImportView(
+                        viewModel: viewModel.letterboxdImport,
+                        canGoBack: viewModel.canLeaveImport,
+                        isFinished: viewModel.isImportFinished,
+                        onBack: viewModel.back,
+                        onContinue: { Task { await viewModel.finish() } }
                     )
                 case .seen:
                     OnboardingSeenView(

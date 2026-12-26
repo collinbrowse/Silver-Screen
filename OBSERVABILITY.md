@@ -81,7 +81,7 @@ the events and the opt-out are in [`Analytics.swift`](SilverScreen/Support/Analy
 | --- | --- | --- |
 | `TelemetryDeck.Session.started` | Launch, and returning after more than 5 minutes in the background (the SDK's rule) | `AnalyticsSessionTracker`, called by `SceneDelegate` |
 | `TelemetryDeck.Acquisition.newInstallDetected` | Just before the first session (again after turning sharing back on) | `TelemetryDeckClient` |
-| `Onboarding.finished` | Onboarding's last step is finished (not skipped) | `OnboardingGate.finish()` |
+| `Onboarding.finished` | Onboarding's last step, or Continue after its Letterboxd import, is finished (not skipped) | `OnboardingGate.finish()` |
 | `Library.firstRatingSaved` | A score is saved and no other title had one | `AnnotationsRepository.save` / `saveScore` |
 | `Library.listCreated` | A custom list is created | `ListsRepository.createList` |
 | `Library.titleAddedToWatchlist` | A title is newly put on Watchlist | `ListsRepository` add and toggle |

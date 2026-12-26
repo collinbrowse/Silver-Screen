@@ -314,7 +314,7 @@ final class LetterboxdImporterTests: XCTestCase {
 
 /// Real importer and repositories over in-memory stores and a scripted TMDB.
 @MainActor
-private struct ImportHarness {
+struct ImportHarness {
     let diaryStore = InMemoryDiaryStore()
     let lists: ListsRepository
     let importer: LetterboxdImporter

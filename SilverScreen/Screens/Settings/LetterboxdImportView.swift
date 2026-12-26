@@ -2,7 +2,7 @@
 //  LetterboxdImportView.swift
 //  SilverScreen
 //
-//  Settings → Import from Letterboxd. Explains how to get the export, opens the file
+//  Import from Letterboxd, opened from Settings and from onboarding. Explains how to get the export, opens the file
 //  picker, then shows matching progress, a confirm step, and a summary.
 //
 
