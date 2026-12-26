@@ -75,6 +75,7 @@ final class OnboardingViewModel {
                 break
             case .letterboxdImport:
                 guard canLeaveImport else { return }
+                letterboxdImport.cancelMatching()
                 step = .welcome
             case .seen:
                 step = .welcome

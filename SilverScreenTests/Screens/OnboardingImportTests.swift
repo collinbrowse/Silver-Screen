@@ -60,6 +60,52 @@ final class OnboardingImportTests: XCTestCase {
         XCTAssertFalse(flow.isImportFinished)
     }
 
+    func test_backWhileMatching_stopsSearchAndReturnsToPicker() async {
+        let client = BlockingHTTPClient(responseData: Self.heatPage)
+        let lists = ListsRepository.empty()
+        let importing = LetterboxdImportViewModel(
+            importer: LetterboxdImporter(
+                movies: .test(client: client),
+                watches: WatchRepository(
+                    diary: DiaryRepository(store: InMemoryDiaryStore(), logger: SilentLogger()),
+                    lists: lists,
+                    logger: SilentLogger()
+                ),
+                lists: lists,
+                logger: SilentLogger(),
+                sleeper: NoopSleeper(),
+                spacing: 0
+            )
+        )
+        let flow = OnboardingFixtures.flow(gate: makeGate(), letterboxdImport: importing)
+        flow.importFromLetterboxd()
+        let matching = Task {
+            await importing.load(files: [
+                .ratings: "Date,Name,Year,Letterboxd URI,Rating\n2023-05-01,Heat,1995,u,5\n2023-05-01,Fargo,1996,v,4\n",
+            ])
+        }
+        await client.waitUntilEntered()
+
+        flow.back()
+        await client.release()
+        await matching.value
+
+        XCTAssertEqual(flow.step, .welcome)
+        XCTAssertEqual(importing.phase, .choosing)
+        let requests = await client.requestCount
+        XCTAssertEqual(requests, 1, "The second film must not be searched")
+    }
+
+    func test_importDidSave_writesMarkerAndKeepsFlowOpen() {
+        let gate = makeGate()
+        gate.reopen()
+
+        gate.importDidSave()
+
+        XCTAssertNotNil(OnboardingMarkerStore(defaults: defaults).completedAt())
+        XCTAssertTrue(gate.isPresented)
+    }
+
     func test_failedImport_canGoBackAndCannotContinue() async {
         let offline = LetterboxdImportViewModel(
             importer: ImportHarness(failure: URLError(.notConnectedToInternet)).importer

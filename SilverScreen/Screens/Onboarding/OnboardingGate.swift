@@ -124,6 +124,13 @@ final class OnboardingGate {
         isPresented = false
     }
 
+    /// An import saved something. Writes the marker right away, so quitting on the
+    /// summary does not leave the imported ratings counting toward the review prompt.
+    /// A later finish or skip moves the date forward.
+    func importDidSave() {
+        marker.markCompleted()
+    }
+
     /// Finish: write the marker, land on the Library root with the new picks, and
     /// start the feature tour there.
     func finish() async {

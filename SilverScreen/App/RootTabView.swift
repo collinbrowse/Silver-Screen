@@ -163,6 +163,7 @@ struct RootTabView: View {
                             importer: settings.letterboxdImporter,
                             didImport: {
                                 settings.didImport()
+                                onboarding.importDidSave()
                                 // Skipping after an import closes the cover without the
                                 // reload a finish does, and the Library is still on screen.
                                 Task { await libraryHomeViewModel.load() }
