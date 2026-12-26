@@ -132,6 +132,10 @@ struct LibraryHomeView: View {
         .onAppear {
             Task { await viewModel.load() }
         }
+        // Rows ignore taps in edit mode, so coming back with it on makes them look broken.
+        .onDisappear {
+            editMode = .inactive
+        }
     }
 
     private var segmentPicker: some View {
