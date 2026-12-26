@@ -290,6 +290,7 @@
 		L1B0001B2788B823003D8011 /* ListsRepositoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = L1B0001C2788B823003D8011 /* ListsRepositoryTests.swift */; };
 		06C75927AEFBD1C860D3EB6A /* AnalyticsEventsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2320AC1CDC1D283FD06FB1DD /* AnalyticsEventsTests.swift */; };
 		L1B0001D2788B823003D8011 /* LibraryViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = L1B0001E2788B823003D8011 /* LibraryViewModelTests.swift */; };
+		L1B0F01D2788B823003D8011 /* LibraryToolbarTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = L1B0F01E2788B823003D8011 /* LibraryToolbarTests.swift */; };
 		L1B0001F2788B823003D8011 /* InMemoryListsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = L1B000202788B823003D8011 /* InMemoryListsStore.swift */; };
 		L1B000212788B823003D8011 /* LibraryListArtwork.swift in Sources */ = {isa = PBXBuildFile; fileRef = L1B000222788B823003D8011 /* LibraryListArtwork.swift */; };
 		L1B000232788B823003D8011 /* LibraryListCoverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = L1B000242788B823003D8011 /* LibraryListCoverView.swift */; };
@@ -692,6 +693,7 @@
 		L1B0001C2788B823003D8011 /* ListsRepositoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListsRepositoryTests.swift; sourceTree = "<group>"; };
 		2320AC1CDC1D283FD06FB1DD /* AnalyticsEventsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyticsEventsTests.swift; sourceTree = "<group>"; };
 		L1B0001E2788B823003D8011 /* LibraryViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryViewModelTests.swift; sourceTree = "<group>"; };
+		L1B0F01E2788B823003D8011 /* LibraryToolbarTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryToolbarTests.swift; sourceTree = "<group>"; };
 		L1B000202788B823003D8011 /* InMemoryListsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InMemoryListsStore.swift; sourceTree = "<group>"; };
 		L1B000222788B823003D8011 /* LibraryListArtwork.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryListArtwork.swift; sourceTree = "<group>"; };
 		L1B000242788B823003D8011 /* LibraryListCoverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryListCoverView.swift; sourceTree = "<group>"; };
@@ -1355,6 +1357,7 @@
 				E2A000362788B823003D8011 /* TVSeasonViewModelTests.swift */,
 				E2A000382788B823003D8011 /* TVEpisodeViewModelTests.swift */,
 				L1B0001E2788B823003D8011 /* LibraryViewModelTests.swift */,
+				L1B0F01E2788B823003D8011 /* LibraryToolbarTests.swift */,
 				02476714651AB893CCAB6D3F /* WatchHistoryCardViewModelTests.swift */,
 				WR0000112788B823003D8011 /* TitleWatchViewModelTests.swift */,
 				EB1535D16882F3227DE417BD /* WindowTopInsetReaderTests.swift */,
@@ -1970,6 +1973,7 @@
 				06C75927AEFBD1C860D3EB6A /* AnalyticsEventsTests.swift in Sources */,
 				TW0000122788B823003D8011 /* TVWatchRepositoryTests.swift in Sources */,
 				L1B0001D2788B823003D8011 /* LibraryViewModelTests.swift in Sources */,
+				L1B0F01D2788B823003D8011 /* LibraryToolbarTests.swift in Sources */,
 				4C55741F9A2DE50D49F01662 /* WatchHistoryCardViewModelTests.swift in Sources */,
 				B321D92FA7BDA87EEEF14CF9 /* WindowTopInsetReaderTests.swift in Sources */,
 				ECDC8D1E4D0A2E2759B9E083 /* ShareCardContentTests.swift in Sources */,

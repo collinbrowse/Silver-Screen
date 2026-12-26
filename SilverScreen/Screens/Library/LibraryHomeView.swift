@@ -60,15 +60,15 @@ struct LibraryHomeView: View {
         .navigationTitle("Library")
         .toolbarTitleDisplayMode(.inlineLarge)
         .toolbar {
-            ToolbarItem(placement: .topBarLeading) {
+            // Settings stays in the trailing group: with a large inline title, the iOS 26 SDK
+            // moves a leading item into a "…" button that does nothing, even on iOS 27.
+            ToolbarItemGroup(placement: .topBarTrailing) {
                 Button {
                     showingSettings = true
                 } label: {
                     Image(systemName: "gearshape")
                 }
                 .accessibilityLabel("Settings")
-            }
-            ToolbarItemGroup(placement: .topBarTrailing) {
                 NavigationLink(value: Route.diary) {
                     Image(systemName: "book.closed")
                 }

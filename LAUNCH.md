@@ -121,6 +121,10 @@ later. Until then, each week's numbers live only in that week's digest issue.
 - [ ] Ratings and notes stay private by default. Anything written before accounts existed
       is never published without the person choosing to.
 - [ ] Follows, shared lists (with who added each item), public ratings and reviews, activity feed (phase 5)
+- [ ] Friends watching: a button on movie and show pages that says how many friends are
+      watching it. Tapping it lists them. Needs follows and shared watch activity.
+- [ ] Clubs: start a club, make it public or private, and join one. A club shows what it is
+      watching and its members' activity.
 - [ ] Account deletion inside the app (Apple requires it once accounts exist)
 
 ### Growth
