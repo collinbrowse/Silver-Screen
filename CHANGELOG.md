@@ -8,6 +8,14 @@ app. `scripts/release.py cut` collects each merged pull request's
 
 ## [Unreleased]
 
+## [1.1.1+14] - 2026-12-26
+
+- Coming from Letterboxd? You can now import your diary, ratings, watchlist, and lists right from the welcome screen.
+- Fixed a problem that could freeze the app, or push the title out of place, when you went back to a watch guide from a movie or show.
+- Fixed the Library's "…" button that did nothing. The Settings button is back in its place.
+- Bug fixes and other improvements:
+  - The Library no longer stays in Edit mode after you leave it, so your lists and watch guides open when you come back.
+
 ## [1.1.0+13] - 2026-12-07
 
 - Letterboxd import now brings over your lists too. Each one becomes a list in your Library, in the same order. Importing again only adds what's missing.
