@@ -12,10 +12,6 @@ import SwiftUI
 
 struct WatchGuideView: View {
     @State private var viewModel: WatchGuideViewModel
-    /// Where the screen and iOS's own title placement sit, measured so the title can be
-    /// moved to the middle of the gap between the bar's buttons. See `titleShift`.
-    @State private var screenFrame: CGRect = .zero
-    @State private var placedTitleFrame: CGRect = .zero
     let imageLoader: ImageLoader
     let lists: ListsRepository
     @Bindable var listsIndex: ListsIndex
@@ -55,13 +51,16 @@ struct WatchGuideView: View {
             }
         }
         .background(DesignTheme.canvas)
-        .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { screenFrame = $0 }
         .navigationTitle(viewModel.navigationTitle)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             if case .loaded(let content, _) = viewModel.state {
                 ToolbarItem(placement: .principal) {
-                    titleStack(content)
+                    WatchGuideTitle(
+                        title: viewModel.navigationTitle,
+                        viewLine: content.viewLine,
+                        isFiltered: content.isFiltered
+                    )
                 }
                 ToolbarItemGroup(placement: .topBarTrailing) {
                     viewMenu(content)
@@ -173,45 +172,6 @@ struct WatchGuideView: View {
         }
         .accessibilityValue(content.viewLine)
     }
-
-    /// The guide's title centered in the bar, with what the list shows as its subtitle,
-    /// so a filtered list never looks like the whole guide.
-    private func titleStack(_ content: WatchGuideContent) -> some View {
-        VStack(spacing: 0) {
-            Text(viewModel.navigationTitle)
-                .font(.headline)
-                .foregroundStyle(DesignTheme.textPrimary)
-            Text(content.viewLine)
-                .font(.caption)
-                .foregroundStyle(content.isFiltered ? DesignTheme.accent : DesignTheme.textSecondary)
-        }
-        .lineLimit(1)
-        // Measured before the offset, so this is where iOS put the title, not where it is drawn.
-        .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { placedTitleFrame = $0 }
-        .offset(x: titleShift)
-        .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(.isHeader)
-    }
-
-    /// How far to move the title from where iOS placed it so it centers between the back
-    /// button and the Sort and Filter plus Library group. iOS centers a title on the screen
-    /// when it fits and slides it over when it does not, so a fixed shift is wrong on one
-    /// phone or another; this works from the measured placement instead.
-    private var titleShift: CGFloat {
-        guard screenFrame.width > 0, placedTitleFrame.width > 0 else { return 0 }
-        let gapStart = screenFrame.minX + Self.backButtonTrailingInset
-        let gapEnd = screenFrame.maxX - Self.trailingGroupLeadingInset
-        guard gapEnd > gapStart else { return 0 }
-        // Keep the whole title inside the gap when it is wider than the gap allows centered.
-        let centeredMinX = (gapStart + gapEnd - placedTitleFrame.width) / 2
-        let targetMinX = min(max(centeredMinX, gapStart), max(gapStart, gapEnd - placedTitleFrame.width))
-        return targetMinX - placedTitleFrame.minX
-    }
-
-    /// The back button's glass pill ends this far in from the screen's leading edge.
-    private static let backButtonTrailingInset: CGFloat = 64
-    /// The two-button glass pill starts this far in from the screen's trailing edge.
-    private static let trailingGroupLeadingInset: CGFloat = 122
 
     private func rowCell(_ row: WatchGuideRow) -> some View {
         CatalogRowLayout {
