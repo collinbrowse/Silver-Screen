@@ -70,6 +70,7 @@ final class ProSurveyPrompt {
         ProSurveyViewModel(
             repository: repository,
             source: source,
+            isRestricted: isRestricted,
             onOpened: { [weak self] in self?.analytics.send(.proSurveyOpened) },
             onSubmitted: { [weak self] in self?.answered() }
         )

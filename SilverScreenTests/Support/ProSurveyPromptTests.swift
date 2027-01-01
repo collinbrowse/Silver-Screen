@@ -95,6 +95,32 @@ final class ProSurveyPromptTests: XCTestCase {
         XCTAssertFalse(prompt.isCardVisible)
     }
 
+    func test_submit_whenRestrictedAfterOpening_sendsNothing() async {
+        let client = FakeHTTPClient(stub: .success(Data(), status: 204))
+        let store = ProSurveyStore(suiteName: makeTestSuite())
+        var isRestricted = false
+        let viewModel = ProSurveyViewModel(
+            repository: ProSurveyRepository(
+                client: client,
+                endpoint: URL(string: "https://proxy.example.workers.dev/survey")!,
+                store: store,
+                appInfo: AppInfo(marketingVersion: "0.1.1", build: "11"),
+                isTestMode: true,
+                logger: SilentLogger(),
+                sleeper: NoopSleeper()
+            ),
+            source: .settings,
+            isRestricted: { isRestricted }
+        )
+        viewModel.toggle(.widgets)
+        isRestricted = true
+
+        await viewModel.submit()
+
+        XCTAssertEqual(viewModel.state, .failed(.unknown))
+        XCTAssertNil(store.savedAnswers())
+    }
+
     func test_submit_hidesCardAndMarksAnswered() async {
         let spy = SpyAnalyticsClient()
         let prompt = makePrompt(analytics: spy)

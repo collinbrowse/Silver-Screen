@@ -36,11 +36,13 @@ final class AgeCheck {
     @ObservationIgnored private let onDecided: @MainActor (_ isRestricted: Bool) -> Void
     @ObservationIgnored private var isRunning = false
     @ObservationIgnored private var isFinished = false
+    /// Checks that arrived while another was running.
+    @ObservationIgnored private var waiters: [CheckedContinuation<Void, Never>] = []
 
     /// - Parameters:
     ///   - isSignalRequired: Whether a law requires asking this person. California bans
     ///     asking when it isn't required, so a failure counts as no.
-    ///   - onDecided: Called after every check, including one that failed.
+    ///   - onDecided: Called after every check, including one that failed but not one that was cancelled.
     init(
         store: AgeCheckStore,
         logger: any AppLogging,
@@ -55,11 +57,20 @@ final class AgeCheck {
     }
 
     /// Checks unless this launch already has an answer. A failed request keeps the last
-    /// known result and can run again; everything else settles the launch.
+    /// known result and can run again; everything else settles the launch. A cancelled check
+    /// decides nothing: another screen covered this one, and its own check waits here to take over.
     func run(at now: Date = Date(), request: @MainActor () async throws -> AgeSignal) async {
-        guard !isRunning, !isFinished else { return }
+        while isRunning {
+            await withCheckedContinuation { waiters.append($0) }
+        }
+        guard !isFinished, !Task.isCancelled else { return }
         isRunning = true
-        defer { isRunning = false }
+        defer {
+            isRunning = false
+            let waiting = waiters
+            waiters = []
+            waiting.forEach { $0.resume() }
+        }
 
         do {
             if try await needsSignal(at: now) {
@@ -73,6 +84,7 @@ final class AgeCheck {
             }
             isFinished = true
         } catch {
+            guard !Task.isCancelled, !(error is CancellationError) else { return }
             // Never say more than this: an age signal must not reach the logs.
             logger.debug("Age check did not finish", category: .ui)
         }

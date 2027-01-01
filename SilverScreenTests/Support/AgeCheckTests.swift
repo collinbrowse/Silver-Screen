@@ -131,6 +131,31 @@ final class AgeCheckTests: XCTestCase {
         XCTAssertEqual(requests, 1)
     }
 
+    func test_run_whenCancelledByAnotherScreen_decidesNothingAndLetsTheNextCheckAsk() async {
+        let check = makeCheck()
+        let asked = expectation(description: "first check is asking")
+        let covered = Task {
+            await check.run(at: now) {
+                asked.fulfill()
+                try await Task.sleep(for: .seconds(60))
+                return .shared(lowerBound: 18)
+            }
+        }
+        await fulfillment(of: [asked], timeout: 5)
+        let onTop = Task { await run(check, answer: .success(.shared(lowerBound: nil))) }
+        // Let the second check arrive while the first is still running.
+        await Task.yield()
+        XCTAssertEqual(requests, 0)
+
+        covered.cancel()
+        await covered.value
+        await onTop.value
+
+        XCTAssertEqual(requests, 1)
+        XCTAssertEqual(store.status, .under13)
+        XCTAssertEqual(decisions, [true])
+    }
+
     // MARK: - What a restriction turns off
 
     func test_analyticsSharing_whenUnder13_isOffAndKeepsChoice() {
