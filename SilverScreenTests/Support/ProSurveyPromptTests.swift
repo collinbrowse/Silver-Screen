@@ -23,7 +23,8 @@ final class ProSurveyPromptTests: XCTestCase {
     private func makePrompt(
         store: ProSurveyStore = ProSurveyStore(suiteName: makeTestSuite()),
         analytics: SpyAnalyticsClient = SpyAnalyticsClient(),
-        endpoint: URL? = URL(string: "https://proxy.example.workers.dev/survey")!
+        endpoint: URL? = URL(string: "https://proxy.example.workers.dev/survey")!,
+        isRestricted: Bool = false
     ) -> ProSurveyPrompt {
         ProSurveyPrompt(
             repository: ProSurveyRepository(
@@ -37,7 +38,8 @@ final class ProSurveyPromptTests: XCTestCase {
             ),
             store: store,
             analytics: analytics,
-            calendar: calendar
+            calendar: calendar,
+            isRestricted: { isRestricted }
         )
     }
 
@@ -75,6 +77,16 @@ final class ProSurveyPromptTests: XCTestCase {
 
     func test_card_withoutWorker_isHidden() {
         let prompt = makePrompt(endpoint: nil)
+
+        prompt.recordAppOpened(at: day(0))
+        prompt.recordAppOpened(at: day(1))
+
+        XCTAssertFalse(prompt.isAvailable)
+        XCTAssertFalse(prompt.isCardVisible)
+    }
+
+    func test_survey_whenUnder13_isHiddenEverywhere() {
+        let prompt = makePrompt(isRestricted: true)
 
         prompt.recordAppOpened(at: day(0))
         prompt.recordAppOpened(at: day(1))

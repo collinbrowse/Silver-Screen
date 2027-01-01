@@ -58,7 +58,7 @@ struct AppDependencies {
         let analyticsPreferences = AnalyticsPreferences()
         let analyticsDevice = AnalyticsDeviceContext()
         // Demo launches write a seeded library for screenshots; those writes are not real use.
-        let analytics: any AnalyticsClient = demo == nil
+        let analyticsClient: any AnalyticsClient = demo == nil
             ? TelemetryDeckClient.live(
                 infoDictionary: Bundle.main.infoDictionary ?? [:],
                 client: httpClient,
@@ -68,6 +68,20 @@ struct AppDependencies {
                 logger: logger
             )
             : DisabledAnalytics()
+        let analytics = HeldAnalytics(wrapping: analyticsClient)
+        let isDemo = demo != nil
+        let ageCheck = AgeCheck(
+            store: AgeCheckStore(),
+            logger: logger,
+            // Demo launches are for screenshots; a system sheet would cover them.
+            isSignalRequired: { isDemo ? false : try await AgeSignalRequirement.isRequired() },
+            onDecided: { isRestricted in
+                if isRestricted {
+                    analyticsPreferences.forgetIdentity()
+                }
+                analytics.release()
+            }
+        )
         let movies = MovieRepository(
             client: httpClient,
             connection: connection,
@@ -156,13 +170,17 @@ struct AppDependencies {
                 logger: logger
             ),
             store: proSurveyStore,
-            analytics: analytics
+            analytics: analytics,
+            isRestricted: { ageCheck.isRestricted }
         )
         let settings = SettingsContext(
             appInfo: appInfo,
+            ageCheck: ageCheck,
             analyticsSharing: AnalyticsSharing(preferences: analyticsPreferences),
             sendFeedback: { submission in
-                SentryBootstrap.sendFeedback(message: submission.message, email: submission.email)
+                // The check can finish while the form is already open.
+                guard !ageCheck.isRestricted else { return false }
+                return SentryBootstrap.sendFeedback(message: submission.message, email: submission.email)
             },
             proSurvey: proSurvey,
             letterboxdImporter: LetterboxdImporter(

@@ -104,6 +104,11 @@ final class LibraryToolbarTests: XCTestCase {
         let surveyStore = ProSurveyStore(suiteName: makeTestSuite())
         return SettingsContext(
             appInfo: appInfo,
+            ageCheck: AgeCheck(
+                store: AgeCheckStore(suiteName: makeTestSuite()),
+                logger: logger,
+                isSignalRequired: { false }
+            ),
             analyticsSharing: AnalyticsSharing(preferences: AnalyticsPreferences(suiteName: makeTestSuite())),
             sendFeedback: { _ in true },
             proSurvey: ProSurveyPrompt(

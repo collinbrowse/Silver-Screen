@@ -11,6 +11,8 @@ import SwiftUI
 /// What Settings needs from the composition root.
 struct SettingsContext {
     let appInfo: AppInfo
+    /// Hides the survey, feedback, and usage toggle for children under 13.
+    let ageCheck: AgeCheck
     /// The "Share Anonymous Usage" toggle.
     let analyticsSharing: AnalyticsSharing
     let sendFeedback: @MainActor (FeedbackSubmission) -> Bool
@@ -60,8 +62,10 @@ struct SettingsView: View {
                 }
 
                 Section {
-                    NavigationLink(value: SettingsDestination.feedback) {
-                        Label("Send Feedback", systemImage: "bubble.left.and.text.bubble.right")
+                    if !context.ageCheck.isRestricted {
+                        NavigationLink(value: SettingsDestination.feedback) {
+                            Label("Send Feedback", systemImage: "bubble.left.and.text.bubble.right")
+                        }
                     }
                     Link(destination: AppLinks.support) {
                         Label("Help & Support", systemImage: "questionmark.circle")
@@ -78,13 +82,19 @@ struct SettingsView: View {
                     Link(destination: AppLinks.privacyPolicy) {
                         Label("Privacy Policy", systemImage: "hand.raised")
                     }
-                    Toggle(isOn: $analyticsSharing.isEnabled) {
-                        Label("Share Anonymous Usage", systemImage: "chart.bar")
+                    if !context.ageCheck.isRestricted {
+                        Toggle(isOn: $analyticsSharing.isEnabled) {
+                            Label("Share Anonymous Usage", systemImage: "chart.bar")
+                        }
                     }
                 } header: {
                     Text("Privacy")
                 } footer: {
-                    Text("Your lists, ratings, and reviews stay on this device. Crash reports and feedback you send go to the developer without your name. Anonymous usage counts, such as \"a list was created,\" never include titles, ratings, or reviews.")
+                    if context.ageCheck.isRestricted {
+                        Text("Your lists, ratings, and reviews stay on this device. Crash reports go to the developer without your name.")
+                    } else {
+                        Text("Your lists, ratings, and reviews stay on this device. Crash reports and feedback you send go to the developer without your name. Anonymous usage counts, such as \"a list was created,\" never include titles, ratings, or reviews.")
+                    }
                 }
 
                 Section {

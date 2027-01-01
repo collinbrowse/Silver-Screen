@@ -14090,6 +14090,34 @@
         }
       }
     },
+    "Your lists, ratings, and reviews stay on this device. Crash reports go to the developer without your name.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Listen, Bewertungen und Rezensionen bleiben auf diesem Gerät. Absturzberichte gehen ohne deinen Namen an den Entwickler."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus listas, calificaciones y reseñas se quedan en este dispositivo. Los informes de fallos llegan al desarrollador sin tu nombre."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vos listes, notes et critiques restent sur cet appareil. Les rapports de plantage parviennent au développeur sans votre nom."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suas listas, avaliações e resenhas ficam neste dispositivo. Relatórios de falhas chegam ao desenvolvedor sem o seu nome."
+          }
+        }
+      }
+    },
     "Your lists, ratings, and reviews stay on this device. Crash reports and feedback you send go to the developer without your name. Anonymous usage counts, such as \"a list was created,\" never include titles, ratings, or reviews.": {
       "localizations": {
         "de": {
