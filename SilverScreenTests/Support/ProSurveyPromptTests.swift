@@ -23,7 +23,8 @@ final class ProSurveyPromptTests: XCTestCase {
     private func makePrompt(
         store: ProSurveyStore = ProSurveyStore(suiteName: makeTestSuite()),
         analytics: SpyAnalyticsClient = SpyAnalyticsClient(),
-        endpoint: URL? = URL(string: "https://proxy.example.workers.dev/survey")!
+        endpoint: URL? = URL(string: "https://proxy.example.workers.dev/survey")!,
+        isRestricted: Bool = false
     ) -> ProSurveyPrompt {
         ProSurveyPrompt(
             repository: ProSurveyRepository(
@@ -37,7 +38,8 @@ final class ProSurveyPromptTests: XCTestCase {
             ),
             store: store,
             analytics: analytics,
-            calendar: calendar
+            calendar: calendar,
+            isRestricted: { isRestricted }
         )
     }
 
@@ -81,6 +83,42 @@ final class ProSurveyPromptTests: XCTestCase {
 
         XCTAssertFalse(prompt.isAvailable)
         XCTAssertFalse(prompt.isCardVisible)
+    }
+
+    func test_survey_whenUnder13_isHiddenEverywhere() {
+        let prompt = makePrompt(isRestricted: true)
+
+        prompt.recordAppOpened(at: day(0))
+        prompt.recordAppOpened(at: day(1))
+
+        XCTAssertFalse(prompt.isAvailable)
+        XCTAssertFalse(prompt.isCardVisible)
+    }
+
+    func test_submit_whenRestrictedAfterOpening_sendsNothing() async {
+        let client = FakeHTTPClient(stub: .success(Data(), status: 204))
+        let store = ProSurveyStore(suiteName: makeTestSuite())
+        var isRestricted = false
+        let viewModel = ProSurveyViewModel(
+            repository: ProSurveyRepository(
+                client: client,
+                endpoint: URL(string: "https://proxy.example.workers.dev/survey")!,
+                store: store,
+                appInfo: AppInfo(marketingVersion: "0.1.1", build: "11"),
+                isTestMode: true,
+                logger: SilentLogger(),
+                sleeper: NoopSleeper()
+            ),
+            source: .settings,
+            isRestricted: { isRestricted }
+        )
+        viewModel.toggle(.widgets)
+        isRestricted = true
+
+        await viewModel.submit()
+
+        XCTAssertEqual(viewModel.state, .failed(.unknown))
+        XCTAssertNil(store.savedAnswers())
     }
 
     func test_submit_hidesCardAndMarksAnswered() async {

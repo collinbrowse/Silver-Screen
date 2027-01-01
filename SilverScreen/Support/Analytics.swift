@@ -52,6 +52,44 @@ struct DisabledAnalytics: AnalyticsClient {
     func send(_ event: AnalyticsEvent) {}
 }
 
+/// Holds events in memory until the age check finishes, so nothing about a child under 13
+/// is sent, or an install ID made, before the app knows. Released once per launch.
+final class HeldAnalytics: AnalyticsClient {
+    /// Oldest events are dropped past this, in case the check never finishes.
+    static let maxHeld = 100
+
+    private let client: any AnalyticsClient
+    /// Nil once released.
+    private let held = OSAllocatedUnfairLock<[AnalyticsEvent]?>(initialState: [])
+
+    init(wrapping client: any AnalyticsClient) {
+        self.client = client
+    }
+
+    func send(_ event: AnalyticsEvent) {
+        // Forwarding stays inside the lock so held events always go out before newer ones.
+        held.withLock { events in
+            guard events != nil else {
+                client.send(event)
+                return
+            }
+            events?.append(event)
+            if let count = events?.count, count > Self.maxHeld {
+                events?.removeFirst(count - Self.maxHeld)
+            }
+        }
+    }
+
+    /// Forwards what was held and everything after it. The wrapped client drops events
+    /// itself when sharing is off.
+    func release() {
+        held.withLock { events in
+            events?.forEach { client.send($0) }
+            events = nil
+        }
+    }
+}
+
 /// The person's analytics choice and the random install identifier, both in UserDefaults.
 /// Sharing is on by default; turning it off also forgets the identifier, so turning it
 /// back on counts as a new, unrelated install.
@@ -78,16 +116,27 @@ struct AnalyticsPreferences: Sendable {
         suiteName.flatMap(UserDefaults.init(suiteName:)) ?? .standard
     }
 
+    /// The Settings choice alone, kept while an age restriction overrides it.
+    var hasOptedOut: Bool {
+        defaults.bool(forKey: Self.optedOutKey)
+    }
+
+    /// Off when the person opted out or the age check found they are under 13.
     var isSharingEnabled: Bool {
-        !defaults.bool(forKey: Self.optedOutKey)
+        !hasOptedOut && !AgeCheckStore(suiteName: suiteName).isUnder13
     }
 
     func setSharingEnabled(_ enabled: Bool) {
         defaults.set(!enabled, forKey: Self.optedOutKey)
         if !enabled {
-            for key in Self.identityKeys {
-                defaults.removeObject(forKey: key)
-            }
+            forgetIdentity()
+        }
+    }
+
+    /// Removes the install ID and usage history.
+    func forgetIdentity() {
+        for key in Self.identityKeys {
+            defaults.removeObject(forKey: key)
         }
     }
 
@@ -249,6 +298,6 @@ final class AnalyticsSharing {
 
     init(preferences: AnalyticsPreferences) {
         self.preferences = preferences
-        self.isEnabled = preferences.isSharingEnabled
+        self.isEnabled = !preferences.hasOptedOut
     }
 }

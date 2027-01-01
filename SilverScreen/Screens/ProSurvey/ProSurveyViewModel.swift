@@ -40,6 +40,8 @@ final class ProSurveyViewModel {
 
     @ObservationIgnored private let repository: ProSurveyRepository
     @ObservationIgnored private let source: ProSurveySource
+    /// Read again at send time, because the age check can finish while the form is open.
+    @ObservationIgnored private let isRestricted: @MainActor () -> Bool
     @ObservationIgnored private let onOpened: @MainActor () -> Void
     @ObservationIgnored private let onSubmitted: @MainActor () -> Void
     @ObservationIgnored private var hasReportedOpen = false
@@ -47,11 +49,13 @@ final class ProSurveyViewModel {
     init(
         repository: ProSurveyRepository,
         source: ProSurveySource,
+        isRestricted: @escaping @MainActor () -> Bool = { false },
         onOpened: @escaping @MainActor () -> Void = {},
         onSubmitted: @escaping @MainActor () -> Void = {}
     ) {
         self.repository = repository
         self.source = source
+        self.isRestricted = isRestricted
         self.onOpened = onOpened
         self.onSubmitted = onSubmitted
         self.options = repository.displayOrder()
@@ -102,6 +106,10 @@ final class ProSurveyViewModel {
     /// Sends the answers. Ignored while a send is in flight or when nothing is picked.
     func submit() async {
         guard canSubmit else { return }
+        guard !isRestricted() else {
+            state = .failed(.unknown)
+            return
+        }
         state = .sending
         let answers = ProSurveyAnswers(features: selected, other: trimmedOther)
         do {

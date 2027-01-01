@@ -91,8 +91,17 @@ enum SentryBootstrap {
         #if DEBUG
         options.tracesSampleRate = 0
         #else
-        options.tracesSampleRate = 0.2
+        // Read per trace, so a result from this launch's age check applies at once.
+        options.tracesSampler = { _ in
+            NSNumber(value: tracesSampleRate(for: AgeCheckStore().status))
+        }
         #endif
+    }
+
+    /// One in five sessions sends timing data, but only after an age check has cleared the
+    /// person. Children under 13, and a first launch still being checked, send none.
+    static func tracesSampleRate(for status: AgeCheckStore.Status?) -> Double {
+        status == .cleared ? 0.2 : 0
     }
 
     /// Keys where the SDK copies a request's query string and fragment. Search requests

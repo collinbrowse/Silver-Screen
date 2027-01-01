@@ -174,7 +174,14 @@ struct RootTabView: View {
                     imageLoader: imageLoader
                 )
                 .onAppear(perform: onboarding.launchCoverDidAppear)
+                .modifier(AgeCheckPresenter(ageCheck: settings.ageCheck, isFrontmost: true))
             }
+            .modifier(
+                AgeCheckPresenter(
+                    ageCheck: settings.ageCheck,
+                    isFrontmost: !onboarding.isPresented && !onboarding.isLaunchCoverPending
+                )
+            )
             // First launch: blank until the onboarding cover is up, then present it
             // without the slide so the tabs never flash first.
             .overlay {

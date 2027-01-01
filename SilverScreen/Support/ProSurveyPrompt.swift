@@ -17,28 +17,34 @@ final class ProSurveyPrompt {
     static let cardDayThreshold = 2
 
     private(set) var hasAnswered: Bool
-    private(set) var isCardVisible = false
+    /// The card is due, before the age restriction is applied.
+    private var isCardDue = false
 
     @ObservationIgnored let repository: ProSurveyRepository
     @ObservationIgnored private let store: ProSurveyStore
     @ObservationIgnored private let analytics: any AnalyticsClient
     @ObservationIgnored private let calendar: Calendar
+    /// True for children under 13, who never see the survey.
+    @ObservationIgnored private let isRestricted: @MainActor () -> Bool
 
     init(
         repository: ProSurveyRepository,
         store: ProSurveyStore,
         analytics: any AnalyticsClient,
-        calendar: Calendar = .current
+        calendar: Calendar = .current,
+        isRestricted: @escaping @MainActor () -> Bool = { false }
     ) {
         self.repository = repository
         self.store = store
         self.analytics = analytics
         self.calendar = calendar
+        self.isRestricted = isRestricted
         self.hasAnswered = store.savedAnswers() != nil
         updateCardVisibility()
     }
 
-    var isAvailable: Bool { repository.isAvailable }
+    var isAvailable: Bool { repository.isAvailable && !isRestricted() }
+    var isCardVisible: Bool { isCardDue && !isRestricted() }
 
     /// Called each time the app comes to the foreground.
     func recordAppOpened(at date: Date = Date()) {
@@ -64,6 +70,7 @@ final class ProSurveyPrompt {
         ProSurveyViewModel(
             repository: repository,
             source: source,
+            isRestricted: isRestricted,
             onOpened: { [weak self] in self?.analytics.send(.proSurveyOpened) },
             onSubmitted: { [weak self] in self?.answered() }
         )
@@ -76,7 +83,7 @@ final class ProSurveyPrompt {
     }
 
     private func updateCardVisibility() {
-        isCardVisible = repository.isAvailable
+        isCardDue = repository.isAvailable
             && !hasAnswered
             && !store.isCardDismissed
             && store.daysOpened >= Self.cardDayThreshold
