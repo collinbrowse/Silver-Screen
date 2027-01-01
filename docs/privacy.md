@@ -5,7 +5,7 @@ permalink: /privacy/
 
 # Privacy Policy
 
-_Last updated: November 9, 2026_
+_Last updated: January 1, 2027_
 
 Silver Screen keeps your library on your device. There's no account or sign-up, no ads, and no tracking across other apps or websites. Your information is never sold or shared for marketing.
 
@@ -29,6 +29,8 @@ The counts are linked to a random ID that the app creates when it's installed. T
 
 **Pro survey.** If you answer "Pro is coming soon" in Settings or Library, the features you pick and anything you write in "Anything else?" go to the developer's own server on [Cloudflare](https://www.cloudflare.com/privacypolicy/), with the app version and a random ID made just for the survey, so changing your answers replaces them. Your IP address is used only to stop floods of requests and isn't stored. The survey never includes your name, your library, or your ratings, and it's sent only when you tap Send or Update.
 
+**Age range.** Some places, such as California, require apps to ask the device for your age range. Where that applies, the app asks Apple's system for it. It never receives a birth date. The app keeps only whether the answer was under 13 and when it asked, on your device, and never sends either to the developer or anyone else. If the answer is under 13, the changes under [Children](#children) apply.
+
 **Feedback.** When you use Send Feedback, your message goes to Sentry so the developer can read it. If you add your email address, it's used only to reply to you.
 
 ## How this information is used
@@ -41,7 +43,9 @@ To delete your library, delete the app. To have feedback, survey answers, or an 
 
 ## Children
 
-Silver Screen isn't meant for children under 13, and doesn't knowingly collect personal information from them.
+Silver Screen isn't meant for children under 13. When the device says the person using the app is under 13, the app turns off usage counts, the Pro survey, and Send Feedback, and deletes the random ID used for usage counts. It also stops sending timing data. Crash and error reports are still sent, only to keep the app working, and they never include a name, the library, or anything typed.
+
+Usage counts wait until the age check finishes each time the app opens. If the device doesn't share an age range, the app can't tell that someone is under 13. If you're a parent and think your child sent information through the app, ask for it to be deleted through the [support page](../support/).
 
 ## Changes
 

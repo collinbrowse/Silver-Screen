@@ -54,6 +54,13 @@ and inserts them again (`SQLiteLibraryStore.writeLists`, `writeAnnotations`,
       (`TARGETED_DEVICE_FAMILY` stays `1,2`), and `marketing.py` captures a 13" iPad set
       plus iPhone Duo inner and outer sets.
 
+### Age assurance (California, in force January 1, 2027)
+
+- [x] Request the system age range where required; under 13 turns off usage counts, the Pro survey, and feedback
+      (details: [`OBSERVABILITY.md`](OBSERVABILITY.md#age-signals))
+- [ ] Test on a device with a Sandbox Apple Account: each age bracket, a decline, and a first launch during onboarding
+- [ ] Ship it to the App Store. New California downloads are covered now; earlier ones by July 1, 2027.
+
 ### Product
 
 - [x] Onboarding: a first-launch flow that gets someone to a non-empty library (rate a few

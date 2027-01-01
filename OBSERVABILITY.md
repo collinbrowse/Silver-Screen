@@ -125,6 +125,38 @@ Until StoreKit answers, the outbox holds the batch and retries with the usual
 backoff, so the new-install signal cannot leak; after three holds it sends as built. Demo launches for marketing screenshots send
 nothing. With no app ID, analytics is off and sends nothing.
 
+### Age signals
+
+Some laws make apps ask the operating system for the person's age range. California's
+[Digital Age Assurance Act](https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB1856)
+(Civil Code 1798.500–1798.504, in force January 1, 2027) covers every app, requires the
+request on download and launch (by July 1, 2027 for earlier downloads), and bans asking
+when no law requires it. This is an engineering summary, not legal advice.
+
+[`AgeCheck`](SilverScreen/Support/AgeCheck.swift) runs once per launch:
+
+1. `requiredRegulatoryFeatures` (iOS 26.4+) says whether this person must share an age
+   range. Apple keeps the region list, so other states are covered as Apple adds them.
+2. If so, `requestAgeRange` asks with gates 13, 16, and 18, the law's brackets. An
+   answer or a decline stands for 30 days; a failed request is tried again next launch.
+3. [`AgeCheckStore`](SilverScreen/Data/Persistence/AgeCheckStore.swift) keeps only
+   "under 13" or "cleared" and the date asked. Never log, send, or tag events with either.
+
+| | Under 13 | Everyone else, including unknown or declined |
+| --- | --- | --- |
+| TelemetryDeck | Off; install ID and counts deleted | On, unless opted out |
+| Pro survey, Send Feedback | Hidden | Shown |
+| Sentry crash and error reports, release health | On | On |
+| Sentry timing data | Off | 1 in 5 sessions |
+
+`HeldAnalytics` keeps events in memory until the check finishes. Timing data stays off
+until a first check has cleared the person, because Sentry starts before the check.
+
+To see the under-13 state in a Debug build, launch with `-ageCheckStatus under13`. To
+test the real request, use a device with a Sandbox Apple Account: Settings → Developer →
+Sandbox Apple Account → Manage → Age Assurance. The app needs the Declared Age Range
+capability on its App ID.
+
 ### Setup
 
 1. In the [TelemetryDeck dashboard](https://dashboard.telemetrydeck.com/), create
