@@ -58,7 +58,8 @@ and inserts them again (`SQLiteLibraryStore.writeLists`, `writeAnnotations`,
 
 - [x] Request the system age range where required; under 13 turns off usage counts, the Pro survey, and feedback
       (details: [`OBSERVABILITY.md`](OBSERVABILITY.md#age-signals))
-- [ ] Test on a device with a Sandbox Apple Account: each age bracket, a decline, and a first launch during onboarding
+- [x] Test on a device with a Sandbox Apple Account (iOS 27.3.1): under 13, 13–15, 18+, and a launch into onboarding
+- [ ] Not tested on a device: 16–17 (same path as 13–15) and a decline. Unit tests cover the decline.
 - [ ] Ship it to the App Store. New California downloads are covered now; earlier ones by July 1, 2027.
 
 ### Product
